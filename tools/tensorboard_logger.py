@@ -85,16 +85,20 @@ class TensorBoardLogger:
             self.writer.add_scalar(tag, float(value), step)
 
     def _log_gradient_norms(self, step: int) -> None:
-        squared: dict[str, float] = {}
+        # Accumulate on-device and synchronize only once per group. Calling
+        # .item() for every parameter would stall the GPU on large models.
+        squared: dict[str, torch.Tensor] = {}
         for name, parameter in self.model.named_parameters():
             grad = parameter.grad
             if grad is None:
                 continue
             group = self._group_name(name)
-            value = float(grad.detach().float().norm(2).item())
-            squared[group] = squared.get(group, 0.0) + value * value
+            value = grad.detach().float().pow(2).sum()
+            squared[group] = value if group not in squared else squared[group] + value
         for group, total in squared.items():
-            self.writer.add_scalar(f"gradients/{group}_global_l2", total ** 0.5, step)
+            self.writer.add_scalar(
+                f"gradients/{group}_global_l2", float(total.sqrt().item()), step
+            )
 
     def _log_latents(self, step: int) -> None:
         latent_values = []
