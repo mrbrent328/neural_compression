@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Single-GPU E49 pilot runner for CUDA or ROCm PyTorch."""
-import argparse, hashlib, json, math, random, time
+import argparse, hashlib, json, math, random, time, sys
 from pathlib import Path
 import numpy as np
 import torch
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+from tools.tensorboard_logger import TensorBoardLogger
 from e49_model import E49Config, E49LM
 
 def parse_args():
@@ -26,6 +30,12 @@ def parse_args():
     p.add_argument("--validation-stride", type=int, default=32)
     p.add_argument("--validation-batch-size", type=int, default=4)
     p.add_argument("--log-every", type=int, default=10)
+    p.add_argument("--tensorboard", action="store_true",
+                   help="Log scalars, gradients, latent codes, and constructor activations to TensorBoard")
+    p.add_argument("--tensorboard-dir", type=Path, default=None,
+                   help="TensorBoard log directory (default: OUTPUT_DIR/tensorboard)")
+    p.add_argument("--tensorboard-hist-every", type=int, default=100,
+                   help="Write parameter/activation histograms every N optimizer steps")
     p.add_argument("--seed", type=int, default=4901)
     p.add_argument("--resume", action="store_true")
     p.add_argument("--sampling-mode", choices=["random", "unique_blocks"], default="random",
@@ -248,6 +258,15 @@ def main():
             "each_next_token_target_scored_once":True}}
     if step0 == 0: (a.output_dir/"run_config.json").write_text(json.dumps(info,indent=2)+"\n")
     print(json.dumps(info,indent=2),flush=True)
+    if a.tensorboard_hist_every < 1:
+        raise SystemExit("--tensorboard-hist-every must be >= 1")
+    tb = None
+    if a.tensorboard:
+        tb_dir = a.tensorboard_dir or (a.output_dir / "tensorboard")
+        tb = TensorBoardLogger(tb_dir, model, histogram_every=a.tensorboard_hist_every,
+                               purge_step=step0 if step0 > 0 else None)
+        tb.add_text("run/config", json.dumps(info, indent=2), step=step0)
+        print(f"TensorBoard logs: {tb_dir}", flush=True)
     model.train(); torch.cuda.reset_peak_memory_stats(device)
     started = time.time(); initial_tokens = tokens_seen
     for step in range(step0,planned_steps):
@@ -273,6 +292,15 @@ def main():
                    "peak_reserved_bytes":torch.cuda.max_memory_reserved(device)}
             with metrics.open("a") as f: f.write(json.dumps(row)+"\n")
             print(f"step={step+1}/{planned_steps} tokens={tokens_seen:,} loss={train_loss:.5f} tok/s={row['tokens_per_second']:.1f}",flush=True)
+            if tb is not None:
+                tb.log_step(step+1, {
+                    "train/loss": train_loss,
+                    "train/learning_rate": lr,
+                    "train/tokens_per_second": row["tokens_per_second"],
+                    "resources/peak_allocated_bytes": row["peak_allocated_bytes"],
+                    "resources/peak_reserved_bytes": row["peak_reserved_bytes"],
+                    "progress/tokens_seen": tokens_seen,
+                })
         if (step+1)%a.eval_every_steps == 0 or step+1 == planned_steps:
             val_metrics = evaluate(model,valid,a.context,a.validation_stride,
                                    a.validation_batch_size,device)
@@ -282,6 +310,12 @@ def main():
                    "scored_tokens":val_metrics["scored_tokens"],
                    "validation_stride":a.validation_stride}
             with metrics.open("a") as f: f.write(json.dumps(row)+"\n")
+            if tb is not None:
+                tb.log_scalars(step+1, {
+                    "validation/loss": val_loss,
+                    "validation/perplexity": val_metrics["validation_perplexity"],
+                    "validation/scored_tokens": val_metrics["scored_tokens"],
+                })
             print(f"EVAL step={step+1} val_loss={val_loss:.6f} "
                   f"ppl={row['perplexity']:.4f} tokens={row['scored_tokens']:,}",flush=True)
             if val_loss < best_val_loss:
@@ -305,6 +339,8 @@ def main():
                      "block_sampler":block_sampler.state_dict() if block_sampler is not None else None,
                      "best_val_loss":best_val_loss}
             temp = ckpt.with_suffix(".tmp"); torch.save(state,temp); temp.replace(ckpt)
+    if tb is not None:
+        tb.close()
     print(f"Finished {a.mode}: {tokens_seen:,} tokens; latest={ckpt}; best_val_loss={best_val_loss:.6f}",flush=True)
 
 if __name__ == "__main__":
