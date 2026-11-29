@@ -780,3 +780,18 @@ The implementation adds:
 The first planned run uses the previous medium configuration for 5,000 steps and one seed (1337). It is a revalidation pilot, not a statistically conclusive result. Replication across additional seeds remains required.
 
 **Decision rule:** inspect the selected device before allowing the full run to continue; compare best and final validation loss, train/validation divergence, parameters, checkpoint bytes, throughput, and available memory metrics. Do not declare a latent advantage unless the controls and replications support it.
+
+
+## E50 — Relational and Transformation Compression Planning Checkpoint (2026-11-29)
+
+**Status:** Planning checkpoint only; no executable experiment selected, implemented, or run.
+
+This checkpoint records the current discussion about applying reusable relationships and transformations to the original byte-stream compression problem. The user wants established mathematics used where it genuinely fits, without allowing convenient prior methods to redirect the research question. Northstar is not the active roadmap for this line and must not dictate its architecture.
+
+The possible objects of study include local byte/context relations, relationships between distant sequences or regions, transformations between patterns, and reusable relationships between transformations. Their architectural placement is unresolved. The next conversation should map prior experiments and actual measurements to these questions before proposing one discriminating experiment.
+
+Relevant repository families include E18–E22 relational latent work, E37 minimal persistent relational structure, E40–E41 adaptive residual/relational memory, E43–E45 latent communication and persistent memory, E46 pretrained-model memory integration, and E47–E49 latent/shared-constructor scale and capacity studies. These do not automatically establish a byte-compression result. The raw-byte predictor/range-coder and S4 state-fingerprint work are more directly relevant, but their diagnostics must not be mistaken for a relational-transform compression gain.
+
+Hard constraints remain exact reconstruction, causal and synchronized encoder/decoder state, explicit signaling for information not independently derivable, and complete accounting of model, relation, transform, index, framing, and metadata overhead. See `E50/README.md` and `CONTEXT_HANDOFF_2026-11-29_E50.md` for the full checkpoint.
+
+**Workflow position:** persistent-state review complete; still in proposal/discussion. No scientific question or implementation design approved. Next: map evidence and gaps, then propose exactly one experiment under `PROJECT_WORKFLOW.md`.
