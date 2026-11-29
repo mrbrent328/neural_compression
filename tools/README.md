@@ -2,7 +2,7 @@
 
 ## TensorBoard instrumentation
 
-\`tools/tensorboard_logger.py\` provides optional, observational PyTorch
+`tools/tensorboard_logger.py` provides optional, observational PyTorch
 instrumentation shared by experiments. It logs:
 
 - training/validation scalars supplied by the experiment;
@@ -13,42 +13,42 @@ instrumentation shared by experiments. It logs:
 
 The logger does not alter forward passes, loss functions, gradients, optimizer
 steps, or checkpoints. It only attaches read-only forward hooks to
-\`model.constructor.row_net\` and \`col_net\`, when those modules exist.
+`model.constructor.row_net` and `col_net`, when those modules exist.
 Only the latest detached activation from each is retained.
 
 ### Install
 
 TensorBoard is optional. In the same Python environment as the experiment:
 
-\`\`\`bash
+```bash
 python -m pip install tensorboard
-\`\`\`
+```
 
 ### E49 local pilot
 
-From the repository root, add \`--tensorboard\` to the existing
-\`experiments/e49_train_local.py\` command:
+From the repository root, add `--tensorboard` to the existing
+`experiments/e49_train_local.py` command:
 
-\`\`\`bash
-python experiments/e49_train_local.py \\
-  --mode latent \\
-  --data-dir data/e49_tokens \\
-  --output-dir runs/e49_local_latent \\
-  --vocab-size 32000 \\
-  --tokens 100000 \\
+```bash
+python experiments/e49_train_local.py \
+  --mode latent \
+  --data-dir data/e49_tokens \
+  --output-dir runs/e49_local_latent \
+  --vocab-size 32000 \
+  --tokens 100000 \
   --tensorboard
-\`\`\`
+```
 
-Logs are written to \`runs/e49_local_latent/tensorboard\` by default. Start the
+Logs are written to `runs/e49_local_latent/tensorboard` by default. Start the
 dashboard in another terminal:
 
-\`\`\`bash
+```bash
 tensorboard --logdir runs/e49_local_latent/tensorboard
-\`\`\`
+```
 
 Open the local URL printed by TensorBoard (normally
-\`http://localhost:6006\`). Use \`--tensorboard-dir PATH\` to choose another
-log directory and \`--tensorboard-hist-every N\` to change the histogram
+`http://localhost:6006`). Use `--tensorboard-dir PATH` to choose another
+log directory and `--tensorboard-hist-every N` to change the histogram
 interval (default 100 optimizer steps).
 
 When resuming a run, the writer uses the resumed optimizer step as its
@@ -56,7 +56,7 @@ purge point so stale events beyond the checkpoint are hidden.
 
 ### Design notes and limits
 
-- Scalar logging follows the runner's existing \`--log-every\` and validation
+- Scalar logging follows the runner's existing `--log-every` and validation
   intervals; histogram logging is less frequent to limit overhead.
 - Constructor activation histograms are samples of the latest row/column
   network output observed during the step, not a full archive of every
