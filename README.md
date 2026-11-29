@@ -66,6 +66,10 @@ Early behavioral evaluations also contained insensitive prompts, which led to a 
 
 These results narrowed the research question and changed what experiments were pursued next.
 
+## Shared experiment tooling
+
+Optional PyTorch instrumentation lives in [`tools/`](tools/README.md). The first integration is TensorBoard logging for the single-GPU E49 pilot, including gradient norms, latent-code distributions, and shared-constructor activation/parameter histograms. It is opt-in and does not change training behavior or canonical JSONL/checkpoint outputs.
+
 ## Reproducing the work
 
 The repository contains many historical experiments with different dependencies, datasets, configurations, and hardware assumptions. There is not yet a single one-command reproduction environment for the entire archive.
