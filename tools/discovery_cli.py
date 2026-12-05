@@ -20,6 +20,20 @@ DEFAULT_URL = "http://localhost:1234/v1"
 IGNORES = {".git", ".venv", "venv", "__pycache__", "node_modules", ".pytest_cache"}
 MAX_FILE_BYTES = 120_000
 
+
+def iter_files(folder, max_depth=None):
+    """Walk without descending into caches, hidden repo metadata, or symlinks."""
+    for current, dirs, files in os.walk(folder):
+        dirs[:] = sorted(d for d in dirs
+                         if d not in IGNORES and not (Path(current) / d).is_symlink())
+        depth = len(Path(current).relative_to(folder).parts)
+        if max_depth is not None and depth >= max_depth:
+            dirs[:] = []
+        for name in sorted(files):
+            path = Path(current) / name
+            if not path.is_symlink():
+                yield path
+
 SYSTEM = """You are a research-archaeology assistant for Neural Compression.
 Reconstruct how historical experiments were actually run, their repeatable
 steps, controls, measurements, and governing documents. This is READ-ONLY.
@@ -82,13 +96,23 @@ class Harness:
             raise RuntimeError(f"LM Studio API unavailable: {exc}") from exc
 
     def path(self, value):
-        candidate = (self.root / value).resolve()
+        lexical = self.root / value
+        try:
+            lexical.relative_to(self.root)
+        except ValueError:
+            raise ValueError("Path escapes the permitted project root")
+        current = self.root
+        for part in Path(value).parts:
+            if part in ("", "."):
+                continue
+            current = current / part
+            if current.is_symlink():
+                raise ValueError("Symlinks are not readable")
+        candidate = lexical.resolve()
         try:
             candidate.relative_to(self.root)
         except ValueError:
             raise ValueError("Path escapes the permitted project root")
-        if candidate.is_symlink():
-            raise ValueError("Symlinks are not readable")
         return candidate
 
     def call_tool(self, name, args):
@@ -99,11 +123,8 @@ class Harness:
             pattern = args.get("pattern", "*")
             depth = max(0, min(int(args.get("max_depth", 4)), 8))
             found = []
-            for p in sorted(folder.rglob("*")):
-                rel = p.relative_to(folder)
-                if len(rel.parts) > depth + 1 or any(x in IGNORES for x in rel.parts):
-                    continue
-                if p.is_file() and fnmatch.fnmatch(p.name, pattern):
+            for p in iter_files(folder, max_depth=depth):
+                if fnmatch.fnmatch(p.name, pattern):
                     found.append(str(p.relative_to(self.root)))
                 if len(found) == 500:
                     break
@@ -131,10 +152,8 @@ class Harness:
             folder = self.path(args.get("directory", "."))
             pattern = args.get("file_pattern", "*")
             matches = []
-            for p in sorted(folder.rglob("*")):
-                if not p.is_file() or not fnmatch.fnmatch(p.name, pattern):
-                    continue
-                if any(x in IGNORES for x in p.relative_to(folder).parts):
+            for p in iter_files(folder):
+                if not fnmatch.fnmatch(p.name, pattern):
                     continue
                 try:
                     if p.stat().st_size > MAX_FILE_BYTES:
