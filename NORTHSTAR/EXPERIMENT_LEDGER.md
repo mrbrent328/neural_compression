@@ -48,3 +48,56 @@ Copy this block for each distinct experiment or run family:
 - **RETIRED:** intentionally no longer pursued; preserve the record and reason.
 
 Never upgrade a claim's status based only on code being written.
+
+## Entries (backfilled 2026-12-11 from audit + executed runs; see docs/RUN_QUEUE.md)
+
+### Activation-aware vs SVD low-rank (pre-E18 comparison)
+- **Status:** SHOWN (scoped: Qwen2-0.5B q_proj, rank 48–128, sensitive-prompt caveat applies to exact counts)
+- **Measured:** rank64 logit RMSE 0.0655 (SVD) → 0.0416–0.0435 (activation-aware); rank128 continuations 24/24 vs 23/24.
+
+### E11/E12 decoder capacity / latent capacity
+- **Status:** SHOWN as confound — decoder memorization quantified (117–353 MB decoder for 1.6 MB weight; latent 1–16 identical behavior). Results files mislabeled internally; treat with care.
+
+### E15/E16 relational constructors (pooled / pairwise attention)
+- **Status:** FAILED (held-out werr ≥1.0, no better than zero; no-relation control artifacts missing from summaries)
+
+### E18 functional latent objective (blanket claim)
+- **Status:** RETIRED — function objective worse than weight-MSE (seed 10 materially worse)
+
+### E24–E29 latent geometry
+- **Status:** SHOWN local anisotropy (11–44×, orientation seed-dependent); NOT SHOWN universal axes / curvature→importance (E28 corr −0.374, inversions); further rotation tests RETIRED
+
+### E37 minimal persistent relational structure
+- **Status:** SHOWN across worlds (upgraded by E52, 2026-12-11: 10/10 worlds F1≥0.50, no-relations F1=0 10/10, recon match 10/10; synthetic traversal system only)
+- **Artifacts:** artifacts/250826/E37/ + runs/E52/e52_full.json
+
+### E41 relational concept memory
+- **Status:** SUPPORTED MECHANISM / UNSTABLE IMPLEMENTATION (seed/config pattern unrecorded; artifacts missing — numbers prose-only)
+
+### Test9/Test10 lossless compression
+- **Status:** Test9 mechanism SHOWN exact; whole-file zlib win NOT established (decoder charged 0 for 75% prefix — authors' own correction). Test10 OPEN (code+manifest, no results artifact)
+
+### E43/E44 latent communication (synthetic)
+- **Status:** SHOWN in synthetic protocol (E44: 70.4% vs 1.56% chance, 25/25, shuffled→chance). Pair-aligned decoding; no compression advantage (160 bits / 6-bit answer; gzip oracle 3.84 B/msg)
+- **Artifacts:** E43/results/, E44/results/e44_factorial_summary.json
+
+### E45 persistent latent memory (factorial Phase 3C, 60 runs)
+- **Status:** SHOWN addressing 100% all cells; payload fidelity width-bound (unseen cosine 0.32@8D → 1.00@32D same-width autoencoder). Bytes vs raw fp32 only (no zlib baseline)
+
+### E51 packet transfer (2026-12-11)
+- **Status:** COMPLETED — INCONCLUSIVE/MIXED pre-registered, refined: pair-aligned decoding (swaps 0.55%/1.95%) with transferable sender codes (fresh receiver on frozen trained sender 73.5% vs random-sender 9.0%)
+- **Artifacts:** runs/E51/e51_full.json (aggregate excludes shuffled control from paired mean)
+
+### E52 E37 multi-world replication (2026-12-11)
+- **Status:** COMPLETED — ROBUST (see E37 entry). Artifacts: runs/E52/e52_full.json
+
+### E53 Phase-2 pretrained latent communication (2026-12-11)
+- **Status:** COMPLETED — SUPPORTED. Frozen Qwen2.5-0.5B sender → 20 B packet → frozen SmolLM2-135M receiver injection: paired 96.9%/96.1% (pairs A/B) vs controls ≤14.1% (chance 12.5%), wrong-pair 25.0%, text-oracle 88.3%. Single attribute; answer token present in statement
+- **Artifacts:** runs/E53/e53_full.json
+
+### PS-LM tiny matched pilot (2026-12-11)
+- **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
+- **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json
+
+### E40 / E42
+- **Status:** E40 exact adaptive codec CLOSED engineering-wise (no external-baseline benchmark committed). E42 smoke only (messages-off best at smoke scale); full run OPEN.

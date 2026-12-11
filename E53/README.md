@@ -1,6 +1,10 @@
 # E53 — E43 Phase 2: latent communication between frozen pretrained LMs
 
-**Status:** implemented; smoke-tested (plumbing). Full run: see `docs/RUN_QUEUE.md` item 5.
+**Status:** FULL RUN COMPLETE 2026-12-11 — verdict SUPPORTED.
+Paired 96.9% (pair B 96.1%) vs shuffled 14.1% / random 11.7% / zero 12.5% /
+no-injection 12.5%; wrong-pair 25.0%; text-oracle 88.3%; sender probe
+99.2%. Results: `runs/E53/e53_full.json`. See `docs/RUN_QUEUE.md` item 5
+for caveats (answer token present in statement; single attribute).
 
 ## Design (informed by E51)
 

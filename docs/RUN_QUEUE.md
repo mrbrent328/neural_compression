@@ -105,6 +105,17 @@ SmolLM2-135M receiver injection, fictional entities/colors, controls incl.
 wrong-pair and text-oracle. Smoke verified (oracle 1.0, controls at chance).
 Full run in progress at time of writing; results → `runs/E53/e53_full.json`.
 
+**Result (2026-12-11, 7.2 min wall): SUPPORTED.** Paired A 96.9%, paired B
+96.1% on held-out fictional entities + held-out question template; shuffled
+14.1% / random 11.7% / zero 12.5% / no-injection 12.5% (chance); wrong-pair
+25.0% (partial cross-pair alignment, not zero); text-oracle 88.3% (packet
+receiver beats frozen-reading oracle — note oracle gets no trained adapter);
+sender probe 99.2%/96.1%. Two frozen pretrained models from different
+families/tokenizers communicate a fictional fact through a 20-byte learned
+packet, causally (controls). Caveats: statement literally contains the
+answer token (sender encoding is easy); single attribute, 8 classes;
+adapter alignment is still pair-trained (wrong-pair ≪ paired).
+
 Design exists in `E43_README.md:54-113` (two distinct frozen pretrained
 models, adapters only, entity-disjoint facts, text-budget-matched baseline).
 Build after E51's verdict determines co-trained vs independent adapters.

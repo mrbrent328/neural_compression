@@ -1,0 +1,54 @@
+{
+  "experiment": "E53 E43-Phase2 pretrained latent communication (sequential adapter training)",
+  "smoke": false,
+  "config": {
+    "sender_model": "/tmp/opencode/hf/qwen2.5-0.5b",
+    "receiver_model": "/tmp/opencode/hf/smollm2-135m",
+    "seed": 5301,
+    "train_per_class": 48,
+    "test_per_class": 16,
+    "packet_width": 16,
+    "wire_bytes_per_message": 20,
+    "epochs_a": 30,
+    "epochs_b": 20,
+    "sender_hidden_dim": 896,
+    "candidate_token_ids": [
+      2382,
+      4461,
+      2654,
+      35115,
+      33871,
+      4231,
+      8499,
+      12536
+    ]
+  },
+  "arms_accuracy": {
+    "paired": 0.96875,
+    "shuffled": 0.140625,
+    "random_packet": 0.1171875,
+    "zero_packet": 0.125,
+    "no_injection": 0.125,
+    "text_oracle_no_packet": 0.8828125,
+    "pair_b_paired": 0.9609375,
+    "wrong_pair_a_sender_b_receiver": 0.25
+  },
+  "extra": {
+    "probe_test_accuracy_pair_a": 0.9921875,
+    "probe_test_accuracy_pair_b": 0.9609375
+  },
+  "interpretation": {
+    "paired": 0.96875,
+    "controls": {
+      "shuffled": 0.140625,
+      "random_packet": 0.1171875,
+      "zero_packet": 0.125,
+      "no_injection": 0.125
+    },
+    "max_control": 0.140625,
+    "chance": 0.125,
+    "verdict": "SUPPORTED (paired >=0.40 and >=0.20 above best control)"
+  },
+  "wall_seconds": 431.302120450011,
+  "status": "pretrained-model latent communication test (fictional-entity synthetic task)"
+}
