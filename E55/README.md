@@ -1,6 +1,15 @@
 # E55 — E54 with sender-bottleneck fixes
 
-**Status:** implementing; smoke before full run.
+**Status:** FULL RUN COMPLETE 2026-12-11 — verdict FAIL (fix refuted for shape).
+Color paired 58.6%/60.9% (probes 71.9%/60.2%), shape paired 19.5%/20.3%
+(probes 17.2%/17.2%) — shape WORSE than E54 (28.1%/32.8%, probes 25%/33.6%).
+Post-hoc diagnostic (raw-hidden linear probes, held-out phrasing):
+mean-pooling color 96.1% / shape 76.6%; last-token 16.4%/14.1%;
+concat 50%/16.4%. Last-token hidden is a template shortcut that destroys
+phrasing generalization; E55's pooling change was actively harmful, and
+E54's sender bottleneck is Stage-A packet training (raw mean hidden
+contains the codes at 96%/77%). Follow-up: E56 (mean-only + wider/longer
+sender). Results: `runs/E55/e55_full.json`.
 
 E54 (PARTIAL) diagnosis: receiver saturated sender information; sender
 probes on held-out phrasing were color 54–64% / shape 25–34%. Two suspected

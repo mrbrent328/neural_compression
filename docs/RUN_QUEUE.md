@@ -126,6 +126,17 @@ the bottleneck (shape codes `glyph-a…h` differ by one subtoken; mean
 pooling dilutes). Receiver saturates sender information in both attributes.
 Follow-up E55: distinct shape code words + mean⊕last-token pooling.
 
+## 7. E55 sender-fix test — ✅ RAN 2026-12-11: FAIL (diagnosis refuted, then localized)
+
+Result (`runs/E55/e55_full.json`): color paired 58.6%/60.9%, shape
+19.5%/20.3% (worse than E54); probes color 71.9%/60.2%, shape 17.2%/17.2%.
+Post-hoc raw-hidden probe diagnostic: **mean-pooling probes 96.1% color /
+76.6% shape on held-out phrasing; last-token 16.4%/14.1%; concat 50%/16.4%.**
+Last-token hidden = template shortcut. Conclusion: representation is fine
+(mean-pooled); Stage-A packet training (16-dim STE bottleneck, joint
+probes) is the bottleneck. E56: mean-only pooling, packet 32, wider/longer
+sender training, E55 code words retained.
+
 Design exists in `E43_README.md:54-113` (two distinct frozen pretrained
 models, adapters only, entity-disjoint facts, text-budget-matched baseline).
 Build after E51's verdict determines co-trained vs independent adapters.

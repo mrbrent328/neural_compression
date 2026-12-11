@@ -99,6 +99,10 @@ Never upgrade a claim's status based only on code being written.
 - **Status:** COMPLETED — PARTIAL. Invented code words (answer never in statement), held-out phrasing at test: color paired 49.2%/65.6% (pairs A/B), shape 28.1%/32.8%, controls 9–14%, wrong-pair ≈chance, text-oracle ≈chance. Sender probe bottleneck (shape 25–34%)
 - **Artifacts:** runs/E54/e54_full.json
 
+### E55 sender-fix test (2026-12-11)
+- **Status:** COMPLETED — FAIL. Distinct shape codes + mean⊕last pooling made shape worse (paired 19.5%/20.3%, probes 17.2%). Diagnostic: raw mean-pooled probes 96.1%/76.6% (held-out phrasing) vs last-token ≈chance — Stage-A packet training is the bottleneck, not representation/pooling
+- **Artifacts:** runs/E55/e55_full.json
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json
