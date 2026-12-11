@@ -95,6 +95,10 @@ Never upgrade a claim's status based only on code being written.
 - **Status:** COMPLETED — SUPPORTED. Frozen Qwen2.5-0.5B sender → 20 B packet → frozen SmolLM2-135M receiver injection: paired 96.9%/96.1% (pairs A/B) vs controls ≤14.1% (chance 12.5%), wrong-pair 25.0%, text-oracle 88.3%. Single attribute; answer token present in statement
 - **Artifacts:** runs/E53/e53_full.json
 
+### E54 inferential two-attribute packet (2026-12-11)
+- **Status:** COMPLETED — PARTIAL. Invented code words (answer never in statement), held-out phrasing at test: color paired 49.2%/65.6% (pairs A/B), shape 28.1%/32.8%, controls 9–14%, wrong-pair ≈chance, text-oracle ≈chance. Sender probe bottleneck (shape 25–34%)
+- **Artifacts:** runs/E54/e54_full.json
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json

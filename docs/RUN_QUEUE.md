@@ -116,6 +116,16 @@ packet, causally (controls). Caveats: statement literally contains the
 answer token (sender encoding is easy); single attribute, 8 classes;
 adapter alignment is still pair-trained (wrong-pair ≪ paired).
 
+## 6. E54 inferential two-attribute — ✅ RAN 2026-12-11: PARTIAL
+
+Result (`runs/E54/e54_full.json`, 15.3 min): color paired 49.2% (B 65.6%),
+shape paired 28.1% (B 32.8%); controls 9–14%; wrong-pair ≈chance;
+text-oracle ≈chance (predicted). Sender probes: color 54–64%, shape
+25–34% — sender inference from invented codes under held-out phrasing is
+the bottleneck (shape codes `glyph-a…h` differ by one subtoken; mean
+pooling dilutes). Receiver saturates sender information in both attributes.
+Follow-up E55: distinct shape code words + mean⊕last-token pooling.
+
 Design exists in `E43_README.md:54-113` (two distinct frozen pretrained
 models, adapters only, entity-disjoint facts, text-budget-matched baseline).
 Build after E51's verdict determines co-trained vs independent adapters.

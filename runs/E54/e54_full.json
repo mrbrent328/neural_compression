@@ -1,0 +1,89 @@
+{
+  "experiment": "E54 inferential sender + two-attribute packet (extends E53)",
+  "smoke": false,
+  "config": {
+    "sender_model": "/tmp/opencode/hf/qwen2.5-0.5b",
+    "receiver_model": "/tmp/opencode/hf/smollm2-135m",
+    "seed": 5401,
+    "train_per_color": 48,
+    "test_per_color": 16,
+    "packet_width": 16,
+    "wire_bytes_per_message": 20,
+    "epochs_a": 30,
+    "epochs_b": 20,
+    "colors": [
+      "red",
+      "blue",
+      "green",
+      "amber",
+      "violet",
+      "gold",
+      "silver",
+      "coral"
+    ],
+    "shapes": [
+      "sphere",
+      "cone",
+      "prism",
+      "helix",
+      "wedge",
+      "spiral",
+      "pyramid",
+      "cylinder"
+    ],
+    "color_codes": [
+      "zel",
+      "mor",
+      "tav",
+      "quill",
+      "sarn",
+      "vex",
+      "olm",
+      "pri"
+    ],
+    "shape_codes": [
+      "glyph-a",
+      "glyph-b",
+      "glyph-c",
+      "glyph-d",
+      "glyph-e",
+      "glyph-f",
+      "glyph-g",
+      "glyph-h"
+    ]
+  },
+  "arms_accuracy": {
+    "color_paired": 0.4921875,
+    "color_shuffled": 0.109375,
+    "color_random_packet": 0.140625,
+    "color_zero_packet": 0.125,
+    "color_no_injection": 0.125,
+    "shape_paired": 0.28125,
+    "shape_shuffled": 0.1171875,
+    "shape_random_packet": 0.09375,
+    "shape_zero_packet": 0.109375,
+    "shape_no_injection": 0.109375,
+    "color_text_oracle_no_packet": 0.125,
+    "shape_text_oracle_no_packet": 0.109375,
+    "pair_b_color_paired": 0.65625,
+    "pair_b_shape_paired": 0.328125,
+    "wrong_pair_color": 0.140625,
+    "wrong_pair_shape": 0.1328125
+  },
+  "extra": {
+    "probe_color_acc_a": 0.5390625,
+    "probe_shape_acc_a": 0.25,
+    "probe_color_acc_b": 0.640625,
+    "probe_shape_acc_b": 0.3359375
+  },
+  "interpretation": {
+    "color_paired": 0.4921875,
+    "shape_paired": 0.28125,
+    "color_max_control": 0.140625,
+    "shape_max_control": 0.1171875,
+    "chance": 0.125,
+    "verdict": "PARTIAL (both attributes above controls by >0.10, below SUPPORTED)"
+  },
+  "wall_seconds": 920.0178331399802,
+  "status": "inferential two-attribute pretrained latent communication test"
+}

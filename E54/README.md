@@ -1,6 +1,11 @@
 # E54 — Inferential sender + two-attribute packet
 
-**Status:** implementing; smoke-tested before full run (see RUN_QUEUE).
+**Status:** FULL RUN COMPLETE 2026-12-11 — verdict PARTIAL.
+Color paired 49.2% (pair B 65.6%), shape paired 28.1% (B 32.8%); controls
+9–14% (chance 12.5%); wrong-pair ≈chance; text-oracle ≈chance (as predicted).
+Bottleneck is sender-side: probes color 54–64%, shape 25–34% on held-out
+phrasing (vs 99% direct-answer probe in E53). Receiver ≈ saturates sender
+information. Results: `runs/E54/e54_full.json`. Follow-up fix = E55.
 
 Extends E53 (Phase-2 pretrained communication, SUPPORTED) removing its two
 main caveats:
