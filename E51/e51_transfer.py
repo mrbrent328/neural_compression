@@ -327,7 +327,7 @@ def aggregate(per_seed: list[dict]) -> dict:
         return mean_sd(vals)
 
     agg = {
-        "arm1_paired": flat("arm1_paired"),
+        "arm1_paired": mean_sd([r["arm1_paired"][k] for r in per_seed for k in ("A", "B")]),
         "arm1_shuffled_control": mean_sd([r["arm1_paired"].get("A_shuffled_control") for r in per_seed]),
         "arm2a_adapter_swap": flat("arm2a_adapter_swap"),
         "arm2b_full_swap": flat("arm2b_full_swap"),

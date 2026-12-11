@@ -1,0 +1,325 @@
+{
+  "experiment": "E51 packet transfer: private codebook vs transferable structure",
+  "smoke": false,
+  "config": {
+    "dataset_seeds": [
+      101,
+      102,
+      103
+    ],
+    "model_seeds": [
+      43,
+      44
+    ],
+    "receiver_inits": [
+      3101,
+      3102
+    ],
+    "epochs": 60,
+    "widths": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "bits_sweep": true,
+    "device": "cpu"
+  },
+  "per_dataset_seed": [
+    {
+      "dataset_seed": 101,
+      "arm1_paired": {
+        "A": 0.716796875,
+        "B": 0.701171875,
+        "A_shuffled_control": 0.01171875
+      },
+      "arm2a_adapter_swap": {
+        "A_sender_B_receiver": 0.01171875,
+        "B_sender_A_receiver": 0.005859375
+      },
+      "arm2b_full_swap": {
+        "A_sender_C_receiver": 0.009765625,
+        "C_sender_A_receiver": 0.013671875
+      },
+      "arm3_frozen_sender_fresh_receiver": {
+        "accuracies": [
+          0.75390625,
+          0.736328125
+        ],
+        "val_curves": [
+          {
+            "5": 0.265625,
+            "10": 0.51953125,
+            "20": 0.71484375,
+            "40": 0.8125,
+            "60": 0.84765625
+          },
+          {
+            "5": 0.2265625,
+            "10": 0.47265625,
+            "20": 0.6875,
+            "40": 0.80859375,
+            "60": 0.828125
+          }
+        ],
+        "sender_fingerprint_unchanged": true
+      },
+      "arm4_random_sender_fresh_receiver": {
+        "accuracies": [
+          0.05859375,
+          0.087890625
+        ],
+        "val_curves": [
+          {
+            "5": 0.015625,
+            "10": 0.0234375,
+            "20": 0.01953125,
+            "40": 0.0546875,
+            "60": 0.0625
+          },
+          {
+            "5": 0.015625,
+            "10": 0.0234375,
+            "20": 0.01953125,
+            "40": 0.06640625,
+            "60": 0.08984375
+          }
+        ]
+      },
+      "arm5_bits_sweep_paired_accuracy": {
+        "1": 0.076171875,
+        "2": 0.212890625,
+        "4": 0.49609375,
+        "8": 0.625,
+        "16": 0.716796875
+      }
+    },
+    {
+      "dataset_seed": 102,
+      "arm1_paired": {
+        "A": 0.7578125,
+        "B": 0.693359375,
+        "A_shuffled_control": 0.013671875
+      },
+      "arm2a_adapter_swap": {
+        "A_sender_B_receiver": 0.00390625,
+        "B_sender_A_receiver": 0.001953125
+      },
+      "arm2b_full_swap": {
+        "A_sender_C_receiver": 0.046875,
+        "C_sender_A_receiver": 0.01953125
+      },
+      "arm3_frozen_sender_fresh_receiver": {
+        "accuracies": [
+          0.76953125,
+          0.7734375
+        ],
+        "val_curves": [
+          {
+            "5": 0.31640625,
+            "10": 0.5078125,
+            "20": 0.77734375,
+            "40": 0.87890625,
+            "60": 0.90234375
+          },
+          {
+            "5": 0.27734375,
+            "10": 0.48046875,
+            "20": 0.7578125,
+            "40": 0.87109375,
+            "60": 0.91015625
+          }
+        ],
+        "sender_fingerprint_unchanged": true
+      },
+      "arm4_random_sender_fresh_receiver": {
+        "accuracies": [
+          0.09375,
+          0.10546875
+        ],
+        "val_curves": [
+          {
+            "5": 0.0078125,
+            "10": 0.0078125,
+            "20": 0.0078125,
+            "40": 0.0703125,
+            "60": 0.0859375
+          },
+          {
+            "5": 0.02734375,
+            "10": 0.015625,
+            "20": 0.03125,
+            "40": 0.0546875,
+            "60": 0.078125
+          }
+        ]
+      },
+      "arm5_bits_sweep_paired_accuracy": {
+        "1": 0.060546875,
+        "2": 0.169921875,
+        "4": 0.494140625,
+        "8": 0.638671875,
+        "16": 0.7578125
+      }
+    },
+    {
+      "dataset_seed": 103,
+      "arm1_paired": {
+        "A": 0.689453125,
+        "B": 0.693359375,
+        "A_shuffled_control": 0.009765625
+      },
+      "arm2a_adapter_swap": {
+        "A_sender_B_receiver": 0.009765625,
+        "B_sender_A_receiver": 0.0
+      },
+      "arm2b_full_swap": {
+        "A_sender_C_receiver": 0.015625,
+        "C_sender_A_receiver": 0.01171875
+      },
+      "arm3_frozen_sender_fresh_receiver": {
+        "accuracies": [
+          0.67578125,
+          0.703125
+        ],
+        "val_curves": [
+          {
+            "5": 0.2421875,
+            "10": 0.40234375,
+            "20": 0.62109375,
+            "40": 0.7734375,
+            "60": 0.81640625
+          },
+          {
+            "5": 0.29296875,
+            "10": 0.46875,
+            "20": 0.66796875,
+            "40": 0.765625,
+            "60": 0.80859375
+          }
+        ],
+        "sender_fingerprint_unchanged": true
+      },
+      "arm4_random_sender_fresh_receiver": {
+        "accuracies": [
+          0.111328125,
+          0.083984375
+        ],
+        "val_curves": [
+          {
+            "5": 0.0078125,
+            "10": 0.0078125,
+            "20": 0.04296875,
+            "40": 0.0703125,
+            "60": 0.10546875
+          },
+          {
+            "5": 0.01171875,
+            "10": 0.01171875,
+            "20": 0.015625,
+            "40": 0.08203125,
+            "60": 0.1015625
+          }
+        ]
+      },
+      "arm5_bits_sweep_paired_accuracy": {
+        "1": 0.099609375,
+        "2": 0.181640625,
+        "4": 0.439453125,
+        "8": 0.619140625,
+        "16": 0.689453125
+      }
+    }
+  ],
+  "aggregate": {
+    "arm1_paired": {
+      "mean": 0.7086588541666666,
+      "sd": 0.02598219119782056,
+      "n": 6,
+      "values": [
+        0.716796875,
+        0.701171875,
+        0.7578125,
+        0.693359375,
+        0.689453125,
+        0.693359375
+      ]
+    },
+    "arm1_shuffled_control": {
+      "mean": 0.01171875,
+      "sd": 0.001953125,
+      "n": 3,
+      "values": [
+        0.01171875,
+        0.013671875,
+        0.009765625
+      ]
+    },
+    "arm2a_adapter_swap": {
+      "mean": 0.005533854166666667,
+      "sd": 0.004524622487993243,
+      "n": 6,
+      "values": [
+        0.01171875,
+        0.005859375,
+        0.00390625,
+        0.001953125,
+        0.009765625,
+        0.0
+      ]
+    },
+    "arm2b_full_swap": {
+      "mean": 0.01953125,
+      "sd": 0.013810679320049757,
+      "n": 6,
+      "values": [
+        0.009765625,
+        0.013671875,
+        0.046875,
+        0.01953125,
+        0.015625,
+        0.01171875
+      ]
+    },
+    "arm3_frozen_sender_fresh_receiver": {
+      "mean": 0.7353515625,
+      "sd": 0.03886178904091958,
+      "n": 6,
+      "values": [
+        0.75390625,
+        0.736328125,
+        0.76953125,
+        0.7734375,
+        0.67578125,
+        0.703125
+      ]
+    },
+    "arm4_random_sender_fresh_receiver": {
+      "mean": 0.09016927083333333,
+      "sd": 0.01862821232959175,
+      "n": 6,
+      "values": [
+        0.05859375,
+        0.087890625,
+        0.09375,
+        0.10546875,
+        0.111328125,
+        0.083984375
+      ]
+    },
+    "interpretation": {
+      "chance": 0.015625,
+      "swap_mean": 0.005533854166666667,
+      "arm3_mean": 0.7353515625,
+      "arm4_mean": 0.09016927083333333,
+      "verdict": "INCONCLUSIVE/MIXED (swap at chance but fresh receiver beats random-sender control)",
+      "thresholds": {
+        "swap_transferable_above": 0.05,
+        "arm3_vs_arm4_tolerance": 0.02
+      }
+    }
+  },
+  "wall_seconds": 18.15121113898931,
+  "status": "synthetic transfer test; not pretrained-LM or compression evidence"
+}

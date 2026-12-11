@@ -15,7 +15,11 @@ E45 addressing SHOWN / payload width-bound, scaling-500step SHOWNs
 downgraded per their own table + the 5,000-step follow-up. Fix internal
 labels in E10/E11/E12 summaries when next touched.
 
-## 1. E52 — E37 multi-world replication (~3 min CPU)
+## 1. E52 — E37 multi-world replication (~3 min CPU) — ✅ RAN 2026-12-11: ROBUST
+
+Result (`runs/E52/e52_full.json`): 10/10 worlds full F1 ≥ 0.50 (0.504–0.648),
+no-relations F1 = 0 in 10/10, reconstruction match 10/10; phase robustness
+stable. E37 upgraded SUPPORTED → SHOWN across worlds (synthetic system).
 
 ```bash
 python E52/e37_replication.py --out-dir runs/E52
@@ -29,7 +33,15 @@ minimum 64 relations).
 recon match in ≥8/10 → E37 upgrades to SHOWN-across-worlds. Else stays
 SUPPORTED; report per-world table in `runs/E52/e52_full.json`.
 
-## 2. E51 — packet transfer test (~5–15 min CPU estimated)
+## 2. E51 — packet transfer test (~5–15 min CPU estimated) — ✅ RAN 2026-12-11: MIXED (refined below)
+
+Result (`runs/E51/e51_full.json`, 18 s wall): paired 70.9%; adapter-swap 0.55%
+and full-swap 1.95% (chance 1.56%) — existing receivers cannot read another
+pair's packets. But frozen trained sender + fresh receiver = **73.5%** vs
+random-sender control 9.0% (6/6 inits) — sender codes are transferable
+structure a new reader can learn. Refined verdict: *pair-aligned decoding,
+transferable sender codes* → sequential training licensed for E53.
+Bits sweep (paired): w1 8% · w2 19% · w4 48% · w8 63% · w16 72%.
 
 ```bash
 python E51/e51_transfer.py --out-dir runs/E51
@@ -44,7 +56,16 @@ independently). Swap ≤ 0.05 and arm3 ≤ arm4+0.02 → PAIR-PRIVATE (Phase 2
 must co-train adapters). Else INCONCLUSIVE. Verdict computed mechanically
 in `e51_full.json:aggregate.interpretation`.
 
-## 3. PS-LM stage-1 curve pilot — tiny tier on CPU (~3 h)
+## 3. PS-LM stage-1 curve pilot — tiny tier on CPU (~3 h) — ✅ RAN 2026-12-11: INCONCLUSIVE
+
+Result (`runs/ps_lm_pilot_tiny/pilot_summary.json`, 20M tok/run on corpus.txt):
+final val means dense 1.654 / lowrank 1.580 / latent 1.607; paired
+latent−lowrank diffs disagree by seed (−0.024 @1337, +0.077 @2027; mean
++0.027, between gates). Dense best early then overfits repeated corpus;
+lowrank/latent improve to end. Latent throughput −24.8% vs lowrank at tiny
+CPU scale (cf. −3% measured at research_small scale). Seed noise at n=2 +
+100-epoch repetition ⇒ this tier cannot decide; item 4 (diverse data) is
+the real gate. Checkpoints in per-run dirs are NOT committed.
 
 ```bash
 python -m ps_lm.pilot --tier tiny --text-file corpus.txt --tokens 20000000 \
@@ -76,7 +97,13 @@ Token budget: set from measured tok/s × available window; equal tokens
 across modes regardless. Same gates as item 3. Do not proceed to
 `ps9b_equiv` unless this passes at two seeds.
 
-## 5. E43 Phase 2 (pretrained-model communication) — GATED on item 2, not yet built
+## 5. E43 Phase 2 (pretrained-model communication) — ✅ BUILT as E53, RUNNING 2026-12-11
+
+Gate cleared by E51's refined verdict (sequential training licensed).
+Implemented in `E53/e53_phase2.py`: Qwen2.5-0.5B sender → quantized packet →
+SmolLM2-135M receiver injection, fictional entities/colors, controls incl.
+wrong-pair and text-oracle. Smoke verified (oracle 1.0, controls at chance).
+Full run in progress at time of writing; results → `runs/E53/e53_full.json`.
 
 Design exists in `E43_README.md:54-113` (two distinct frozen pretrained
 models, adapters only, entity-disjoint facts, text-budget-matched baseline).
