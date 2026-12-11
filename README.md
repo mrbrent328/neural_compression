@@ -135,6 +135,21 @@ This project is exploratory research. Results are subject to the limitations des
 
 The synthetic latent-communication protocol and its ten-seed replication are documented in [E43_README.md](E43_README.md), with uploaded results archived under [E43/results/](E43/results/). The next randomized-world robustness experiment is isolated under [E44/](E44/README.md). These experiments are synthetic protocol studies; they do not yet establish pretrained-model communication or a compression advantage.
 
+## PS-LM — 9B-class latent/shared-constructor system (2026-12-11)
+
+[`ps_lm/`](ps_lm/) is a complete, testable system built on the
+latent/shared-constructor thesis above: model (dense/lowrank/latent matched
+shell, optional Qwen-style 3:1 GatedDeltaNet hybrid), shared coordinate
+constructor with factor caching, matched trainer, cached generation/chat
+interaction layer, evaluation, dense-materialisation export, and honest
+parameter/FLOP accounting against Qwen3.5-9B. At Qwen3.5-9B LM geometry the
+latent preset is 8.36B dense-equivalent / 3.54B persistent parameters.
+Design, literature corroboration (Basis Sharing, VeRA/VB-LoRA, HyperLoRA,
+ASVD/Dobi-SVD, GDN), staged falsification protocol, and limits:
+[docs/PSLM_9B_DESIGN.md](docs/PSLM_9B_DESIGN.md). Nothing was trained for
+capability; `python -m unittest discover -s tests -p 'test_ps_lm.py'` (17
+tests) verifies the code paths. Start with `python -m ps_lm info --preset ps9b_equiv`.
+
 ## E49 — LLM-scale matched architecture test
 
 E49 now contains a Llama-7B-class decoder configuration and matched dense,
