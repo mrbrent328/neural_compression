@@ -116,6 +116,12 @@ multiplier**, cosine or cosine-restart schedules, bf16 autocast (fp32 master),
 grad-accum, best-val + latest(resumable) checkpoints, JSONL metrics,
 E49-format uint32 bins or plain text. `--smoke` = 2-step plumbing test.
 
+**Pilot runner:** `python -m ps_lm.pilot --tier tiny|research_small ...`
+(`ps_lm/pilot.py`) executes the matched arms, interpolates val-loss curves
+at common token fractions, computes paired latent−low-rank diffs and
+throughput overhead, and applies the gates below mechanically. Full run
+queue with costs: `docs/RUN_QUEUE.md` items 3–4.
+
 **Staged protocol (the actual experiment ladder — do not jump to 9B):**
 0. ✅ Smoke (done in this session): all modes fwd/bwd, cache/materialise
    equivalence, trainer checkpoint → chat/eval/export round-trips.

@@ -1,0 +1,96 @@
+# Run queue — designed tests awaiting free compute
+
+Designed and smoke-tested 2026-12-11. **Smoke results are plumbing checks,
+not evidence.** Run in order; each item's decision rule gates the next
+where stated. Times below are measured on this CPU-only box unless noted.
+
+## 0. (Doc task, zero compute) Fill the NORTHSTAR ledger
+
+`NORTHSTAR/EXPERIMENT_LEDGER.md` currently has zero entries. Transcribe the
+classifications from `NEURAL_COMPRESSION_AUDIT.md` (activation-aware SHOWN;
+E15/E16 FAILED; E18 blanket claim RETIRED; E24–E29 geometry SHOWN-local /
+axes NOT SHOWN; E41 SUPPORTED/UNSTABLE; Test10 OPEN) plus: E37 SUPPORTED
+(single world, pending item 1), E43/E44 SHOWN-in-synthetic-protocol,
+E45 addressing SHOWN / payload width-bound, scaling-500step SHOWNs
+downgraded per their own table + the 5,000-step follow-up. Fix internal
+labels in E10/E11/E12 summaries when next touched.
+
+## 1. E52 — E37 multi-world replication (~3 min CPU)
+
+```bash
+python E52/e37_replication.py --out-dir runs/E52
+# optional: python E52/e37_replication.py --phase-robustness --out-dir runs/E52   (+~2 min)
+```
+
+10 worlds × 16.4 s measured. Smoke already verified: world 36 reproduces
+committed E37 exactly (recon 0.1717, full F1 0.5534, no-relations F1 0.0,
+minimum 64 relations).
+**Gate:** ROBUST iff F1 ≥ 0.50 in ≥8/10 worlds, no-relations F1 = 0 in all,
+recon match in ≥8/10 → E37 upgrades to SHOWN-across-worlds. Else stays
+SUPPORTED; report per-world table in `runs/E52/e52_full.json`.
+
+## 2. E51 — packet transfer test (~5–15 min CPU estimated)
+
+```bash
+python E51/e51_transfer.py --out-dir runs/E51
+```
+
+3 dataset seeds × 12 trainings (pairs A/B/C, fresh receivers ×2 inits ×2
+sender conditions, bits sweep 1/2/4/8/16) × 60 epochs. Smoke extrapolated
+from 21 epoch-units in ~1 s → order 10² epoch-units/min; measure actuals
+from per-seed timing lines in the output.
+**Gate:** swap > 0.05 → TRANSFERABLE (Phase 2 may train sender/receiver
+independently). Swap ≤ 0.05 and arm3 ≤ arm4+0.02 → PAIR-PRIVATE (Phase 2
+must co-train adapters). Else INCONCLUSIVE. Verdict computed mechanically
+in `e51_full.json:aggregate.interpretation`.
+
+## 3. PS-LM stage-1 curve pilot — tiny tier on CPU (~3 h)
+
+```bash
+python -m ps_lm.pilot --tier tiny --text-file corpus.txt --tokens 20000000 \
+  --seeds 1337 2027 --output-dir runs/ps_lm_pilot_tiny
+```
+
+6 runs (3 modes × 2 seeds) × 20M tokens. Tiny tier measured ~10–18k tok/s
+on this box (batch-2 smoke; expect similar at batch 16) → ~20–35 min/run.
+Curves interpolated at 25/50/75/100% tokens; paired latent−lowrank diff
+per seed. **Gate:** mean diff ≤ +0.02 nats → stage-2 sweep justified;
+> +0.05 → STOP/PIVOT (Plan B: post-hoc dense→latent distillation, design
+doc §4); between → inconclusive, report curves. Output:
+`runs/ps_lm_pilot_tiny/pilot_summary.json` (+ per-run `metrics.jsonl`).
+
+## 4. PS-LM stage-1 — research_small tier on GPU (half day, gated on item 3)
+
+Systems pilot FIRST (100 steps/mode, measure tok/s + peak memory; kill if
+latent overhead >15% vs low-rank), then:
+
+```bash
+# data: 32k-vocab bins (see experiments/E49_LLM_SCALE.md; ~5 GB cache, check disk first)
+python experiments/e49_download_fineweb.py --output-dir data/e49_fineweb_v1
+python -m ps_lm.pilot --tier research_small --data-dir data/e49_fineweb_v1 \
+  --tokens 50000000 --seeds 1337 2027 --bf16 --output-dir runs/ps_lm_pilot_rs
+```
+
+CPU at this tier measured ~700 tok/s (50M tokens ≈ 20 h/run) — GPU only.
+Token budget: set from measured tok/s × available window; equal tokens
+across modes regardless. Same gates as item 3. Do not proceed to
+`ps9b_equiv` unless this passes at two seeds.
+
+## 5. E43 Phase 2 (pretrained-model communication) — GATED on item 2, not yet built
+
+Design exists in `E43_README.md:54-113` (two distinct frozen pretrained
+models, adapters only, entity-disjoint facts, text-budget-matched baseline).
+Build after E51's verdict determines co-trained vs independent adapters.
+Needs: two small downloadable checkpoints (e.g. Qwen2.5-0.5B + Qwen3-0.6B
+class; ~1–2 GB total — check disk), activation capture/injection reuse
+from `E46/e46b_memory_adapter.py`, and a GPU or patient CPU budget for
+~10³ frozen forward passes. Estimated design+build: one focused session.
+
+## Smoke-test inventory (already executed, plumbing only)
+
+| Test | Suite | Result |
+|---|---|---|
+| E51 arms execute, sender frozen, verdict logic | `tests/test_e51_transfer.py` | 3/3 pass, ~1 s |
+| E52 world-36 reproduction vs committed E37 | `tests/test_e52_replication.py` | pass, 16.4 s |
+| PS-LM pilot smoke + decision thresholds | `tests/test_pslm_pilot.py` | 2/2 pass |
+| PS-LM core (model/cache/materialise/eval/train) | `tests/test_ps_lm.py` | 17/17 pass |
