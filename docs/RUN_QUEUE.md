@@ -137,6 +137,18 @@ Last-token hidden = template shortcut. Conclusion: representation is fine
 probes) is the bottleneck. E56: mean-only pooling, packet 32, wider/longer
 sender training, E55 code words retained.
 
+## 8. E56 sender-capacity fix — ✅ RAN 2026-12-11: SUPPORTED
+
+Result (`runs/E56/e56_full.json`, 15.5 min): color paired 79.7% (B 95.3%),
+shape paired 83.6% (B 79.7%); probes color 85.2%/98.4%, shape 81.3%/79.7%
+(raw ceilings 96.1%/76.6%); controls ≤13.3%; wrong-pair 15.6%/8.6%;
+text-oracle ≈chance. Vs E54 shape paired 28.1%→83.6%. **Two inferred
+attributes (never stated), one 36-byte packet, unseen entities, held-out
+sender phrasing + receiver questions: SUPPORTED.** Caveats: arbitrary
+code mapping learned from training entities; pair alignment required
+(wrong-pair ≈chance; fresh receivers can learn a trained sender per
+E51/E53); 36 B for 6 bits — no compression claim.
+
 Design exists in `E43_README.md:54-113` (two distinct frozen pretrained
 models, adapters only, entity-disjoint facts, text-budget-matched baseline).
 Build after E51's verdict determines co-trained vs independent adapters.
