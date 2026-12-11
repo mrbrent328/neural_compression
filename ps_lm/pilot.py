@@ -32,7 +32,7 @@ from .train import TrainConfig, train
 
 TIERS = {
     "tiny": {"preset": "tiny", "batch_size": 16, "grad_accum": 1, "context": 256},
-    "research_small": {"preset": "research_small", "batch_size": 8, "grad_accum": 2, "context": 1024},
+    "research_small": {"preset": "research_small", "batch_size": 8, "grad_accum": 2, "context": 1024, "vocab_size": 32000},
 }
 
 DECISION = {"proceed_within_nats": 0.02, "stop_behind_nats": 0.05,
@@ -146,7 +146,7 @@ def run_pilot(pc: PilotConfig) -> dict:
                 text_file=pc.text_file, tokenizer=pc.tokenizer,
                 output_dir=pc.output_dir, steps=steps,
                 batch_size=tier["batch_size"], grad_accum=tier["grad_accum"],
-                context=tier["context"], seed=seed,
+                context=tier["context"], vocab_size=tier.get("vocab_size"), seed=seed,
                 eval_every=max(1, steps // 20), log_every=max(1, steps // 20),
                 eval_batches=8, device=pc.device, bf16=pc.bf16,
                 constructor_lr_mult=pc.constructor_lr_mult, smoke=pc.smoke,

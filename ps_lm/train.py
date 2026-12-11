@@ -46,6 +46,7 @@ class TrainConfig:
     batch_size: int = 8
     grad_accum: int = 1
     context: int | None = None
+    vocab_size: int | None = None
     lr: float = 3e-4
     min_lr_ratio: float = 0.1
     warmup_steps: int = 20
@@ -69,6 +70,10 @@ class TrainConfig:
         cfg = get_preset(self.preset, self.mode)
         if self.context:
             cfg.context = self.context
+        if self.vocab_size:
+            cfg.vocab_size = self.vocab_size
+            if cfg.tie_embeddings and cfg.vocab_size < 256:
+                pass  # tiny byte preset already 260
         cfg.validate()
         return cfg
 
