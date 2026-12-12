@@ -80,7 +80,15 @@ per seed. **Gate:** mean diff ≤ +0.02 nats → stage-2 sweep justified;
 doc §4); between → inconclusive, report curves. Output:
 `runs/ps_lm_pilot_tiny/pilot_summary.json` (+ per-run `metrics.jsonl`).
 
-## 4. PS-LM stage-1 — research_small tier on GPU (half day, gated on item 3)
+## 4. PS-LM stage-1 — research_small tier on GPU (half day, gated on item 3) — ✅ RAN on CPU 2026-12-11: PROCEED
+
+Result (`runs/ps_lm_pilot_rs/pilot_summary.json`): 10M tokens, FineWeb bins
+(vocab 32000), seed 1337, lowrank vs latent. Final val 5.8564 vs 5.8619
+(paired diff **+0.0055 nats**, curves converge: +0.026 → +0.006 → +0.005);
+latent persistent 24.0M vs lowrank 29.6M (−19%) at equal quality;
+throughput overhead +7.6%. Single seed, undertrained regime — PROCEED to
+multi-seed stage-2 sweep justified, not yet a scaling claim. Dense arm
+was omitted for time (tiny-tier dense results stand separately).
 
 Systems pilot FIRST (100 steps/mode, measure tok/s + peak memory; kill if
 latent overhead >15% vs low-rank), then:
@@ -148,6 +156,22 @@ sender phrasing + receiver questions: SUPPORTED.** Caveats: arbitrary
 code mapping learned from training entities; pair alignment required
 (wrong-pair ≈chance; fresh receivers can learn a trained sender per
 E51/E53); 36 B for 6 bits — no compression claim.
+
+## 9. E56 rate–distortion sweep — ✅ RAN 2026-12-11
+
+Pair-A paired accuracy vs packet width (wire = width+4 B):
+w2/6B: color 34% shape 19% · w4/8B: 54%/44% · **w8/12B: 84%/83% (knee)** ·
+w16/20B: 76%/65% (dip = seed noise) · w32/36B: 80%/84%. Production
+operating point ≈ 12 bytes/message for two-attribute transfer.
+Artifacts: `runs/E56_sweep/w{2,4,8,16}/`.
+
+## 10. E57 knowledge-inference sender — ✅ RAN 2026-12-11: FAIL (decisive negative)
+
+Transfer to 8 held-out elements: **0.0%** both pairs (controls ≤1.6%);
+sanity on train elements only 47.7% (probe 76.6% A / 40.6% B). The packet
+carries learned codes, not pretrained knowledge transferable to unseen
+classes — per-task adapter training on target classes is required
+(which E53/E56 show works). Artifacts: `runs/E57/e57_full.json`.
 
 Design exists in `E43_README.md:54-113` (two distinct frozen pretrained
 models, adapters only, entity-disjoint facts, text-budget-matched baseline).

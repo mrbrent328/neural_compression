@@ -1,6 +1,10 @@
 # E57 — Knowledge-inference sender (held-out elements)
 
-**Status:** implementing; smoke before full run (queued in RUN_QUEUE item 9).
+**Status:** FULL RUN COMPLETE 2026-12-11 — verdict FAIL (decisive negative).
+Transfer (held-out elements) 0.0% both pairs vs controls ≤1.6%; sanity
+(train elements, held-out phrasing) 47.7%, probes 76.6%/40.6%. Packet
+carries learned codes, not zero-shot pretrained knowledge. Results:
+`runs/E57/e57_full.json`.
 
 Question E56 didn't answer: does the packet carry **pretrained knowledge**,
 or only mappings learned from training entities? Statements contain only

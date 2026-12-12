@@ -1,0 +1,103 @@
+{
+  "experiment": "E57 knowledge-inference sender (held-out elements)",
+  "smoke": false,
+  "config": {
+    "seed": 5701,
+    "train_elements": [
+      [
+        "H",
+        "hydrogen"
+      ],
+      [
+        "O",
+        "oxygen"
+      ],
+      [
+        "C",
+        "carbon"
+      ],
+      [
+        "N",
+        "nitrogen"
+      ],
+      [
+        "Fe",
+        "iron"
+      ],
+      [
+        "Cu",
+        "copper"
+      ],
+      [
+        "Ag",
+        "silver"
+      ],
+      [
+        "Au",
+        "gold"
+      ]
+    ],
+    "test_elements": [
+      [
+        "He",
+        "helium"
+      ],
+      [
+        "Li",
+        "lithium"
+      ],
+      [
+        "Na",
+        "sodium"
+      ],
+      [
+        "Ca",
+        "calcium"
+      ],
+      [
+        "Zn",
+        "zinc"
+      ],
+      [
+        "Pb",
+        "lead"
+      ],
+      [
+        "Sn",
+        "tin"
+      ],
+      [
+        "Hg",
+        "mercury"
+      ]
+    ],
+    "train_per_element": 48,
+    "test_per_element": 16,
+    "packet_width": 32,
+    "wire_bytes": 36,
+    "epochs_a": 150,
+    "epochs_b": 20
+  },
+  "arms_accuracy": {
+    "sanity_train_elements": 0.4765625,
+    "transfer_paired": 0.0,
+    "transfer_shuffled": 0.0,
+    "transfer_random_packet": 0.015625,
+    "transfer_zero_packet": 0.0,
+    "transfer_no_injection": 0.0,
+    "pair_b_transfer_paired": 0.0,
+    "wrong_pair_transfer": 0.015625
+  },
+  "extra": {
+    "probe_sanity_acc_a": 0.765625,
+    "probe_sanity_acc_b": 0.40625
+  },
+  "interpretation": {
+    "transfer_paired": 0.0,
+    "max_control": 0.015625,
+    "chance_16way": 0.0625,
+    "verdict": "FAIL (transfer not materially above controls)"
+  },
+  "wall_seconds": 508.8529374159989,
+  "status": "held-out-element knowledge transfer test"
+}

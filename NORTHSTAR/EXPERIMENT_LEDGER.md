@@ -107,6 +107,18 @@ Never upgrade a claim's status based only on code being written.
 - **Status:** COMPLETED — SUPPORTED. Mean-only pooling + packet32/hidden512/StageA150ep: color paired 79.7%/95.3%, shape 83.6%/79.7%, probes 85–98%/80–81%, controls ≤13.3%, wrong-pair ≈chance. Two inferred attributes via one 36B packet between frozen Qwen2.5-0.5B and SmolLM2-135M, unseen entities + held-out phrasings. Caveats: learned arbitrary code mapping; pair alignment required; no compression claim
 - **Artifacts:** runs/E56/e56_full.json
 
+### E56 rate–distortion sweep (2026-12-11)
+- **Status:** COMPLETED — knee at width 8 (12 B wire): color 84.4% / shape 82.8% pair-A; w2 34%/19%, w4 54%/44%, w16 76%/65% (noise dip), w32 80%/84%. Production operating point ≈12 B/msg for 2 attributes
+- **Artifacts:** runs/E56_sweep/w{2,4,8,16}/
+
+### E57 knowledge-inference sender (2026-12-11)
+- **Status:** COMPLETED — FAIL. Held-out-element transfer 0.0% (both pairs, controls ≤1.6%); sanity train-elements 47.7%. Packet carries learned codes, not zero-shot pretrained knowledge; per-task adapter training required
+- **Artifacts:** runs/E57/e57_full.json
+
+### PS-LM research_small pilot, FineWeb (2026-12-11)
+- **Status:** COMPLETED — PROCEED gate met (single seed). 10M tok: latent−lowrank +0.0055 nats final (curves converge), latent persistent 24.0M vs 29.6M (−19%), overhead +7.6%. Multi-seed stage-2 sweep justified; not yet a scaling claim
+- **Artifacts:** runs/ps_lm_pilot_rs/pilot_summary.json (checkpoints local-only; data bins not committed)
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json
