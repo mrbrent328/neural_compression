@@ -47,6 +47,8 @@ class TrainConfig:
     grad_accum: int = 1
     context: int | None = None
     vocab_size: int | None = None
+    rank: int | None = None
+    latent_dim: int | None = None
     lr: float = 3e-4
     min_lr_ratio: float = 0.1
     warmup_steps: int = 20
@@ -72,8 +74,10 @@ class TrainConfig:
             cfg.context = self.context
         if self.vocab_size:
             cfg.vocab_size = self.vocab_size
-            if cfg.tie_embeddings and cfg.vocab_size < 256:
-                pass  # tiny byte preset already 260
+        if self.rank:
+            cfg.rank = self.rank
+        if self.latent_dim:
+            cfg.latent_dim = self.latent_dim
         cfg.validate()
         return cfg
 
