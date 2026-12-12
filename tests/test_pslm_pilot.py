@@ -28,6 +28,18 @@ class PilotLogicTests(unittest.TestCase):
         a2 = analyse(runs, 1000)
         self.assertIn("STOP/PIVOT", a2["verdict"])
 
+    def test_cli_accepts_rank_and_latent_dim(self):
+        import subprocess, sys, tempfile
+        r = subprocess.run([sys.executable, "-m", "ps_lm.pilot", "--help"],
+                           capture_output=True, text=True, timeout=120)
+        self.assertIn("--rank", r.stdout)
+        self.assertIn("--latent-dim", r.stdout)
+        with tempfile.TemporaryDirectory() as d:
+            r2 = subprocess.run([sys.executable, "-m", "ps_lm.pilot", "--smoke",
+                                 "--rank", "64", "--latent-dim", "32", "--seeds", "1337",
+                                 "--output-dir", d], capture_output=True, text=True, timeout=600)
+            self.assertEqual(r2.returncode, 0, r2.stderr[-500:])
+
     def test_smoke_pilot_writes_summary(self):
         with tempfile.TemporaryDirectory() as d:
             result = run_pilot(PilotConfig(smoke=True, seeds=(1337,),

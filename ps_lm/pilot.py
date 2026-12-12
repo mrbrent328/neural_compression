@@ -199,6 +199,8 @@ def build_argparser() -> argparse.ArgumentParser:
     p.add_argument("--device", default="auto")
     p.add_argument("--bf16", action="store_true")
     p.add_argument("--constructor-lr-mult", type=float, default=1.0)
+    p.add_argument("--rank", type=int, default=None)
+    p.add_argument("--latent-dim", type=int, default=None)
     p.add_argument("--smoke", action="store_true", help="plumbing only (2 steps/run)")
     return p
 

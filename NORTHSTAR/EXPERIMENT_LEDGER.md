@@ -127,6 +127,10 @@ Never upgrade a claim's status based only on code being written.
 - **Status:** COMPLETED — PROCEED gate met on 2 seeds. Paired latent−lowrank diffs +0.0055/−0.0452 (mean −0.0198); latent −19% persistent params, +7.4% overhead; dense leads quality by 0.34 nats (seed1337). Stage-2 sweep justified; dense parity NOT shown
 - **Artifacts:** runs/ps_lm_pilot_rs_s2027/, runs/ps_lm_pilot_rs_dense/ (summaries; checkpoints local-only)
 
+### E59 prior-proof document packet (2026-12-12)
+- **Status:** COMPLETED — SUPPORTED. Real SQuAD paragraphs + random code needles: paired 45.3% vs trunc30 5.5%/controls ≤7.0% (chance 6.25%), text_full 100%. 20B packet preserves needle from ~170-token context where truncation loses it
+- **Artifacts:** runs/E59/e59_full.json
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json

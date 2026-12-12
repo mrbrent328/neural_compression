@@ -165,6 +165,14 @@ w16/20B: 76%/65% (dip = seed noise) · w32/36B: 80%/84%. Production
 operating point ≈ 12 bytes/message for two-attribute transfer.
 Artifacts: `runs/E56_sweep/w{2,4,8,16}/`.
 
+## 11b. E59 prior-proof document packet — ✅ RAN 2026-12-12: SUPPORTED
+
+Paired 45.3% vs trunc30 5.5% / controls ≤7.0% (chance 6.25%); text_full
+100%. Packet preserves random code needle from real ~170-token paragraphs
+where truncation loses it. Artifacts: `runs/E59/e59_full.json`.
+(Sweep arms in queue3 initially failed on a pilot CLI arg bug — fixed
+with CLI regression test, relaunched as queue3b.)
+
 ## 11. E58 document packet QA — ✅ RAN 2026-12-11: FAIL (task flaw, not packet evidence)
 
 Paired 65.6% ≈ shuffled 64.1% ≈ text_full 64.1% ≈ no_context 58.6%
