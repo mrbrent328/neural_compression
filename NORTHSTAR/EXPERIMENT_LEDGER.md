@@ -119,6 +119,14 @@ Never upgrade a claim's status based only on code being written.
 - **Status:** COMPLETED — PROCEED gate met (single seed). 10M tok: latent−lowrank +0.0055 nats final (curves converge), latent persistent 24.0M vs 29.6M (−19%), overhead +7.6%. Multi-seed stage-2 sweep justified; not yet a scaling claim
 - **Artifacts:** runs/ps_lm_pilot_rs/pilot_summary.json (checkpoints local-only; data bins not committed)
 
+### E58 document packet QA (2026-12-11)
+- **Status:** COMPLETED — FAIL (task flaw). Paired 65.6% ≈ shuffled/text_full/no_context (58.6%): receiver prior/memorization swamps packet signal at 135M scale. Not evidence about packets; redesign needs prior-proof candidates
+- **Artifacts:** runs/E58/e58_full.json
+
+### PS-LM stage-2 confirmation, research_small (2026-12-11)
+- **Status:** COMPLETED — PROCEED gate met on 2 seeds. Paired latent−lowrank diffs +0.0055/−0.0452 (mean −0.0198); latent −19% persistent params, +7.4% overhead; dense leads quality by 0.34 nats (seed1337). Stage-2 sweep justified; dense parity NOT shown
+- **Artifacts:** runs/ps_lm_pilot_rs_s2027/, runs/ps_lm_pilot_rs_dense/ (summaries; checkpoints local-only)
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json

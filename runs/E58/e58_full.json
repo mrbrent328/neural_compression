@@ -1,0 +1,41 @@
+{
+  "experiment": "E58 document packet communication (SQuAD single-token QA)",
+  "smoke": false,
+  "config": {
+    "seed": 5801,
+    "train_n": 384,
+    "test_n": 128,
+    "packet_width": 16,
+    "wire_bytes": 20,
+    "epochs": 20,
+    "sender_model": "/tmp/opencode/hf/qwen2.5-0.5b",
+    "receiver_model": "/tmp/opencode/hf/smollm2-135m",
+    "unique_train_contexts": 208,
+    "unique_test_contexts": 45,
+    "chance_4way": 0.25
+  },
+  "arms_accuracy": {
+    "paired": 0.65625,
+    "shuffled": 0.640625,
+    "random": 0.625,
+    "zero": 0.640625,
+    "text_full": 0.640625,
+    "text_trunc30": 0.609375,
+    "no_context": 0.5859375
+  },
+  "interpretation": {
+    "paired": 0.65625,
+    "controls": {
+      "shuffled": 0.640625,
+      "random": 0.625,
+      "zero": 0.640625,
+      "no_context": 0.5859375
+    },
+    "max_control": 0.640625,
+    "text_trunc30": 0.609375,
+    "text_full": 0.640625,
+    "verdict": "FAIL (packet not materially above controls)"
+  },
+  "wall_seconds": 672.0322176209884,
+  "status": "document-context packet communication test"
+}

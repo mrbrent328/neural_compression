@@ -1,6 +1,12 @@
 # E58 — Document packet communication (production-shaped)
 
-**Status:** implementing; smoke-tested before full run.
+**Status:** FULL RUN COMPLETE 2026-12-11 — verdict FAIL (task-design flaw found).
+Paired 65.6% ≈ shuffled 64.1% ≈ text_full 64.1% ≈ no_context 58.6% (chance
+25%): the 135M receiver answers from candidate priors/memorized SQuAD
+without any context, so the task cannot measure packet contribution.
+Lesson: production-shaped QA needs prior-proof candidates (type-matched
+distractors, fictional/held-out facts) or a stronger receiver. Results:
+`runs/E58/e58_full.json`.
 
 Sender (frozen Qwen2.5-0.5B) reads a real SQuAD paragraph — *without seeing
 the question* — and compresses it to a 20-byte packet (width 16). Receiver

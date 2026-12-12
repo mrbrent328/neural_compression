@@ -165,6 +165,25 @@ w16/20B: 76%/65% (dip = seed noise) · w32/36B: 80%/84%. Production
 operating point ≈ 12 bytes/message for two-attribute transfer.
 Artifacts: `runs/E56_sweep/w{2,4,8,16}/`.
 
+## 11. E58 document packet QA — ✅ RAN 2026-12-11: FAIL (task flaw, not packet evidence)
+
+Paired 65.6% ≈ shuffled 64.1% ≈ text_full 64.1% ≈ no_context 58.6%
+(chance 25%): SmolLM2-135M exploits candidate priors / memorized SQuAD
+without context. Task cannot measure packet value at this receiver size.
+Redesign needs prior-proof candidates. Artifacts: `runs/E58/e58_full.json`.
+
+## 12. PS-LM stage-2 confirmation (seed 2027 + dense) — ✅ RAN 2026-12-11: PROCEED (2 seeds)
+
+Combined 2-seed paired diffs (latent−lowrank, final): +0.0055 @1337,
+−0.0452 @2027 → mean **−0.0198** (latent nominally ahead); latent ≤ lowrank
+at 50/75/100% fractions on means. Latent persistent 24.0M vs lowrank
+29.6M (−19%), overhead +7.4%. Dense (seed1337): val 5.523 vs latent 5.862
+— dense quality gap +0.34 nats remains; latent thesis = lowrank-level
+quality at −19% persistent params, not dense parity. Stage-2 sweep
+(rank/z/bands, longer) justified per pre-registered rule.
+Artifacts: `runs/ps_lm_pilot_rs_s2027/`, `runs/ps_lm_pilot_rs_dense/`
+(summaries committed; checkpoints local-only).
+
 ## 10. E57 knowledge-inference sender — ✅ RAN 2026-12-11: FAIL (decisive negative)
 
 Transfer to 8 held-out elements: **0.0%** both pairs (controls ≤1.6%);
