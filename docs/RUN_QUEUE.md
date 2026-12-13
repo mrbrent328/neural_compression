@@ -190,6 +190,13 @@ predicted); arm ordering within seed noise (±0.03 spread). Candidate
 operating point: r64 (best val, fastest latent). Dense quality gap
 remains 0.29 nats. Artifacts: `runs/pslm_sweep_{r64,r256,z32,z64}/`.
 
+## 14. PS-LM stage-2 confirmations — QUEUED 2026-12-12 (run_queue4)
+
+r64 seed2027 (10M), r32 seed1337 (10M), then 30M-token trio seed1337
+(latent r64 / lowrank / dense). Questions: does r64 hold on a second seed?
+does r32 extend the frontier? does the latent−lowrank gap hold/widen at
+30M tokens (dense gap trajectory too)? Script: docs/run_queue4_stage2.sh.
+
 ## 11. E58 document packet QA — ✅ RAN 2026-12-11: FAIL (task flaw, not packet evidence)
 
 Paired 65.6% ≈ shuffled 64.1% ≈ text_full 64.1% ≈ no_context 58.6%
