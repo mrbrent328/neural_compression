@@ -131,6 +131,10 @@ Never upgrade a claim's status based only on code being written.
 - **Status:** COMPLETED — SUPPORTED. Real SQuAD paragraphs + random code needles: paired 45.3% vs trunc30 5.5%/controls ≤7.0% (chance 6.25%), text_full 100%. 20B packet preserves needle from ~170-token context where truncation loses it
 - **Artifacts:** runs/E59/e59_full.json
 
+### PS-LM stage-2 sweep research_small (2026-12-12)
+- **Status:** COMPLETED (seed1337 arms). Latent r64/z16 final 5.811, z32 5.822, z64 5.834, r256 5.841 — all ≤ lowrank ref 5.856 at −19% persistent params (24.0M flat vs rank/z); dense ref 5.523 (gap 0.29). Single-seed arm ordering = noise; r64 candidate operating point pending multi-seed confirm
+- **Artifacts:** runs/pslm_sweep_{r64,r256,z32,z64}/ (summaries committed in this commit series)
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json

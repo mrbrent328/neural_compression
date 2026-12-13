@@ -173,6 +173,23 @@ where truncation loses it. Artifacts: `runs/E59/e59_full.json`.
 (Sweep arms in queue3 initially failed on a pilot CLI arg bug — fixed
 with CLI regression test, relaunched as queue3b.)
 
+## 13. PS-LM stage-2 sweep (latent rank/z, seed1337, 10M tok) — ✅ RAN 2026-12-12
+
+| Arm | Final val | Persistent | Wall |
+|---|---:|---:|---:|
+| latent r64 z16 | **5.811** | 23.97M | 145m |
+| latent r128 z32 | 5.822 | 24.01M | 150m |
+| latent r128 z64 | 5.834 | 24.03M | 150m |
+| latent r256 z16 | 5.841 | 24.07M | 164m |
+| latent r128 z16 (ref) | 5.862 | 24.00M | 148m |
+| lowrank r128 (ref) | 5.856 | 29.63M | 138m |
+| dense (ref) | 5.523 | 41.03M | 164m |
+
+All latent arms ≤ lowrank at −19% persistent params (flat vs rank/z as
+predicted); arm ordering within seed noise (±0.03 spread). Candidate
+operating point: r64 (best val, fastest latent). Dense quality gap
+remains 0.29 nats. Artifacts: `runs/pslm_sweep_{r64,r256,z32,z64}/`.
+
 ## 11. E58 document packet QA — ✅ RAN 2026-12-11: FAIL (task flaw, not packet evidence)
 
 Paired 65.6% ≈ shuffled 64.1% ≈ text_full 64.1% ≈ no_context 58.6%
