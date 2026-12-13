@@ -1,0 +1,147 @@
+{
+  "experiment": "E42_scaled_modular_concept_network",
+  "hypothesis": "Shared local processing plus selective relational messages improves compositional link prediction as concept count scales.",
+  "limitations": [
+    "Synthetic graph only; no natural language in this first experiment.",
+    "Uniform negative sampling; results depend on candidate protocol.",
+    "Shared processor over persistent concept states is a modular prototype, not one separately parameterized MLP per concept.",
+    "Parameter count and wall-clock measurements must be interpreted alongside the matched controls."
+  ],
+  "args": {
+    "scales": [
+      8192
+    ],
+    "seeds": [
+      11
+    ],
+    "relation_types": 16,
+    "edges_per_node": 8,
+    "max_neighbors": 12,
+    "dim": 64,
+    "steps": 100,
+    "batch_size": 512,
+    "negatives": 16,
+    "eval_negatives": 64,
+    "max_eval_queries": 1000,
+    "lr": 0.001,
+    "device": "auto",
+    "output": "results/e42"
+  },
+  "device": "cpu",
+  "runs": [
+    {
+      "n_concepts": 8192,
+      "seed": 11,
+      "n_train_edges": 58982,
+      "n_test_edges": 6554,
+      "device": "cpu",
+      "models": {
+        "dense_baseline": {
+          "train": {
+            "seconds": 0.4338044920004904,
+            "sampled_loss": [
+              0.6933321952819824,
+              0.687669575214386,
+              0.6807289719581604,
+              0.6737259030342102,
+              0.66437828540802,
+              0.653753936290741,
+              0.6442245244979858,
+              0.6313511729240417,
+              0.6208155751228333,
+              0.6087409853935242,
+              0.5969240069389343,
+              0.5858282446861267,
+              0.5728912949562073,
+              0.5607799291610718,
+              0.5479058623313904,
+              0.5360711216926575,
+              0.5231733918190002,
+              0.5114813446998596,
+              0.49937114119529724,
+              0.4872857928276062
+            ],
+            "parameters": 533696
+          },
+          "test": {
+            "queries": 1000,
+            "mrr": 0.07467063243702364,
+            "hits_at_1": 0.019,
+            "hits_at_10": 0.153,
+            "mean_rank": 33.293
+          }
+        },
+        "modular": {
+          "train": {
+            "seconds": 1.3005445590242743,
+            "sampled_loss": [
+              0.6944020986557007,
+              0.6883179545402527,
+              0.6804183125495911,
+              0.6716119647026062,
+              0.6610947847366333,
+              0.6495491862297058,
+              0.6388401389122009,
+              0.6260014176368713,
+              0.6151308417320251,
+              0.6031088829040527,
+              0.5915751457214355,
+              0.5788488388061523,
+              0.5662241578102112,
+              0.5554441809654236,
+              0.542812705039978,
+              0.530402421951294,
+              0.5193257927894592,
+              0.507250964641571,
+              0.49501633644104004,
+              0.4836764633655548
+            ],
+            "parameters": 579264
+          },
+          "test": {
+            "queries": 1000,
+            "mrr": 0.07423225348379399,
+            "hits_at_1": 0.017,
+            "hits_at_10": 0.147,
+            "mean_rank": 32.675
+          }
+        },
+        "modular_no_messages": {
+          "train": {
+            "seconds": 0.26544081803876907,
+            "sampled_loss": [
+              0.693845808506012,
+              0.6869605779647827,
+              0.679067850112915,
+              0.6710638999938965,
+              0.6617857217788696,
+              0.6515420079231262,
+              0.6405515670776367,
+              0.6293154954910278,
+              0.6179698705673218,
+              0.6056338548660278,
+              0.5932047367095947,
+              0.581627607345581,
+              0.5694115161895752,
+              0.5578845739364624,
+              0.5452342629432678,
+              0.5331091284751892,
+              0.5206591486930847,
+              0.5093024373054504,
+              0.4970715343952179,
+              0.4858981966972351
+            ],
+            "parameters": 579264
+          },
+          "test": {
+            "queries": 1000,
+            "mrr": 0.07806707399447468,
+            "hits_at_1": 0.023,
+            "hits_at_10": 0.156,
+            "mean_rank": 32.614
+          }
+        }
+      }
+    }
+  ]
+}
