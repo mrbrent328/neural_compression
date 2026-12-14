@@ -196,6 +196,8 @@ r64 seed2027 final 5.858 (paired diff vs lowrank2027 −0.023); r32 seed1337
 5.828 (−0.028 vs lowrank1337). Long-30M trio (seed1337): latent r64 5.137 /
 lowrank 5.166 (diff −0.030, third confirmation) / dense 4.878. Latent−dense
 gap stable: +0.274@25% → +0.259@100% (30M). Walls 425m/404m/485m.
+seed2027 pair completed 2026-12-13 (latent 5.1810 vs lowrank 5.1872,
+diff −0.006, overhead +7.0%): all 4 seed×budget cells latent ≤ lowrank.
 Artifacts: runs/pslm_long30_{lat_r64,lowrank,dense}/ summaries committed;
 checkpoints local-only.
 

@@ -150,6 +150,7 @@ Never upgrade a claim's status based only on code being written.
 ### PS-LM long30 trio + r64/r32 confirmations (2026-12-12/13)
 - **Status:** COMPLETED. 30M tok seed1337: latent r64 5.1369 / lowrank 5.1664 (−0.0295, third latent≤lowrank confirmation) / dense 4.8776; latent−dense gap 0.274→0.259 across fractions (stable). r64@2027 diff −0.023; r32@1337 −0.028 vs lowrank. Latent thesis = −19% persistent params at lowrank-level quality; dense parity NOT shown and gap not closing
 - **Artifacts:** runs/pslm_long30_{lat_r64,lowrank,dense}/, runs/pslm_sweep_r64_s2027/, runs/pslm_sweep_r32/ (summaries)
+- **Completion (2026-12-13):** 30M seed2027 pair: latent 5.1810 vs lowrank 5.1872 (diff −0.006, overhead +7.0%). Full grid latent−lowrank: −0.045/−0.023 @10M, −0.030/−0.006 @30M — all 4 cells favor latent (mean −0.026)
 
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
