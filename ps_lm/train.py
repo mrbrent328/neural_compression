@@ -49,6 +49,8 @@ class TrainConfig:
     vocab_size: int | None = None
     rank: int | None = None
     latent_dim: int | None = None
+    freeze_constructor: bool = False
+    constructor_fourier_bands: int | None = None
     lr: float = 3e-4
     min_lr_ratio: float = 0.1
     warmup_steps: int = 20
@@ -78,6 +80,10 @@ class TrainConfig:
             cfg.rank = self.rank
         if self.latent_dim:
             cfg.latent_dim = self.latent_dim
+        if self.freeze_constructor:
+            cfg.freeze_constructor = True
+        if self.constructor_fourier_bands is not None:
+            cfg.constructor_fourier_bands = self.constructor_fourier_bands
         cfg.validate()
         return cfg
 

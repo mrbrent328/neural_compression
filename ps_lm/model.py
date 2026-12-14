@@ -261,6 +261,9 @@ class PSLM(nn.Module):
             for net in (self.constructor.row_net, self.constructor.col_net):
                 nn.init.normal_(net[-1].weight, std=0.002)
                 nn.init.zeros_(net[-1].bias)
+            if cfg.freeze_constructor:
+                for p_ in self.constructor.parameters():
+                    p_.requires_grad_(False)
         if cfg.mixer == "hybrid":
             warnings.warn("hybrid mixer uses the O(T) reference GatedDeltaNet; "
                           "use a fused chunkwise kernel for real training.", stacklevel=2)
