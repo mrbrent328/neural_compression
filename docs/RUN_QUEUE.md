@@ -204,6 +204,28 @@ r64 seed2027 (10M), r32 seed1337 (10M), then 30M-token trio seed1337
 does r32 extend the frontier? does the latent−lowrank gap hold/widen at
 30M tokens (dense gap trajectory too)? Script: docs/run_queue4_stage2.sh.
 
+## 15. Pre-long queue results (2026-12-12)
+
+- **E41 full rerun (seed41): NEGATIVE replication.** Memory degrades the
+  frozen predictor: full-feature cosine 0.542 vs base 0.568; masked-homonym
+  0.456 vs base 0.490, context curve declines with more context. Alias
+  consistency strong (0.988). E41 stays SUPPORTED-MECHANISM/UNSTABLE with a
+  documented negative run (previously prose-only). `artifacts/E41_relational_concept_memory.json`
+- **E40 vs zlib-9: LOSES on all 9 files** (exact reconstruction everywhere).
+  Text files +40–80% larger than zlib-9; repeated-pattern synthetic
+  4635 B vs 260 B. Adaptive-vs-fixed gains don't survive external baseline.
+  `runs/E40/bench.json` (bench script fixed: sys.path + return_stats).
+- **E60 chunked packets: FAIL both widths** (w16 7.0%, w8 4.7% ≈ chance;
+  text_full 100%). Sum aggregation drowns needle chunk. E59 single-packet
+  (45.3%) stands. `runs/E60/`
+- **E46-B4.1 (Qwen2.5-0.5B host substitute): PARTIAL generalization.**
+  Validation 0.5%→~29%; full-256-bank top1: seen+familiar 24.0%,
+  seen+novel 30.4%, unseen+familiar 53.1%, unseen+novel 23.7% (chance
+  0.4%); nested scaling unseen+novel bank8 76.6% → bank256 21.1%
+  (mean rank 1.3→11.8). Addressing generalizes partially, wording
+  familiarity dominates entity novelty; payload still untrained by design.
+  `runs/E46B/B41/e46b4_1_report.json` (activations/adapters local-only)
+
 ## 11. E58 document packet QA — ✅ RAN 2026-12-11: FAIL (task flaw, not packet evidence)
 
 Paired 65.6% ≈ shuffled 64.1% ≈ text_full 64.1% ≈ no_context 58.6%

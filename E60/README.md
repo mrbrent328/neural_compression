@@ -1,6 +1,10 @@
 # E60 — Chunked document packets (production shape)
 
-**Status:** implementing; smoke-tested (text_full=1.0, controls at chance).
+**Status:** FULL RUNS COMPLETE 2026-12-12 — verdict FAIL (both widths).
+w16 paired 7.0%, w8 paired 4.7% (chance 6.25%; text_full 100%).
+Sum-aggregation of chunk packets drowns the needle chunk — receiver
+cannot extract which chunk carried it. E59 single-packet (45.3%) stands;
+concat/attention aggregation untested. Results: `runs/E60/`.
 
 E59 (single 20 B packet for a whole paragraph) scored 45.3% vs text-full
 100% — sender extraction from long context is the bottleneck. E60 tests

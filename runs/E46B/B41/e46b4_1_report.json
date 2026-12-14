@@ -1,0 +1,1289 @@
+{
+  "experiment": "E46-B4.1",
+  "dataset": "runs/E46B/B41/activations.pt",
+  "facts": 256,
+  "training_entities": 192,
+  "unseen_entities": 64,
+  "training_queries": 384,
+  "trainable_components": [
+    "address_writer",
+    "query_encoder"
+  ],
+  "frozen_components": [
+    "Qwen host",
+    "payload_writer",
+    "payload_reader"
+  ],
+  "conditions": {
+    "seen_entity_familiar_wording": "validation; checkpoint selection",
+    "seen_entity_novel_wording": "held-out templates for trained entities",
+    "unseen_entity_familiar_wording": "training-style templates applied to unseen entities",
+    "unseen_entity_novel_wording": "both entity and wording unseen"
+  },
+  "seeds": [
+    {
+      "seed": 46,
+      "best_epoch": 399,
+      "validation_before_training": {
+        "queries": 192,
+        "top1_accuracy": 0.0052083334885537624,
+        "mean_reciprocal_rank": 0.030502833425998688,
+        "mean_positive_rank": 97.64583587646484,
+        "mean_margin": -0.00497621251270175,
+        "by_category": {
+          "archive": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.010957595892250538,
+            "mean_positive_rank": 96.33333587646484,
+            "mean_margin": -0.004147235304117203
+          },
+          "drone": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.007030215114355087,
+            "mean_positive_rank": 143.875,
+            "mean_margin": -0.00573468953371048
+          },
+          "greenhouse": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.029551921412348747,
+            "mean_positive_rank": 42.70833206176758,
+            "mean_margin": -0.0024504046887159348
+          },
+          "instrument": {
+            "queries": 24,
+            "top1_accuracy": 0.0416666679084301,
+            "mean_reciprocal_rank": 0.1502927541732788,
+            "mean_positive_rank": 17.66666603088379,
+            "mean_margin": -0.0013732059160247445
+          },
+          "rover": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.007277225609868765,
+            "mean_positive_rank": 140.2083282470703,
+            "mean_margin": -0.005696734879165888
+          },
+          "sensor": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.01155067514628172,
+            "mean_positive_rank": 98.0,
+            "mean_margin": -0.004182599950581789
+          },
+          "station": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.021813979372382164,
+            "mean_positive_rank": 61.875,
+            "mean_margin": -0.003011344000697136
+          },
+          "vessel": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.005548321176320314,
+            "mean_positive_rank": 180.5,
+            "mean_margin": -0.013213485479354858
+          }
+        }
+      },
+      "validation_after_training": {
+        "queries": 192,
+        "top1_accuracy": 0.296875,
+        "mean_reciprocal_rank": 0.43979859352111816,
+        "mean_positive_rank": 8.505208015441895,
+        "mean_margin": -0.08382201194763184,
+        "by_category": {
+          "archive": {
+            "queries": 24,
+            "top1_accuracy": 0.5833333134651184,
+            "mean_reciprocal_rank": 0.7267361283302307,
+            "mean_positive_rank": 2.0833332538604736,
+            "mean_margin": 0.01226420234888792
+          },
+          "drone": {
+            "queries": 24,
+            "top1_accuracy": 0.0833333358168602,
+            "mean_reciprocal_rank": 0.2530379295349121,
+            "mean_positive_rank": 10.291666984558105,
+            "mean_margin": -0.12449169158935547
+          },
+          "greenhouse": {
+            "queries": 24,
+            "top1_accuracy": 0.2083333283662796,
+            "mean_reciprocal_rank": 0.35384130477905273,
+            "mean_positive_rank": 8.416666984558105,
+            "mean_margin": -0.11934902518987656
+          },
+          "instrument": {
+            "queries": 24,
+            "top1_accuracy": 0.1666666716337204,
+            "mean_reciprocal_rank": 0.3125961124897003,
+            "mean_positive_rank": 14.583333015441895,
+            "mean_margin": -0.15476731956005096
+          },
+          "rover": {
+            "queries": 24,
+            "top1_accuracy": 0.2083333283662796,
+            "mean_reciprocal_rank": 0.30304256081581116,
+            "mean_positive_rank": 17.16666603088379,
+            "mean_margin": -0.15886561572551727
+          },
+          "sensor": {
+            "queries": 24,
+            "top1_accuracy": 0.5416666865348816,
+            "mean_reciprocal_rank": 0.7236111164093018,
+            "mean_positive_rank": 1.875,
+            "mean_margin": 0.018008507788181305
+          },
+          "station": {
+            "queries": 24,
+            "top1_accuracy": 0.2083333283662796,
+            "mean_reciprocal_rank": 0.363370805978775,
+            "mean_positive_rank": 7.625,
+            "mean_margin": -0.08129564672708511
+          },
+          "vessel": {
+            "queries": 24,
+            "top1_accuracy": 0.375,
+            "mean_reciprocal_rank": 0.4821525514125824,
+            "mean_positive_rank": 6.0,
+            "mean_margin": -0.0620795302093029
+          }
+        }
+      },
+      "seen_entity_familiar_wording_full_bank": {
+        "queries": 192,
+        "top1_accuracy": 0.2552083432674408,
+        "mean_reciprocal_rank": 0.39143094420433044,
+        "mean_positive_rank": 11.213541984558105,
+        "mean_margin": -0.09800859540700912,
+        "by_category": {
+          "archive": {
+            "queries": 24,
+            "top1_accuracy": 0.5833333134651184,
+            "mean_reciprocal_rank": 0.7042964100837708,
+            "mean_positive_rank": 2.5833332538604736,
+            "mean_margin": -0.002474350156262517
+          },
+          "drone": {
+            "queries": 24,
+            "top1_accuracy": 0.0833333358168602,
+            "mean_reciprocal_rank": 0.2305224984884262,
+            "mean_positive_rank": 13.041666984558105,
+            "mean_margin": -0.1338130384683609
+          },
+          "greenhouse": {
+            "queries": 24,
+            "top1_accuracy": 0.2083333283662796,
+            "mean_reciprocal_rank": 0.33514583110809326,
+            "mean_positive_rank": 10.916666984558105,
+            "mean_margin": -0.1290508657693863
+          },
+          "instrument": {
+            "queries": 24,
+            "top1_accuracy": 0.0833333358168602,
+            "mean_reciprocal_rank": 0.21804948151111603,
+            "mean_positive_rank": 19.5,
+            "mean_margin": -0.17689138650894165
+          },
+          "rover": {
+            "queries": 24,
+            "top1_accuracy": 0.2083333283662796,
+            "mean_reciprocal_rank": 0.26858583092689514,
+            "mean_positive_rank": 23.45833396911621,
+            "mean_margin": -0.17325276136398315
+          },
+          "sensor": {
+            "queries": 24,
+            "top1_accuracy": 0.4583333432674408,
+            "mean_reciprocal_rank": 0.6559028029441833,
+            "mean_positive_rank": 2.2916667461395264,
+            "mean_margin": 0.007192179560661316
+          },
+          "station": {
+            "queries": 24,
+            "top1_accuracy": 0.1666666716337204,
+            "mean_reciprocal_rank": 0.3207254707813263,
+            "mean_positive_rank": 10.083333015441895,
+            "mean_margin": -0.0898359939455986
+          },
+          "vessel": {
+            "queries": 24,
+            "top1_accuracy": 0.25,
+            "mean_reciprocal_rank": 0.3982190191745758,
+            "mean_positive_rank": 7.833333492279053,
+            "mean_margin": -0.08594248443841934
+          }
+        }
+      },
+      "seen_entity_novel_wording_full_bank": {
+        "queries": 384,
+        "top1_accuracy": 0.2578125,
+        "mean_reciprocal_rank": 0.43595001101493835,
+        "mean_positive_rank": 9.7734375,
+        "mean_margin": -0.08855336159467697,
+        "by_category": {
+          "archive": {
+            "queries": 48,
+            "top1_accuracy": 0.0833333358168602,
+            "mean_reciprocal_rank": 0.2618353068828583,
+            "mean_positive_rank": 11.291666984558105,
+            "mean_margin": -0.14221513271331787
+          },
+          "drone": {
+            "queries": 48,
+            "top1_accuracy": 0.1875,
+            "mean_reciprocal_rank": 0.35179266333580017,
+            "mean_positive_rank": 21.9375,
+            "mean_margin": -0.17005956172943115
+          },
+          "greenhouse": {
+            "queries": 48,
+            "top1_accuracy": 0.375,
+            "mean_reciprocal_rank": 0.6043320298194885,
+            "mean_positive_rank": 2.4791667461395264,
+            "mean_margin": -0.011958323419094086
+          },
+          "instrument": {
+            "queries": 48,
+            "top1_accuracy": 0.1875,
+            "mean_reciprocal_rank": 0.4040256440639496,
+            "mean_positive_rank": 5.520833492279053,
+            "mean_margin": -0.08018425852060318
+          },
+          "rover": {
+            "queries": 48,
+            "top1_accuracy": 0.3541666567325592,
+            "mean_reciprocal_rank": 0.4854624271392822,
+            "mean_positive_rank": 6.625,
+            "mean_margin": -0.06650637835264206
+          },
+          "sensor": {
+            "queries": 48,
+            "top1_accuracy": 0.2708333432674408,
+            "mean_reciprocal_rank": 0.5339533686637878,
+            "mean_positive_rank": 3.5833332538604736,
+            "mean_margin": -0.0485074557363987
+          },
+          "station": {
+            "queries": 48,
+            "top1_accuracy": 0.375,
+            "mean_reciprocal_rank": 0.5159649848937988,
+            "mean_positive_rank": 7.8125,
+            "mean_margin": -0.052151743322610855
+          },
+          "vessel": {
+            "queries": 48,
+            "top1_accuracy": 0.2291666716337204,
+            "mean_reciprocal_rank": 0.330233633518219,
+            "mean_positive_rank": 18.9375,
+            "mean_margin": -0.13684408366680145
+          }
+        }
+      },
+      "unseen_entity_familiar_wording_full_bank": {
+        "queries": 128,
+        "top1_accuracy": 0.5234375,
+        "mean_reciprocal_rank": 0.6761023998260498,
+        "mean_positive_rank": 2.9921875,
+        "mean_margin": 0.00091222720220685,
+        "by_category": {
+          "archive": {
+            "queries": 16,
+            "top1_accuracy": 0.25,
+            "mean_reciprocal_rank": 0.4512152671813965,
+            "mean_positive_rank": 4.125,
+            "mean_margin": -0.07574713230133057
+          },
+          "drone": {
+            "queries": 16,
+            "top1_accuracy": 0.6875,
+            "mean_reciprocal_rank": 0.7736111879348755,
+            "mean_positive_rank": 2.375,
+            "mean_margin": 0.0035124681890010834
+          },
+          "greenhouse": {
+            "queries": 16,
+            "top1_accuracy": 0.6875,
+            "mean_reciprocal_rank": 0.84375,
+            "mean_positive_rank": 1.3125,
+            "mean_margin": 0.032980725169181824
+          },
+          "instrument": {
+            "queries": 16,
+            "top1_accuracy": 0.375,
+            "mean_reciprocal_rank": 0.5125645995140076,
+            "mean_positive_rank": 8.0,
+            "mean_margin": -0.04455609247088432
+          },
+          "rover": {
+            "queries": 16,
+            "top1_accuracy": 0.5,
+            "mean_reciprocal_rank": 0.671875,
+            "mean_positive_rank": 2.0625,
+            "mean_margin": 0.02108088880777359
+          },
+          "sensor": {
+            "queries": 16,
+            "top1_accuracy": 0.6875,
+            "mean_reciprocal_rank": 0.8229166269302368,
+            "mean_positive_rank": 1.4375,
+            "mean_margin": 0.03225506469607353
+          },
+          "station": {
+            "queries": 16,
+            "top1_accuracy": 0.5,
+            "mean_reciprocal_rank": 0.6141369342803955,
+            "mean_positive_rank": 2.875,
+            "mean_margin": 0.005949210375547409
+          },
+          "vessel": {
+            "queries": 16,
+            "top1_accuracy": 0.5,
+            "mean_reciprocal_rank": 0.71875,
+            "mean_positive_rank": 1.75,
+            "mean_margin": 0.03182268142700195
+          }
+        }
+      },
+      "unseen_entity_novel_wording_full_bank": {
+        "queries": 128,
+        "top1_accuracy": 0.2109375,
+        "mean_reciprocal_rank": 0.38518965244293213,
+        "mean_positive_rank": 11.7890625,
+        "mean_margin": -0.11894193291664124,
+        "by_category": {
+          "archive": {
+            "queries": 16,
+            "top1_accuracy": 0.0625,
+            "mean_reciprocal_rank": 0.2935044467449188,
+            "mean_positive_rank": 19.1875,
+            "mean_margin": -0.16298167407512665
+          },
+          "drone": {
+            "queries": 16,
+            "top1_accuracy": 0.1875,
+            "mean_reciprocal_rank": 0.3419714570045471,
+            "mean_positive_rank": 13.125,
+            "mean_margin": -0.14397822320461273
+          },
+          "greenhouse": {
+            "queries": 16,
+            "top1_accuracy": 0.375,
+            "mean_reciprocal_rank": 0.6006410717964172,
+            "mean_positive_rank": 2.875,
+            "mean_margin": -0.03984557092189789
+          },
+          "instrument": {
+            "queries": 16,
+            "top1_accuracy": 0.25,
+            "mean_reciprocal_rank": 0.4042314887046814,
+            "mean_positive_rank": 11.625,
+            "mean_margin": -0.11745312809944153
+          },
+          "rover": {
+            "queries": 16,
+            "top1_accuracy": 0.3125,
+            "mean_reciprocal_rank": 0.4526124596595764,
+            "mean_positive_rank": 8.0625,
+            "mean_margin": -0.08381401002407074
+          },
+          "sensor": {
+            "queries": 16,
+            "top1_accuracy": 0.1875,
+            "mean_reciprocal_rank": 0.39828407764434814,
+            "mean_positive_rank": 5.5,
+            "mean_margin": -0.1056450605392456
+          },
+          "station": {
+            "queries": 16,
+            "top1_accuracy": 0.25,
+            "mean_reciprocal_rank": 0.3902356028556824,
+            "mean_positive_rank": 15.6875,
+            "mean_margin": -0.13396692276000977
+          },
+          "vessel": {
+            "queries": 16,
+            "top1_accuracy": 0.0625,
+            "mean_reciprocal_rank": 0.2000364363193512,
+            "mean_positive_rank": 18.25,
+            "mean_margin": -0.16385090351104736
+          }
+        }
+      },
+      "unseen_entity_novel_wording_nested_bank_scale": {
+        "8": {
+          "queries": 128,
+          "top1_accuracy": 0.765625,
+          "mean_positive_rank": 1.3359375,
+          "mean_margin": 0.1817085159709677
+        },
+        "32": {
+          "queries": 128,
+          "top1_accuracy": 0.578125,
+          "mean_positive_rank": 2.3515625,
+          "mean_margin": 0.030091259628534317
+        },
+        "128": {
+          "queries": 128,
+          "top1_accuracy": 0.328125,
+          "mean_positive_rank": 6.4140625,
+          "mean_margin": -0.08010486466810107
+        },
+        "256": {
+          "queries": 128,
+          "top1_accuracy": 0.2109375,
+          "mean_positive_rank": 11.7890625,
+          "mean_margin": -0.11894195270724595
+        }
+      },
+      "adapter_dir": "runs/E46B/B41/adapters/seed_46"
+    },
+    {
+      "seed": 47,
+      "best_epoch": 363,
+      "validation_before_training": {
+        "queries": 192,
+        "top1_accuracy": 0.0052083334885537624,
+        "mean_reciprocal_rank": 0.030530894175171852,
+        "mean_positive_rank": 96.203125,
+        "mean_margin": -0.008954727090895176,
+        "by_category": {
+          "archive": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.018411437049508095,
+            "mean_positive_rank": 64.375,
+            "mean_margin": -0.008030924946069717
+          },
+          "drone": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.008689487352967262,
+            "mean_positive_rank": 119.58333587646484,
+            "mean_margin": -0.00981164537370205
+          },
+          "greenhouse": {
+            "queries": 24,
+            "top1_accuracy": 0.0416666679084301,
+            "mean_reciprocal_rank": 0.15717841684818268,
+            "mean_positive_rank": 12.541666984558105,
+            "mean_margin": -0.00298431352712214
+          },
+          "instrument": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.0057573397643864155,
+            "mean_positive_rank": 174.5416717529297,
+            "mean_margin": -0.013132132589817047
+          },
+          "rover": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.016935013234615326,
+            "mean_positive_rank": 73.04166412353516,
+            "mean_margin": -0.008251329883933067
+          },
+          "sensor": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.021430082619190216,
+            "mean_positive_rank": 53.625,
+            "mean_margin": -0.0076654646545648575
+          },
+          "station": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.006208501756191254,
+            "mean_positive_rank": 162.0833282470703,
+            "mean_margin": -0.012358748354017735
+          },
+          "vessel": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.009636900387704372,
+            "mean_positive_rank": 109.83333587646484,
+            "mean_margin": -0.009403257630765438
+          }
+        }
+      },
+      "validation_after_training": {
+        "queries": 192,
+        "top1_accuracy": 0.2708333432674408,
+        "mean_reciprocal_rank": 0.4110962450504303,
+        "mean_positive_rank": 8.317708015441895,
+        "mean_margin": -0.09732728451490402,
+        "by_category": {
+          "archive": {
+            "queries": 24,
+            "top1_accuracy": 0.4166666567325592,
+            "mean_reciprocal_rank": 0.5970237851142883,
+            "mean_positive_rank": 2.7916667461395264,
+            "mean_margin": -0.022058887407183647
+          },
+          "drone": {
+            "queries": 24,
+            "top1_accuracy": 0.1666666716337204,
+            "mean_reciprocal_rank": 0.2822412848472595,
+            "mean_positive_rank": 10.375,
+            "mean_margin": -0.10596394538879395
+          },
+          "greenhouse": {
+            "queries": 24,
+            "top1_accuracy": 0.25,
+            "mean_reciprocal_rank": 0.3577018678188324,
+            "mean_positive_rank": 10.458333015441895,
+            "mean_margin": -0.13511940836906433
+          },
+          "instrument": {
+            "queries": 24,
+            "top1_accuracy": 0.1666666716337204,
+            "mean_reciprocal_rank": 0.27754226326942444,
+            "mean_positive_rank": 13.625,
+            "mean_margin": -0.20071101188659668
+          },
+          "rover": {
+            "queries": 24,
+            "top1_accuracy": 0.2083333283662796,
+            "mean_reciprocal_rank": 0.3355537950992584,
+            "mean_positive_rank": 13.291666984558105,
+            "mean_margin": -0.13027696311473846
+          },
+          "sensor": {
+            "queries": 24,
+            "top1_accuracy": 0.3333333432674408,
+            "mean_reciprocal_rank": 0.5058133602142334,
+            "mean_positive_rank": 4.25,
+            "mean_margin": -0.07770694047212601
+          },
+          "station": {
+            "queries": 24,
+            "top1_accuracy": 0.0416666679084301,
+            "mean_reciprocal_rank": 0.21923644840717316,
+            "mean_positive_rank": 9.5,
+            "mean_margin": -0.1025041714310646
+          },
+          "vessel": {
+            "queries": 24,
+            "top1_accuracy": 0.5833333134651184,
+            "mean_reciprocal_rank": 0.7136573791503906,
+            "mean_positive_rank": 2.25,
+            "mean_margin": -0.004276879131793976
+          }
+        }
+      },
+      "seen_entity_familiar_wording_full_bank": {
+        "queries": 192,
+        "top1_accuracy": 0.2239583283662796,
+        "mean_reciprocal_rank": 0.36216601729393005,
+        "mean_positive_rank": 10.8125,
+        "mean_margin": -0.10646402090787888,
+        "by_category": {
+          "archive": {
+            "queries": 24,
+            "top1_accuracy": 0.375,
+            "mean_reciprocal_rank": 0.5602362751960754,
+            "mean_positive_rank": 3.25,
+            "mean_margin": -0.029058044776320457
+          },
+          "drone": {
+            "queries": 24,
+            "top1_accuracy": 0.0833333358168602,
+            "mean_reciprocal_rank": 0.22755606472492218,
+            "mean_positive_rank": 13.416666984558105,
+            "mean_margin": -0.11724337190389633
+          },
+          "greenhouse": {
+            "queries": 24,
+            "top1_accuracy": 0.25,
+            "mean_reciprocal_rank": 0.3283320367336273,
+            "mean_positive_rank": 13.875,
+            "mean_margin": -0.1390199214220047
+          },
+          "instrument": {
+            "queries": 24,
+            "top1_accuracy": 0.1666666716337204,
+            "mean_reciprocal_rank": 0.25812289118766785,
+            "mean_positive_rank": 17.20833396911621,
+            "mean_margin": -0.2047608494758606
+          },
+          "rover": {
+            "queries": 24,
+            "top1_accuracy": 0.0833333358168602,
+            "mean_reciprocal_rank": 0.21634449064731598,
+            "mean_positive_rank": 17.83333396911621,
+            "mean_margin": -0.1513383388519287
+          },
+          "sensor": {
+            "queries": 24,
+            "top1_accuracy": 0.2916666567325592,
+            "mean_reciprocal_rank": 0.463417649269104,
+            "mean_positive_rank": 5.125,
+            "mean_margin": -0.08089449256658554
+          },
+          "station": {
+            "queries": 24,
+            "top1_accuracy": 0.0416666679084301,
+            "mean_reciprocal_rank": 0.1859772652387619,
+            "mean_positive_rank": 13.166666984558105,
+            "mean_margin": -0.1143839880824089
+          },
+          "vessel": {
+            "queries": 24,
+            "top1_accuracy": 0.5,
+            "mean_reciprocal_rank": 0.6573412418365479,
+            "mean_positive_rank": 2.625,
+            "mean_margin": -0.015013228170573711
+          }
+        }
+      },
+      "seen_entity_novel_wording_full_bank": {
+        "queries": 384,
+        "top1_accuracy": 0.2942708432674408,
+        "mean_reciprocal_rank": 0.4746198356151581,
+        "mean_positive_rank": 7.7734375,
+        "mean_margin": -0.06743549555540085,
+        "by_category": {
+          "archive": {
+            "queries": 48,
+            "top1_accuracy": 0.125,
+            "mean_reciprocal_rank": 0.2926664352416992,
+            "mean_positive_rank": 10.583333015441895,
+            "mean_margin": -0.12432124465703964
+          },
+          "drone": {
+            "queries": 48,
+            "top1_accuracy": 0.1875,
+            "mean_reciprocal_rank": 0.353182315826416,
+            "mean_positive_rank": 17.45833396911621,
+            "mean_margin": -0.13355721533298492
+          },
+          "greenhouse": {
+            "queries": 48,
+            "top1_accuracy": 0.3333333432674408,
+            "mean_reciprocal_rank": 0.5519303679466248,
+            "mean_positive_rank": 3.0625,
+            "mean_margin": -0.02720312774181366
+          },
+          "instrument": {
+            "queries": 48,
+            "top1_accuracy": 0.2708333432674408,
+            "mean_reciprocal_rank": 0.4771944284439087,
+            "mean_positive_rank": 4.166666507720947,
+            "mean_margin": -0.07093151658773422
+          },
+          "rover": {
+            "queries": 48,
+            "top1_accuracy": 0.4375,
+            "mean_reciprocal_rank": 0.5885934829711914,
+            "mean_positive_rank": 6.0625,
+            "mean_margin": -0.0330415703356266
+          },
+          "sensor": {
+            "queries": 48,
+            "top1_accuracy": 0.2708333432674408,
+            "mean_reciprocal_rank": 0.48421788215637207,
+            "mean_positive_rank": 5.083333492279053,
+            "mean_margin": -0.051437169313430786
+          },
+          "station": {
+            "queries": 48,
+            "top1_accuracy": 0.3958333432674408,
+            "mean_reciprocal_rank": 0.5435683131217957,
+            "mean_positive_rank": 5.833333492279053,
+            "mean_margin": -0.040214408189058304
+          },
+          "vessel": {
+            "queries": 48,
+            "top1_accuracy": 0.3333333432674408,
+            "mean_reciprocal_rank": 0.5056049823760986,
+            "mean_positive_rank": 9.9375,
+            "mean_margin": -0.05877768620848656
+          }
+        }
+      },
+      "unseen_entity_familiar_wording_full_bank": {
+        "queries": 128,
+        "top1_accuracy": 0.5390625,
+        "mean_reciprocal_rank": 0.6925281286239624,
+        "mean_positive_rank": 2.9375,
+        "mean_margin": -0.007029586471617222,
+        "by_category": {
+          "archive": {
+            "queries": 16,
+            "top1_accuracy": 0.1875,
+            "mean_reciprocal_rank": 0.39214015007019043,
+            "mean_positive_rank": 4.1875,
+            "mean_margin": -0.05274985730648041
+          },
+          "drone": {
+            "queries": 16,
+            "top1_accuracy": 0.5625,
+            "mean_reciprocal_rank": 0.7301136255264282,
+            "mean_positive_rank": 2.5625,
+            "mean_margin": -0.01673150435090065
+          },
+          "greenhouse": {
+            "queries": 16,
+            "top1_accuracy": 1.0,
+            "mean_reciprocal_rank": 1.0,
+            "mean_positive_rank": 1.0,
+            "mean_margin": 0.05517397075891495
+          },
+          "instrument": {
+            "queries": 16,
+            "top1_accuracy": 0.375,
+            "mean_reciprocal_rank": 0.47779276967048645,
+            "mean_positive_rank": 8.5625,
+            "mean_margin": -0.09559673070907593
+          },
+          "rover": {
+            "queries": 16,
+            "top1_accuracy": 0.75,
+            "mean_reciprocal_rank": 0.8541666865348816,
+            "mean_positive_rank": 1.375,
+            "mean_margin": 0.044550973922014236
+          },
+          "sensor": {
+            "queries": 16,
+            "top1_accuracy": 0.4375,
+            "mean_reciprocal_rank": 0.7083333134651184,
+            "mean_positive_rank": 1.625,
+            "mean_margin": -0.0011588633060455322
+          },
+          "station": {
+            "queries": 16,
+            "top1_accuracy": 0.625,
+            "mean_reciprocal_rank": 0.7485119104385376,
+            "mean_positive_rank": 2.0625,
+            "mean_margin": 0.02836238220334053
+          },
+          "vessel": {
+            "queries": 16,
+            "top1_accuracy": 0.375,
+            "mean_reciprocal_rank": 0.6291666030883789,
+            "mean_positive_rank": 2.125,
+            "mean_margin": -0.01808706298470497
+          }
+        }
+      },
+      "unseen_entity_novel_wording_full_bank": {
+        "queries": 128,
+        "top1_accuracy": 0.234375,
+        "mean_reciprocal_rank": 0.3870465159416199,
+        "mean_positive_rank": 11.8671875,
+        "mean_margin": -0.10666096210479736,
+        "by_category": {
+          "archive": {
+            "queries": 16,
+            "top1_accuracy": 0.1875,
+            "mean_reciprocal_rank": 0.34014758467674255,
+            "mean_positive_rank": 16.9375,
+            "mean_margin": -0.13546575605869293
+          },
+          "drone": {
+            "queries": 16,
+            "top1_accuracy": 0.1875,
+            "mean_reciprocal_rank": 0.32290956377983093,
+            "mean_positive_rank": 14.25,
+            "mean_margin": -0.13865986466407776
+          },
+          "greenhouse": {
+            "queries": 16,
+            "top1_accuracy": 0.375,
+            "mean_reciprocal_rank": 0.5647321343421936,
+            "mean_positive_rank": 2.875,
+            "mean_margin": -0.027563046663999557
+          },
+          "instrument": {
+            "queries": 16,
+            "top1_accuracy": 0.1875,
+            "mean_reciprocal_rank": 0.3524530231952667,
+            "mean_positive_rank": 12.1875,
+            "mean_margin": -0.1231917142868042
+          },
+          "rover": {
+            "queries": 16,
+            "top1_accuracy": 0.1875,
+            "mean_reciprocal_rank": 0.36823251843452454,
+            "mean_positive_rank": 11.0,
+            "mean_margin": -0.0778694748878479
+          },
+          "sensor": {
+            "queries": 16,
+            "top1_accuracy": 0.125,
+            "mean_reciprocal_rank": 0.3191527724266052,
+            "mean_positive_rank": 9.75,
+            "mean_margin": -0.12697646021842957
+          },
+          "station": {
+            "queries": 16,
+            "top1_accuracy": 0.375,
+            "mean_reciprocal_rank": 0.4727557301521301,
+            "mean_positive_rank": 15.0625,
+            "mean_margin": -0.10776916146278381
+          },
+          "vessel": {
+            "queries": 16,
+            "top1_accuracy": 0.25,
+            "mean_reciprocal_rank": 0.3559889793395996,
+            "mean_positive_rank": 12.875,
+            "mean_margin": -0.11579219996929169
+          }
+        }
+      },
+      "unseen_entity_novel_wording_nested_bank_scale": {
+        "8": {
+          "queries": 128,
+          "top1_accuracy": 0.828125,
+          "mean_positive_rank": 1.2109375,
+          "mean_margin": 0.18280858849175274
+        },
+        "32": {
+          "queries": 128,
+          "top1_accuracy": 0.5546875,
+          "mean_positive_rank": 2.1484375,
+          "mean_margin": 0.017756221815943718
+        },
+        "128": {
+          "queries": 128,
+          "top1_accuracy": 0.328125,
+          "mean_positive_rank": 6.203125,
+          "mean_margin": -0.07618935406208038
+        },
+        "256": {
+          "queries": 128,
+          "top1_accuracy": 0.234375,
+          "mean_positive_rank": 11.8671875,
+          "mean_margin": -0.10666098725050688
+        }
+      },
+      "adapter_dir": "runs/E46B/B41/adapters/seed_47"
+    },
+    {
+      "seed": 48,
+      "best_epoch": 346,
+      "validation_before_training": {
+        "queries": 192,
+        "top1_accuracy": 0.0052083334885537624,
+        "mean_reciprocal_rank": 0.03284764289855957,
+        "mean_positive_rank": 96.03125,
+        "mean_margin": -0.0042884168215096,
+        "by_category": {
+          "archive": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.07555605471134186,
+            "mean_positive_rank": 30.08333396911621,
+            "mean_margin": -0.0016626672586426139
+          },
+          "drone": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.009623833931982517,
+            "mean_positive_rank": 115.20833587646484,
+            "mean_margin": -0.004580669105052948
+          },
+          "greenhouse": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.01703144796192646,
+            "mean_positive_rank": 68.33333587646484,
+            "mean_margin": -0.003374724416062236
+          },
+          "instrument": {
+            "queries": 24,
+            "top1_accuracy": 0.0416666679084301,
+            "mean_reciprocal_rank": 0.12511593103408813,
+            "mean_positive_rank": 27.04166603088379,
+            "mean_margin": -0.001630253973416984
+          },
+          "rover": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.00780915655195713,
+            "mean_positive_rank": 130.2916717529297,
+            "mean_margin": -0.005316614639014006
+          },
+          "sensor": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.007633731234818697,
+            "mean_positive_rank": 135.875,
+            "mean_margin": -0.005485100671648979
+          },
+          "station": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.014463703148066998,
+            "mean_positive_rank": 80.875,
+            "mean_margin": -0.003586026607081294
+          },
+          "vessel": {
+            "queries": 24,
+            "top1_accuracy": 0.0,
+            "mean_reciprocal_rank": 0.0055472590029239655,
+            "mean_positive_rank": 180.5416717529297,
+            "mean_margin": -0.008671280927956104
+          }
+        }
+      },
+      "validation_after_training": {
+        "queries": 192,
+        "top1_accuracy": 0.296875,
+        "mean_reciprocal_rank": 0.462836354970932,
+        "mean_positive_rank": 6.328125,
+        "mean_margin": -0.06733530014753342,
+        "by_category": {
+          "archive": {
+            "queries": 24,
+            "top1_accuracy": 0.4166666567325592,
+            "mean_reciprocal_rank": 0.6402778029441833,
+            "mean_positive_rank": 2.0833332538604736,
+            "mean_margin": -0.0073591419495642185
+          },
+          "drone": {
+            "queries": 24,
+            "top1_accuracy": 0.0833333358168602,
+            "mean_reciprocal_rank": 0.22408509254455566,
+            "mean_positive_rank": 11.958333015441895,
+            "mean_margin": -0.12864112854003906
+          },
+          "greenhouse": {
+            "queries": 24,
+            "top1_accuracy": 0.3333333432674408,
+            "mean_reciprocal_rank": 0.4655440151691437,
+            "mean_positive_rank": 6.375,
+            "mean_margin": -0.07941316813230515
+          },
+          "instrument": {
+            "queries": 24,
+            "top1_accuracy": 0.4166666567325592,
+            "mean_reciprocal_rank": 0.5613899827003479,
+            "mean_positive_rank": 4.083333492279053,
+            "mean_margin": -0.06643782556056976
+          },
+          "rover": {
+            "queries": 24,
+            "top1_accuracy": 0.0833333358168602,
+            "mean_reciprocal_rank": 0.26458898186683655,
+            "mean_positive_rank": 11.708333015441895,
+            "mean_margin": -0.10174534469842911
+          },
+          "sensor": {
+            "queries": 24,
+            "top1_accuracy": 0.4166666567325592,
+            "mean_reciprocal_rank": 0.5802579522132874,
+            "mean_positive_rank": 2.9166667461395264,
+            "mean_margin": -0.041519831866025925
+          },
+          "station": {
+            "queries": 24,
+            "top1_accuracy": 0.2083333283662796,
+            "mean_reciprocal_rank": 0.35990002751350403,
+            "mean_positive_rank": 9.0,
+            "mean_margin": -0.0851500928401947
+          },
+          "vessel": {
+            "queries": 24,
+            "top1_accuracy": 0.4166666567325592,
+            "mean_reciprocal_rank": 0.6066468358039856,
+            "mean_positive_rank": 2.5,
+            "mean_margin": -0.028415875509381294
+          }
+        }
+      },
+      "seen_entity_familiar_wording_full_bank": {
+        "queries": 192,
+        "top1_accuracy": 0.2395833283662796,
+        "mean_reciprocal_rank": 0.40251508355140686,
+        "mean_positive_rank": 8.307291984558105,
+        "mean_margin": -0.07994595915079117,
+        "by_category": {
+          "archive": {
+            "queries": 24,
+            "top1_accuracy": 0.2916666567325592,
+            "mean_reciprocal_rank": 0.5368055701255798,
+            "mean_positive_rank": 2.7083332538604736,
+            "mean_margin": -0.02432865835726261
+          },
+          "drone": {
+            "queries": 24,
+            "top1_accuracy": 0.0416666679084301,
+            "mean_reciprocal_rank": 0.17605991661548615,
+            "mean_positive_rank": 15.25,
+            "mean_margin": -0.14126895368099213
+          },
+          "greenhouse": {
+            "queries": 24,
+            "top1_accuracy": 0.25,
+            "mean_reciprocal_rank": 0.38647890090942383,
+            "mean_positive_rank": 8.5,
+            "mean_margin": -0.09884076565504074
+          },
+          "instrument": {
+            "queries": 24,
+            "top1_accuracy": 0.2916666567325592,
+            "mean_reciprocal_rank": 0.4764368236064911,
+            "mean_positive_rank": 5.208333492279053,
+            "mean_margin": -0.0814443826675415
+          },
+          "rover": {
+            "queries": 24,
+            "top1_accuracy": 0.0833333358168602,
+            "mean_reciprocal_rank": 0.22769023478031158,
+            "mean_positive_rank": 15.5,
+            "mean_margin": -0.1202196255326271
+          },
+          "sensor": {
+            "queries": 24,
+            "top1_accuracy": 0.375,
+            "mean_reciprocal_rank": 0.5350874662399292,
+            "mean_positive_rank": 3.625,
+            "mean_margin": -0.044840265065431595
+          },
+          "station": {
+            "queries": 24,
+            "top1_accuracy": 0.1666666716337204,
+            "mean_reciprocal_rank": 0.2960953414440155,
+            "mean_positive_rank": 12.75,
+            "mean_margin": -0.09328436851501465
+          },
+          "vessel": {
+            "queries": 24,
+            "top1_accuracy": 0.4166666567325592,
+            "mean_reciprocal_rank": 0.5854662656784058,
+            "mean_positive_rank": 2.9166667461395264,
+            "mean_margin": -0.03534061461687088
+          }
+        }
+      },
+      "seen_entity_novel_wording_full_bank": {
+        "queries": 384,
+        "top1_accuracy": 0.359375,
+        "mean_reciprocal_rank": 0.5314428210258484,
+        "mean_positive_rank": 5.716145992279053,
+        "mean_margin": -0.04424092546105385,
+        "by_category": {
+          "archive": {
+            "queries": 48,
+            "top1_accuracy": 0.2083333283662796,
+            "mean_reciprocal_rank": 0.37042221426963806,
+            "mean_positive_rank": 6.395833492279053,
+            "mean_margin": -0.0835210382938385
+          },
+          "drone": {
+            "queries": 48,
+            "top1_accuracy": 0.2083333283662796,
+            "mean_reciprocal_rank": 0.3776963949203491,
+            "mean_positive_rank": 13.291666984558105,
+            "mean_margin": -0.11152294278144836
+          },
+          "greenhouse": {
+            "queries": 48,
+            "top1_accuracy": 0.5208333134651184,
+            "mean_reciprocal_rank": 0.6656091213226318,
+            "mean_positive_rank": 2.8958332538604736,
+            "mean_margin": -0.0019175950437784195
+          },
+          "instrument": {
+            "queries": 48,
+            "top1_accuracy": 0.3541666567325592,
+            "mean_reciprocal_rank": 0.5924437642097473,
+            "mean_positive_rank": 2.4791667461395264,
+            "mean_margin": -0.015455502085387707
+          },
+          "rover": {
+            "queries": 48,
+            "top1_accuracy": 0.4166666567325592,
+            "mean_reciprocal_rank": 0.6009352803230286,
+            "mean_positive_rank": 3.9375,
+            "mean_margin": -0.018197285011410713
+          },
+          "sensor": {
+            "queries": 48,
+            "top1_accuracy": 0.4583333432674408,
+            "mean_reciprocal_rank": 0.620444118976593,
+            "mean_positive_rank": 3.0833332538604736,
+            "mean_margin": -0.023905867710709572
+          },
+          "station": {
+            "queries": 48,
+            "top1_accuracy": 0.4375,
+            "mean_reciprocal_rank": 0.609775960445404,
+            "mean_positive_rank": 3.8958332538604736,
+            "mean_margin": -0.015525142662227154
+          },
+          "vessel": {
+            "queries": 48,
+            "top1_accuracy": 0.2708333432674408,
+            "mean_reciprocal_rank": 0.41421541571617126,
+            "mean_positive_rank": 9.75,
+            "mean_margin": -0.08388207107782364
+          }
+        }
+      },
+      "unseen_entity_familiar_wording_full_bank": {
+        "queries": 128,
+        "top1_accuracy": 0.53125,
+        "mean_reciprocal_rank": 0.6750279068946838,
+        "mean_positive_rank": 2.984375,
+        "mean_margin": -0.003405175404623151,
+        "by_category": {
+          "archive": {
+            "queries": 16,
+            "top1_accuracy": 0.1875,
+            "mean_reciprocal_rank": 0.3940972089767456,
+            "mean_positive_rank": 4.0,
+            "mean_margin": -0.03936558589339256
+          },
+          "drone": {
+            "queries": 16,
+            "top1_accuracy": 0.75,
+            "mean_reciprocal_rank": 0.8055555820465088,
+            "mean_positive_rank": 2.25,
+            "mean_margin": 0.013364039361476898
+          },
+          "greenhouse": {
+            "queries": 16,
+            "top1_accuracy": 0.8125,
+            "mean_reciprocal_rank": 0.90625,
+            "mean_positive_rank": 1.1875,
+            "mean_margin": 0.04552730917930603
+          },
+          "instrument": {
+            "queries": 16,
+            "top1_accuracy": 0.25,
+            "mean_reciprocal_rank": 0.42393356561660767,
+            "mean_positive_rank": 8.1875,
+            "mean_margin": -0.09117487818002701
+          },
+          "rover": {
+            "queries": 16,
+            "top1_accuracy": 0.625,
+            "mean_reciprocal_rank": 0.7604166865348816,
+            "mean_positive_rank": 1.75,
+            "mean_margin": 0.020920272916555405
+          },
+          "sensor": {
+            "queries": 16,
+            "top1_accuracy": 0.625,
+            "mean_reciprocal_rank": 0.765625,
+            "mean_positive_rank": 1.6875,
+            "mean_margin": 0.020759016275405884
+          },
+          "station": {
+            "queries": 16,
+            "top1_accuracy": 0.625,
+            "mean_reciprocal_rank": 0.7473958730697632,
+            "mean_positive_rank": 2.125,
+            "mean_margin": 0.02254001796245575
+          },
+          "vessel": {
+            "queries": 16,
+            "top1_accuracy": 0.375,
+            "mean_reciprocal_rank": 0.5969493985176086,
+            "mean_positive_rank": 2.6875,
+            "mean_margin": -0.01981159672141075
+          }
+        }
+      },
+      "unseen_entity_novel_wording_full_bank": {
+        "queries": 128,
+        "top1_accuracy": 0.265625,
+        "mean_reciprocal_rank": 0.44238102436065674,
+        "mean_positive_rank": 8.9296875,
+        "mean_margin": -0.08200548589229584,
+        "by_category": {
+          "archive": {
+            "queries": 16,
+            "top1_accuracy": 0.3125,
+            "mean_reciprocal_rank": 0.46989527344703674,
+            "mean_positive_rank": 12.125,
+            "mean_margin": -0.09584137797355652
+          },
+          "drone": {
+            "queries": 16,
+            "top1_accuracy": 0.1875,
+            "mean_reciprocal_rank": 0.32001563906669617,
+            "mean_positive_rank": 11.8125,
+            "mean_margin": -0.11822925508022308
+          },
+          "greenhouse": {
+            "queries": 16,
+            "top1_accuracy": 0.4375,
+            "mean_reciprocal_rank": 0.6401041150093079,
+            "mean_positive_rank": 2.375,
+            "mean_margin": -0.005913667380809784
+          },
+          "instrument": {
+            "queries": 16,
+            "top1_accuracy": 0.3125,
+            "mean_reciprocal_rank": 0.47712022066116333,
+            "mean_positive_rank": 11.0,
+            "mean_margin": -0.08264094591140747
+          },
+          "rover": {
+            "queries": 16,
+            "top1_accuracy": 0.25,
+            "mean_reciprocal_rank": 0.470522403717041,
+            "mean_positive_rank": 5.9375,
+            "mean_margin": -0.057641398161649704
+          },
+          "sensor": {
+            "queries": 16,
+            "top1_accuracy": 0.0625,
+            "mean_reciprocal_rank": 0.33031338453292847,
+            "mean_positive_rank": 4.875,
+            "mean_margin": -0.08106277883052826
+          },
+          "station": {
+            "queries": 16,
+            "top1_accuracy": 0.375,
+            "mean_reciprocal_rank": 0.5189914107322693,
+            "mean_positive_rank": 9.3125,
+            "mean_margin": -0.06554506719112396
+          },
+          "vessel": {
+            "queries": 16,
+            "top1_accuracy": 0.1875,
+            "mean_reciprocal_rank": 0.3120860457420349,
+            "mean_positive_rank": 14.0,
+            "mean_margin": -0.1491694301366806
+          }
+        }
+      },
+      "unseen_entity_novel_wording_nested_bank_scale": {
+        "8": {
+          "queries": 128,
+          "top1_accuracy": 0.8984375,
+          "mean_positive_rank": 1.1484375,
+          "mean_margin": 0.20141265739221126
+        },
+        "32": {
+          "queries": 128,
+          "top1_accuracy": 0.65625,
+          "mean_positive_rank": 1.984375,
+          "mean_margin": 0.0497578599024564
+        },
+        "128": {
+          "queries": 128,
+          "top1_accuracy": 0.3984375,
+          "mean_positive_rank": 4.8046875,
+          "mean_margin": -0.04994511348195374
+        },
+        "256": {
+          "queries": 128,
+          "top1_accuracy": 0.265625,
+          "mean_positive_rank": 8.9296875,
+          "mean_margin": -0.08200546842999756
+        }
+      },
+      "adapter_dir": "runs/E46B/B41/adapters/seed_48"
+    }
+  ],
+  "note": "Synthetic controlled addressing only; no payload reconstruction, answer utility, open-domain transfer, or compression benefit is established. Validation is used for checkpoint selection. Nested candidate sets use a fixed per-query distractor ordering and always include the target."
+}

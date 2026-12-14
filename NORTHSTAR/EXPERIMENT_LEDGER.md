@@ -119,6 +119,18 @@ Never upgrade a claim's status based only on code being written.
 - **Status:** COMPLETED — PROCEED gate met (single seed). 10M tok: latent−lowrank +0.0055 nats final (curves converge), latent persistent 24.0M vs 29.6M (−19%), overhead +7.6%. Multi-seed stage-2 sweep justified; not yet a scaling claim
 - **Artifacts:** runs/ps_lm_pilot_rs/pilot_summary.json (checkpoints local-only; data bins not committed)
 
+### E60 chunked packets (2026-12-12)
+- **Status:** COMPLETED — FAIL. Chunked (4×packet, sum injection) w16 7.0% / w8 4.7% ≈ chance (text_full 100%). Sum aggregation loses needle chunk; E59 single-packet stands
+- **Artifacts:** runs/E60/e60_full_w{16,8}.json
+
+### E41 rerun (2026-12-12) / E40 benchmark (2026-12-12)
+- **Status:** E41 full-default seed41 NEGATIVE (memory 0.542<base 0.568; masked homonym 0.456<0.490) — instability now documented with artifact; classification unchanged SUPPORTED/UNSTABLE. E40 exact on 9/9 files but loses to zlib-9 on all (text +40–80%)
+- **Artifacts:** artifacts/E41_relational_concept_memory.json, runs/E40/bench.json
+
+### E46-B4.1 addressing generalization (2026-12-12, Qwen2.5-0.5B host)
+- **Status:** COMPLETED — PARTIAL. Full-bank top1: seen+familiar 24.0%, seen+novel 30.4%, unseen+familiar 53.1%, unseen+novel 23.7% (chance 0.4%); scaling bank8→256: 76.6%→21.1%. Addressing only; payload untrained
+- **Artifacts:** runs/E46B/B41/e46b4_1_report.json (activations/adapters local-only)
+
 ### E58 document packet QA (2026-12-11)
 - **Status:** COMPLETED — FAIL (task flaw). Paired 65.6% ≈ shuffled/text_full/no_context (58.6%): receiver prior/memorization swamps packet signal at 135M scale. Not evidence about packets; redesign needs prior-proof candidates
 - **Artifacts:** runs/E58/e58_full.json

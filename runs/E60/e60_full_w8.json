@@ -1,0 +1,40 @@
+{
+  "experiment": "E60 chunked document packets (production shape)",
+  "smoke": false,
+  "config": {
+    "seed": 5901,
+    "train_docs": 384,
+    "test_docs": 128,
+    "nchunks": 4,
+    "packet_width": 8,
+    "wire_bytes_total": 48,
+    "epochs": 20,
+    "chance": 0.0625,
+    "sender_model": "/tmp/opencode/hf/smollm2-135m",
+    "receiver_model": "/tmp/opencode/hf/qwen2.5-0.5b"
+  },
+  "arms_accuracy": {
+    "paired": 0.046875,
+    "shuffled": 0.0390625,
+    "random": 0.046875,
+    "zero": 0.0625,
+    "text_full": 1.0,
+    "text_trunc30": 0.0546875,
+    "no_context": 0.0625
+  },
+  "interpretation": {
+    "paired": 0.046875,
+    "controls": {
+      "shuffled": 0.0390625,
+      "random": 0.046875,
+      "zero": 0.0625,
+      "no_context": 0.0625
+    },
+    "max_control": 0.0625,
+    "text_full": 1.0,
+    "text_trunc30": 0.0546875,
+    "verdict": "FAIL (chunked packets not materially above controls)"
+  },
+  "wall_seconds": 866.3883793600253,
+  "status": "chunked-packet document communication test"
+}

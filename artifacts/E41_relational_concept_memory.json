@@ -1,0 +1,48 @@
+{
+  "experiment": "E41 \u2014 Relational Concept Memory",
+  "seed": 41,
+  "question": "Can persistent relational context aid a frozen predictor when surface symbols and current local evidence are insufficient?",
+  "full_feature_control": {
+    "base_test_cosine": 0.568033118189002,
+    "memory_test_cosine": 0.5419979573149855,
+    "memory_zero_context_cosine": 0.568033118189002
+  },
+  "genuine_ambiguity_probe": {
+    "base_masked_homonym_cosine": 0.4896139856427908,
+    "memory_masked_homonym_cosine": 0.45580859668552876,
+    "context_curve": {
+      "0.0": 0.4896139856427908,
+      "0.1": 0.4942649258300662,
+      "0.25": 0.4941564919427037,
+      "0.5": 0.4758812729269266,
+      "0.75": 0.47512288531288505,
+      "1.0": 0.45580859668552876
+    }
+  },
+  "persistent_state_homonym_cosine": -0.16583982855081558,
+  "same_concept_alias_probe": {
+    "prediction_cosine": 0.988164447247982,
+    "read_weight_cosine": 0.996073205024004
+  },
+  "token_remap_boundary_probe": {
+    "before_boundary_relearn_cosine": -0.0075333379209041595,
+    "after_boundary_relearn_cosine": 0.35967993293888867,
+    "trainable_parameters": 1536,
+    "frozen_parameters": 6973
+  },
+  "persistent_scalar_slots": 576,
+  "train_relations": 144,
+  "test_relations": 48,
+  "ambiguous_primary_tokens": 4,
+  "aliased_concepts": 16,
+  "notes": [
+    "Hidden concept ids are simulator/evaluator-only episode selectors.",
+    "The memory-aided model contains an exact frozen copy of the trained base predictor.",
+    "With empty memory, the residual correction is mathematically zero.",
+    "Ambiguous homonym queries use the same token and a zero feature vector; relational context is the only concept-specific evidence available.",
+    "Memory query loss backpropagates through the prior writes that built the episode state.",
+    "Aliases give the same underlying concept two different surface labels.",
+    "The vocabulary-remap probe retrains only the token embedding table while freezing the rest of the learned representation and memory system.",
+    "Persistent-state cost is still reported in scalar slots; exact bit/entropy cost remains a separate compression measurement."
+  ]
+}

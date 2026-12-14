@@ -13,6 +13,8 @@ import json
 import zlib
 from pathlib import Path
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from E40_adaptive_residual_codec import decode, encode
 
 FILES = ["corpus.txt", "README.md", "LICENSE",
@@ -42,7 +44,7 @@ def main() -> None:
     blobs["synthetic_zeros_64k"] = bytes(65536)
 
     for name, data in blobs.items():
-        enc, stats = encode(data, region_size=a.region_size)
+        enc, stats = encode(data, region_size=a.region_size, return_stats=True)
         dec = decode(enc)
         exact = dec == data and hashlib.sha256(dec).hexdigest() == hashlib.sha256(data).hexdigest()
         z = zlib.compress(data, 9)
@@ -54,7 +56,7 @@ def main() -> None:
             "zlib9_ratio": len(z) / max(1, len(data)),
             "e40_vs_zlib9": stats.encoded_bytes - len(z),
             "exact_reconstruction": exact,
-            "best_fixed_bytes": min(stats.fixed_total_costs.values()) if stats.fixed_total_costs else None,
+            "best_fixed_bytes": min(getattr(stats, 'fixed_total_costs', getattr(stats, 'fixed_region_costs', {})).values()) if getattr(stats, 'fixed_total_costs', getattr(stats, 'fixed_region_costs', {})) else None,
         })
         print(f"{name:38s} in={len(data):7d} e40={stats.encoded_bytes:7d} "
               f"zlib9={len(z):7d} diff={stats.encoded_bytes-len(z):+7d} exact={exact}")

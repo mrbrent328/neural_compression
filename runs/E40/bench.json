@@ -1,0 +1,104 @@
+{
+  "region_size": 1024,
+  "rows": [
+    {
+      "file": "corpus.txt",
+      "input_bytes": 204955,
+      "e40_encoded_bytes": 100658,
+      "e40_ratio": 0.4911224415115513,
+      "zlib9_bytes": 56423,
+      "zlib9_ratio": 0.27529457685833475,
+      "e40_vs_zlib9": 44235,
+      "exact_reconstruction": true,
+      "best_fixed_bytes": 100662
+    },
+    {
+      "file": "README.md",
+      "input_bytes": 11794,
+      "e40_encoded_bytes": 6738,
+      "e40_ratio": 0.5713074444632864,
+      "zlib9_bytes": 4875,
+      "zlib9_ratio": 0.4133457690351026,
+      "e40_vs_zlib9": 1863,
+      "exact_reconstruction": true,
+      "best_fixed_bytes": 6738
+    },
+    {
+      "file": "LICENSE",
+      "input_bytes": 8798,
+      "e40_encoded_bytes": 4599,
+      "e40_ratio": 0.5227324391907252,
+      "zlib9_bytes": 3376,
+      "zlib9_ratio": 0.38372357353944075,
+      "e40_vs_zlib9": 1223,
+      "exact_reconstruction": true,
+      "best_fixed_bytes": 4599
+    },
+    {
+      "file": "E41_relational_concept_memory.py",
+      "input_bytes": 26606,
+      "e40_encoded_bytes": 12200,
+      "e40_ratio": 0.45854318574757574,
+      "zlib9_bytes": 6952,
+      "zlib9_ratio": 0.2612944448620612,
+      "e40_vs_zlib9": 5248,
+      "exact_reconstruction": true,
+      "best_fixed_bytes": 12200
+    },
+    {
+      "file": "ps_lm/model.py",
+      "input_bytes": 16563,
+      "e40_encoded_bytes": 7472,
+      "e40_ratio": 0.4511260037432832,
+      "zlib9_bytes": 4799,
+      "zlib9_ratio": 0.2897421964619936,
+      "e40_vs_zlib9": 2673,
+      "exact_reconstruction": true,
+      "best_fixed_bytes": 7472
+    },
+    {
+      "file": "docs/RUN_QUEUE.md",
+      "input_bytes": 13631,
+      "e40_encoded_bytes": 8982,
+      "e40_ratio": 0.6589391827452131,
+      "zlib9_bytes": 6316,
+      "zlib9_ratio": 0.4633555865307021,
+      "e40_vs_zlib9": 2666,
+      "exact_reconstruction": true,
+      "best_fixed_bytes": 8982
+    },
+    {
+      "file": "synthetic_repeated_64k",
+      "input_bytes": 65536,
+      "e40_encoded_bytes": 4635,
+      "e40_ratio": 0.0707244873046875,
+      "zlib9_bytes": 260,
+      "zlib9_ratio": 0.00396728515625,
+      "e40_vs_zlib9": 4375,
+      "exact_reconstruction": true,
+      "best_fixed_bytes": 4635
+    },
+    {
+      "file": "synthetic_random_64k",
+      "input_bytes": 65536,
+      "e40_encoded_bytes": 67021,
+      "e40_ratio": 1.0226593017578125,
+      "zlib9_bytes": 65562,
+      "zlib9_ratio": 1.000396728515625,
+      "e40_vs_zlib9": 1459,
+      "exact_reconstruction": true,
+      "best_fixed_bytes": 67021
+    },
+    {
+      "file": "synthetic_zeros_64k",
+      "input_bytes": 65536,
+      "e40_encoded_bytes": 1869,
+      "e40_ratio": 0.0285186767578125,
+      "zlib9_bytes": 84,
+      "zlib9_ratio": 0.00128173828125,
+      "e40_vs_zlib9": 1785,
+      "exact_reconstruction": true,
+      "best_fixed_bytes": 1869
+    }
+  ]
+}
