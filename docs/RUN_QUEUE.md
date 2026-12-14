@@ -190,7 +190,14 @@ predicted); arm ordering within seed noise (±0.03 spread). Candidate
 operating point: r64 (best val, fastest latent). Dense quality gap
 remains 0.29 nats. Artifacts: `runs/pslm_sweep_{r64,r256,z32,z64}/`.
 
-## 14. PS-LM stage-2 confirmations — QUEUED 2026-12-12 (run_queue4)
+## 14. PS-LM stage-2 confirmations — ✅ COMPLETE 2026-12-12/13: PROCEED (2 seeds + 30M)
+
+r64 seed2027 final 5.858 (paired diff vs lowrank2027 −0.023); r32 seed1337
+5.828 (−0.028 vs lowrank1337). Long-30M trio (seed1337): latent r64 5.137 /
+lowrank 5.166 (diff −0.030, third confirmation) / dense 4.878. Latent−dense
+gap stable: +0.274@25% → +0.259@100% (30M). Walls 425m/404m/485m.
+Artifacts: runs/pslm_long30_{lat_r64,lowrank,dense}/ summaries committed;
+checkpoints local-only.
 
 r64 seed2027 (10M), r32 seed1337 (10M), then 30M-token trio seed1337
 (latent r64 / lowrank / dense). Questions: does r64 hold on a second seed?

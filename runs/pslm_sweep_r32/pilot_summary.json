@@ -1,0 +1,226 @@
+{
+  "pilot": {
+    "tier": "research_small",
+    "modes": [
+      "latent"
+    ],
+    "seeds": [
+      1337
+    ],
+    "tokens_per_run": 10000000,
+    "smoke": false,
+    "data_dir": "data/e49_fineweb_v1",
+    "text_file": null
+  },
+  "runs": [
+    {
+      "mode": "latent",
+      "seed": 1337,
+      "steps": 610,
+      "tokens_seen": 9994240,
+      "wall_seconds": 8586.854839801788,
+      "history": [
+        {
+          "step": 30,
+          "tokens_seen": 491520,
+          "train_loss": 7.761888742446899,
+          "val_loss": 7.683978199958801,
+          "perplexity": 2173.2482135884247,
+          "elapsed_s": 421.44891834259033
+        },
+        {
+          "step": 60,
+          "tokens_seen": 983040,
+          "train_loss": 7.4120213985443115,
+          "val_loss": 7.458840310573578,
+          "perplexity": 1735.1346727906546,
+          "elapsed_s": 841.1977319717407
+        },
+        {
+          "step": 90,
+          "tokens_seen": 1474560,
+          "train_loss": 7.206458806991577,
+          "val_loss": 7.179752230644226,
+          "perplexity": 1312.5830001084892,
+          "elapsed_s": 1261.0194306373596
+        },
+        {
+          "step": 120,
+          "tokens_seen": 1966080,
+          "train_loss": 6.921053886413574,
+          "val_loss": 6.843411207199097,
+          "perplexity": 937.6823139947174,
+          "elapsed_s": 1679.9646534919739
+        },
+        {
+          "step": 150,
+          "tokens_seen": 2457600,
+          "train_loss": 6.744463920593262,
+          "val_loss": 6.593994200229645,
+          "perplexity": 730.6935855288627,
+          "elapsed_s": 2101.6745476722717
+        },
+        {
+          "step": 180,
+          "tokens_seen": 2949120,
+          "train_loss": 6.5772621631622314,
+          "val_loss": 6.4180644154548645,
+          "perplexity": 612.8158086229612,
+          "elapsed_s": 2525.8406109809875
+        },
+        {
+          "step": 210,
+          "tokens_seen": 3440640,
+          "train_loss": 6.304982423782349,
+          "val_loss": 6.29238897562027,
+          "perplexity": 540.4428929984718,
+          "elapsed_s": 2948.0804715156555
+        },
+        {
+          "step": 240,
+          "tokens_seen": 3932160,
+          "train_loss": 6.295181751251221,
+          "val_loss": 6.199700057506561,
+          "perplexity": 492.60126688022206,
+          "elapsed_s": 3367.6440076828003
+        },
+        {
+          "step": 270,
+          "tokens_seen": 4423680,
+          "train_loss": 6.122673511505127,
+          "val_loss": 6.122843384742737,
+          "perplexity": 456.1598903292847,
+          "elapsed_s": 3785.803241968155
+        },
+        {
+          "step": 300,
+          "tokens_seen": 4915200,
+          "train_loss": 5.949214220046997,
+          "val_loss": 6.059888184070587,
+          "perplexity": 428.3275403395237,
+          "elapsed_s": 4207.61576461792
+        },
+        {
+          "step": 330,
+          "tokens_seen": 5406720,
+          "train_loss": 6.100795269012451,
+          "val_loss": 6.017992615699768,
+          "perplexity": 410.753228007551,
+          "elapsed_s": 4631.6511290073395
+        },
+        {
+          "step": 360,
+          "tokens_seen": 5898240,
+          "train_loss": 6.052755117416382,
+          "val_loss": 5.9777557253837585,
+          "perplexity": 394.5538865010565,
+          "elapsed_s": 5054.809012174606
+        },
+        {
+          "step": 390,
+          "tokens_seen": 6389760,
+          "train_loss": 6.00404167175293,
+          "val_loss": 5.945450723171234,
+          "perplexity": 382.0115039369169,
+          "elapsed_s": 5474.996709346771
+        },
+        {
+          "step": 420,
+          "tokens_seen": 6881280,
+          "train_loss": 6.0141589641571045,
+          "val_loss": 5.917882204055786,
+          "perplexity": 371.6238564140921,
+          "elapsed_s": 5895.4153735637665
+        },
+        {
+          "step": 450,
+          "tokens_seen": 7372800,
+          "train_loss": 5.973642349243164,
+          "val_loss": 5.895256400108337,
+          "perplexity": 363.3099766751166,
+          "elapsed_s": 6318.5708475112915
+        },
+        {
+          "step": 480,
+          "tokens_seen": 7864320,
+          "train_loss": 5.8657755851745605,
+          "val_loss": 5.875681161880493,
+          "perplexity": 356.26725371132954,
+          "elapsed_s": 6742.123563289642
+        },
+        {
+          "step": 510,
+          "tokens_seen": 8355840,
+          "train_loss": 5.9836413860321045,
+          "val_loss": 5.860769331455231,
+          "perplexity": 350.99407095434395,
+          "elapsed_s": 7165.989559173584
+        },
+        {
+          "step": 540,
+          "tokens_seen": 8847360,
+          "train_loss": 5.9485814571380615,
+          "val_loss": 5.849280953407288,
+          "perplexity": 346.9847925240166,
+          "elapsed_s": 7585.8374376297
+        },
+        {
+          "step": 570,
+          "tokens_seen": 9338880,
+          "train_loss": 5.873660087585449,
+          "val_loss": 5.840821385383606,
+          "perplexity": 344.0618319918154,
+          "elapsed_s": 8008.641860485077
+        },
+        {
+          "step": 600,
+          "tokens_seen": 9830400,
+          "train_loss": 5.954351902008057,
+          "val_loss": 5.83296263217926,
+          "perplexity": 341.3685318193414,
+          "elapsed_s": 8432.025295495987
+        },
+        {
+          "step": 610,
+          "tokens_seen": 9994240,
+          "train_loss": 5.940141439437866,
+          "val_loss": 5.828368067741394,
+          "perplexity": 339.803689739543,
+          "elapsed_s": 8584.70607638359
+        }
+      ],
+      "best_val": 5.828368067741394,
+      "persistent_total": 23951928,
+      "dense_equivalent_total": 41034240,
+      "output_dir": "runs/pslm_sweep_r32/latent_research_small_seed1337"
+    }
+  ],
+  "analysis": {
+    "val_loss_means_at_fractions": {
+      "latent": {
+        "0.25": 6.577488410461531,
+        "0.5": 6.052369120508712,
+        "0.75": 5.890068124900032,
+        "1.0": 5.828368067741394
+      }
+    },
+    "paired_latent_minus_lowrank_final": {},
+    "mean_paired_diff_final": null,
+    "throughput_tok_s": {
+      "latent": 1163.8999594676623
+    },
+    "latent_throughput_overhead_pct_vs_lowrank": null,
+    "decision_thresholds": {
+      "proceed_within_nats": 0.02,
+      "stop_behind_nats": 0.05,
+      "fractions": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ]
+    },
+    "verdict": "INCONCLUSIVE (missing latent/lowrank pair)"
+  },
+  "status": "stage-1 matched pilot (equal tokens; see decision thresholds)"
+}

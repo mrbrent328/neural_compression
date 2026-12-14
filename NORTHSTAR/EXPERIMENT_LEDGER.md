@@ -135,6 +135,10 @@ Never upgrade a claim's status based only on code being written.
 - **Status:** COMPLETED (seed1337 arms). Latent r64/z16 final 5.811, z32 5.822, z64 5.834, r256 5.841 — all ≤ lowrank ref 5.856 at −19% persistent params (24.0M flat vs rank/z); dense ref 5.523 (gap 0.29). Single-seed arm ordering = noise; r64 candidate operating point pending multi-seed confirm
 - **Artifacts:** runs/pslm_sweep_{r64,r256,z32,z64}/ (summaries committed in this commit series)
 
+### PS-LM long30 trio + r64/r32 confirmations (2026-12-12/13)
+- **Status:** COMPLETED. 30M tok seed1337: latent r64 5.1369 / lowrank 5.1664 (−0.0295, third latent≤lowrank confirmation) / dense 4.8776; latent−dense gap 0.274→0.259 across fractions (stable). r64@2027 diff −0.023; r32@1337 −0.028 vs lowrank. Latent thesis = −19% persistent params at lowrank-level quality; dense parity NOT shown and gap not closing
+- **Artifacts:** runs/pslm_long30_{lat_r64,lowrank,dense}/, runs/pslm_sweep_r64_s2027/, runs/pslm_sweep_r32/ (summaries)
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json
