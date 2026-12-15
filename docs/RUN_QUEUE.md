@@ -228,6 +228,21 @@ does r32 extend the frontier? does the latent−lowrank gap hold/widen at
   familiarity dominates entity novelty; payload still untrained by design.
   `runs/E46B/B41/e46b4_1_report.json` (activations/adapters local-only)
 
+## 16. Queue-7 mechanism results — ✅ COMPLETE 2026-12-13
+
+- **Bootstrap CI (30M s1337 pair):** diff −0.0276, block CI [−0.0291,−0.0261]
+  (244×8192-token blocks, full 2M val). Eval noise ruled out.
+- **Frozen-random constructor (r64, 10M, s1337): 5.8200** vs learned 5.8110
+  (diff +0.0090; frozen ahead at steps 180–240). Constructor learning ≈ 0
+  at this scale — shared random basis + trained z carries the effect.
+- **Fourier-off (bands=0): 5.8190** (+0.008 vs learned). Fourier features
+  ≈ unused at this scale.
+- **Lowrank curve @1337:** r32 5.8682@25.2M · r64 5.8432@26.7M ·
+  r128 5.8564@29.6M · r256 5.8328@35.5M. Latent r64 (5.811@24.0M)
+  dominates every point (best val, fewest params).
+- **Third seed (31415, 10M):** latent 5.9368 vs lowrank 5.9559 (diff −0.019).
+  All 5 latent−lowrank cells now negative (mean −0.025).
+
 ## 11. E58 document packet QA — ✅ RAN 2026-12-11: FAIL (task flaw, not packet evidence)
 
 Paired 65.6% ≈ shuffled 64.1% ≈ text_full 64.1% ≈ no_context 58.6%

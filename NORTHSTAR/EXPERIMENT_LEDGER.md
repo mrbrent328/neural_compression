@@ -152,6 +152,10 @@ Never upgrade a claim's status based only on code being written.
 - **Artifacts:** runs/pslm_long30_{lat_r64,lowrank,dense}/, runs/pslm_sweep_r64_s2027/, runs/pslm_sweep_r32/ (summaries)
 - **Completion (2026-12-13):** 30M seed2027 pair: latent 5.1810 vs lowrank 5.1872 (diff −0.006, overhead +7.0%). Full grid latent−lowrank: −0.045/−0.023 @10M, −0.030/−0.006 @30M — all 4 cells favor latent (mean −0.026)
 
+### Queue-7 mechanism ablations (2026-12-12/13)
+- **Status:** COMPLETED. Frozen-random ctor 5.8200 vs learned 5.8110 (+0.009); Fourier-off 5.8190 (+0.008) — constructor learning & Fourier features contribute ≤0.01 nats at rs scale; shared random basis + trained z carries the effect (VeRA-like). Lowrank curve r32/r64/r256: 5.8682/5.8432/5.8328 @25.2M/26.7M/35.5M — latent r64 dominates. Seed31415 diff −0.019 (5/5 cells latent≤lowrank). Bootstrap CI (30M s1337): −0.0276 [−0.0291,−0.0261]
+- **Artifacts:** runs/pslm_abl_{frozen,fourier0}_r64/, runs/pslm_lowrank_r{32,64,256}/, runs/pslm_s31415_{lat_r64,lowrank}/, runs/bootstrap_ci_30m_s1337.json
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json

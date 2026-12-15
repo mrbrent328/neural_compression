@@ -1,0 +1,20 @@
+{
+  "latent_ckpt": "runs/pslm_long30_lat_r64/latent_research_small_seed1337/best.pt",
+  "lowrank_ckpt": "runs/pslm_long30_lowrank/lowrank_research_small_seed1337/best.pt",
+  "data": "data/e49_fineweb_v1/validation.bin",
+  "latent_mean_nll": 5.190838813781738,
+  "lowrank_mean_nll": 5.218453407287598,
+  "mean_diff": -0.02761490364124137,
+  "block_ci95": [
+    -0.02914183535782107,
+    -0.026131895670067656
+  ],
+  "naive_token_ci95": [
+    -0.028486064907417757,
+    -0.02674374237506498
+  ],
+  "n_tokens": 1999872,
+  "n_blocks": 244,
+  "block_size": 8192,
+  "note": "block CI accounts for within-document correlation; naive token CI understates width. Neither captures training-seed variance."
+}
