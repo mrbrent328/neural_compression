@@ -156,6 +156,13 @@ Never upgrade a claim's status based only on code being written.
 - **Status:** COMPLETED. Frozen-random ctor 5.8200 vs learned 5.8110 (+0.009); Fourier-off 5.8190 (+0.008) — constructor learning & Fourier features contribute ≤0.01 nats at rs scale; shared random basis + trained z carries the effect (VeRA-like). Lowrank curve r32/r64/r256: 5.8682/5.8432/5.8328 @25.2M/26.7M/35.5M — latent r64 dominates. Seed31415 diff −0.019 (5/5 cells latent≤lowrank). Bootstrap CI (30M s1337): −0.0276 [−0.0291,−0.0261]
 - **Artifacts:** runs/pslm_abl_{frozen,fourier0}_r64/, runs/pslm_lowrank_r{32,64,256}/, runs/pslm_s31415_{lat_r64,lowrank}/, runs/bootstrap_ci_30m_s1337.json
 
+### Q8 equal-persistent dense control — PRE-REGISTERED 2026-12-15 (before runs)
+- **Question:** at latent r64's persistent budget (23,968,376), what does a plain smaller dense transformer reach under matched training?
+- **Geometry (single, within ±0.5% band):** dense d_model=384, d_ff=800, n_heads=6 (head_dim preserved at 64; kv=2 still divides), depth 8, vocab 32000 tied, context 1024 — all else identical to research_small. Persistent = **23,992,704 (+0.102% vs latent)** by ps_lm.accounting.count_params (embeddings/tied head/norms included; no biases in dense linears by design).
+- **Protocol:** same data/order (pilot seed mechanism), 10M tokens, seed 1337; lr 3e-4 cosine default = latent run's LR (neither arm LR-tuned — stated for writeup fairness). Then seed 31415 @10M, then 30M @seed1337, in that order. Bootstrap CI (latent vs dense, full val) after first run.
+- **Verdict (locked before seeing numbers), diff = dense_final − 5.8110 (latent r64 @10M s1337):** diff < −0.01 → dense wins at equal storage, claim vs dense FAILS at this scale; |diff| ≤ 0.01 → tie at equal storage; diff > +0.01 → latent dominates equal-storage dense. No threshold shopping.
+- **Runs:** (pending) runs/pslm_dense_eq_s1337, runs/pslm_dense_eq_s31415, runs/pslm_dense_eq_long30_s1337; bootstrap runs/bootstrap_ci_denseeq_s1337.json
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json

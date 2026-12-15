@@ -55,6 +55,9 @@ class PilotConfig:
     rank: int | None = None
     latent_dim: int | None = None
     freeze_constructor: bool = False
+    d_model: int | None = None
+    d_ff: int | None = None
+    n_heads: int | None = None
     fourier_bands: int | None = None
     smoke: bool = False
 
@@ -150,7 +153,7 @@ def run_pilot(pc: PilotConfig) -> dict:
                 text_file=pc.text_file, tokenizer=pc.tokenizer,
                 output_dir=pc.output_dir, steps=steps,
                 batch_size=tier["batch_size"], grad_accum=tier["grad_accum"],
-                context=tier["context"], vocab_size=tier.get("vocab_size"), rank=pc.rank, latent_dim=pc.latent_dim, freeze_constructor=pc.freeze_constructor, constructor_fourier_bands=pc.fourier_bands, seed=seed,
+                context=tier["context"], vocab_size=tier.get("vocab_size"), rank=pc.rank, latent_dim=pc.latent_dim, freeze_constructor=pc.freeze_constructor, constructor_fourier_bands=pc.fourier_bands, d_model=pc.d_model, d_ff=pc.d_ff, n_heads=pc.n_heads, seed=seed,
                 eval_every=max(1, steps // 20), log_every=max(1, steps // 20),
                 eval_batches=8, device=pc.device, bf16=pc.bf16,
                 constructor_lr_mult=pc.constructor_lr_mult, smoke=pc.smoke,
@@ -205,6 +208,9 @@ def build_argparser() -> argparse.ArgumentParser:
     p.add_argument("--latent-dim", type=int, default=None)
     p.add_argument("--freeze-constructor", action="store_true",
                    help="ablation: freeze random-init constructor (never trained)")
+    p.add_argument("--d-model", type=int, default=None)
+    p.add_argument("--d-ff", type=int, default=None)
+    p.add_argument("--n-heads", type=int, default=None)
     p.add_argument("--fourier-bands", type=int, default=None,
                    help="ablation: constructor Fourier bands (0 = linear coordinate only)")
     p.add_argument("--smoke", action="store_true", help="plumbing only (2 steps/run)")
@@ -217,7 +223,7 @@ def main(argv=None) -> None:
                      tokens=a.tokens, data_dir=a.data_dir, text_file=a.text_file,
                      tokenizer=a.tokenizer, output_dir=a.output_dir, device=a.device,
                      bf16=a.bf16, constructor_lr_mult=a.constructor_lr_mult,
-                     rank=a.rank, latent_dim=a.latent_dim, freeze_constructor=a.freeze_constructor, fourier_bands=a.fourier_bands, smoke=a.smoke)
+                     rank=a.rank, latent_dim=a.latent_dim, freeze_constructor=a.freeze_constructor, fourier_bands=a.fourier_bands, d_model=a.d_model, d_ff=a.d_ff, n_heads=a.n_heads, smoke=a.smoke)
     run_pilot(pc)
 
 

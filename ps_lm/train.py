@@ -50,6 +50,9 @@ class TrainConfig:
     rank: int | None = None
     latent_dim: int | None = None
     freeze_constructor: bool = False
+    d_model: int | None = None
+    d_ff: int | None = None
+    n_heads: int | None = None
     constructor_fourier_bands: int | None = None
     lr: float = 3e-4
     min_lr_ratio: float = 0.1
@@ -84,6 +87,12 @@ class TrainConfig:
             cfg.freeze_constructor = True
         if self.constructor_fourier_bands is not None:
             cfg.constructor_fourier_bands = self.constructor_fourier_bands
+        if self.d_model:
+            cfg.d_model = self.d_model
+        if self.d_ff:
+            cfg.d_ff = self.d_ff
+        if self.n_heads:
+            cfg.n_heads = self.n_heads
         cfg.validate()
         return cfg
 
