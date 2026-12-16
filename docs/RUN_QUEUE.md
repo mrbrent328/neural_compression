@@ -251,6 +251,14 @@ Dense-eq beats latent r64 at equal storage on both seeds and both budgets
 latent−dense). Storage-efficiency claim survives only vs low-rank.
 Artifacts: `runs/pslm_dense_eq_*/`, `runs/bootstrap_ci_denseeq_s1337.json`.
 
+## 18. E63 sender attention pooling — ✅ RAN 2026-12-16: SUPPORTED + LIFT
+
+Chunked paired 100% and single paired 100% (controls ≤8.6%, chance 6.25%,
+text_full 100%). Attention pooling inside sender recovers needle
+extraction where mean pooling (E60) and packet aggregation (E61) failed;
+lifts single-packet 45.3%→100%. Caveat: needle always in tail sentence.
+Artifacts: `runs/E63/`.
+
 ## 11. E58 document packet QA — ✅ RAN 2026-12-11: FAIL (task flaw, not packet evidence)
 
 Paired 65.6% ≈ shuffled 64.1% ≈ text_full 64.1% ≈ no_context 58.6%

@@ -211,6 +211,10 @@ Never upgrade a claim's status based only on code being written.
 - **Single-packet arm (secondary):** ≥50% = pooling lifts E59's 45.3%; 40–50% = no change; <40% = worse. Same controls.
 - **Runs:** (pending) E63 chunked-attnpool w16, E63 single-attnpool w16 — runs/E63/
 
+### E63 sender attention pooling (2026-12-16)
+- **Status:** COMPLETED — chunked SUPPORTED + single LIFT per locked Q9-A bands. Chunked paired 100% (shuffled 7.8%/random 8.6%/zero 6.3%/no_ctx 6.3%/trunc30 5.5%, text_full 100%); single paired 100% vs E59 reference 45.3%. Learned-query attention pooling inside sender (content selection, no position embedding) solves needle extraction that mean pooling (E60 7.0%) and packet-level aggregation (E61) could not. Caveat: needle fact sentence always at paragraph tail; selection is content-based but position-generalization (needle anywhere) untested
+- **Artifacts:** runs/E63/e63_full_{chunked,single}_w16.json
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json

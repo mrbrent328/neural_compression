@@ -1,6 +1,11 @@
 # E63 — Sender-side attention pooling (Q9-A follow-up)
 
-**Status:** implementing; smoke before full runs. Pre-registered in ledger (Q9-A entry) before running.
+**Status:** FULL RUNS COMPLETE 2026-12-16 — chunked SUPPORTED, single LIFT (locked bands).
+Chunked paired **100%** (controls <=8.6%, chance 6.25%; text_full 100%) —
+attention pooling recovers chunked needle extraction where mean pooling
+7.0% / packet-attention 6.2% / concat 5.5% all failed. Single-packet
+attention pooling **100%** vs E59 tail-mean 45.3%. Train loss ->0 by
+epoch 10 both arms. Results: runs/E63/.
 
 E60/E61 failed on chunked documents (sum 7.0%, attention-over-packets
 6.2%, concat 5.5% — all ≈chance) while E59's single tail-pooled packet
