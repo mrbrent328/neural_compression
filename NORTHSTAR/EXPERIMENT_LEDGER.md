@@ -182,6 +182,10 @@ Never upgrade a claim's status based only on code being written.
 - **Fix (2026-12-16):** constructor recalibration (kaiming hidden init, embeddings 0.5, final layers scaled to RMS(L@R)=0.02 at init; z init N(0,1)). Verified: W RMS 0.019, z.grad 4e-3 (was 1e-18), z drift >0 in 5 steps. Regression tests added. Rerun of latent headline arms required before any latent claim is re-asserted.
 - **Artifacts:** ps_lm/model.py::_calibrate_constructor, tests/test_pslm_ablations.py::test_constructor_init_calibrated_and_z_trains
 
+### E61 attention/concat aggregation (2026-12-16)
+- **Status:** COMPLETED — FAIL both arms (pre-registered bands). Attention paired 6.2%, concat 5.5% (chance 6.25%; text_full 100%). Train losses to 0.02-0.2 (memorization) with chance test accuracy: per-chunk sender extraction doesn't generalize. E59 tail-pooled single packet (45.3%) stands
+- **Artifacts:** runs/E61/e61_full_{attention,concat}_w16.json
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json

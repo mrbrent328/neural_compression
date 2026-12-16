@@ -1,6 +1,11 @@
 # E61 — Attention/concat aggregation over chunk packets (Q9-A)
 
-**Status:** implementing; smoke before full runs. Pre-registered in ledger (Q9-A) before running.
+**Status:** FULL RUNS COMPLETE 2026-12-16 — both arms FAIL per locked bands.
+Attention paired 6.2% approx controls; concat paired 5.5% approx chance
+(train loss to 0.016: memorization without generalization). Aggregation
+was not the bottleneck — per-chunk sender extraction carries no
+generalizing needle signal. E59 single-packet (45.3%) remains the
+working design. Results: runs/E61/.
 
 Follow-up to E60 (sum aggregation of per-chunk packets collapsed to chance).
 Only change vs E60: aggregation over the 4 chunk packets.
