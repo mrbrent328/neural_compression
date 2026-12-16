@@ -164,6 +164,18 @@ Never upgrade a claim's status based only on code being written.
 - **Runs:** (pending) runs/pslm_dense_eq_s1337, runs/pslm_dense_eq_s31415, runs/pslm_dense_eq_long30_s1337; bootstrap runs/bootstrap_ci_denseeq_s1337.json
 - **RESULT (2026-12-15): VERDICT = dense wins (claim vs dense FAILS).** dense-eq finals: 5.684 @10M s1337 (diff −0.127), 5.8043 @10M s31415 (latent 5.9368, diff −0.133), 5.019 @30M s1337 (latent 5.1369, diff −0.118). Bootstrap (latent−dense, full val): +0.1357 CI [0.1336, 0.1378]. All three diffs < −0.01 pre-registered threshold. Claim narrows to beating low-rank factorization; mechanism result (frozen≈learned) becomes headline. Artifacts: runs/pslm_dense_eq_*/, runs/bootstrap_ci_denseeq_s1337.json
 
+### Q9-A E61 attention/concat chunk aggregation — PRE-REGISTERED 2026-12-15 (before runs)
+- **Question:** does attention (primary) or concat aggregation over chunk packets recover needle extraction on multi-chunk documents at E60's total byte budget (w16: 4×20B=80B)? vs E60-sum FAIL (7.0%) and E59 single-packet reference (45.3%, same docs/seed).
+- **Only change vs E60:** aggregation over chunk packets (attention scorer over packets in packet space, no position embedding; concat-to-adapter as secondary arm). Same data/templates/sender/receiver/training as E60.
+- **Verdict (locked):** paired ≥25% absolute AND ≥2x best control → chunking works with right aggregation; paired ≈ controls (within noise of shuffled) → aggregation wasn't bottleneck, packet approach caps at single-paragraph scale at this budget; in between (>controls+0.10 but <25%) → partial recovery, sender extraction next bottleneck. No threshold shopping.
+- **Runs:** (pending) E61 attention w16, E61 concat w16 — runs/E61/
+
+### Q9-B frozen-constructor second draw — PRE-REGISTERED 2026-12-15 (before runs)
+- **Question:** does a second independent frozen-random constructor draw also land within ~0.01 nats of learned (draw1: 5.8200 vs learned 5.8110, diff +0.009)?
+- **Protocol:** identical to Queue-7 frozen run (latent r64, 10M tok, seed1337 shell/data order, lr 3e-4) with ONE change: constructor init RNG isolated to seed 777001 (shell/z inits bit-identical to draw1/learned). All constructor params frozen; only z/gains+shell train.
+- **Verdict (locked), diff = frozen2_final − 5.8110:** ≤+0.015 → mechanism hardens (not a lucky draw); +0.015..+0.04 → weakens to "constructor learning contributes little, draw-dependent"; >+0.04 → draw1 was lucky, mechanism headline needs rethinking.
+- **Runs:** (pending) runs/pslm_abl_frozen2_r64
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json

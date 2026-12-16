@@ -261,6 +261,15 @@ class PSLM(nn.Module):
             for net in (self.constructor.row_net, self.constructor.col_net):
                 nn.init.normal_(net[-1].weight, std=0.002)
                 nn.init.zeros_(net[-1].bias)
+            if cfg.constructor_seed is not None:
+                # Re-draw ONLY the constructor init from an isolated seed.
+                # Done after apply() (which would otherwise overwrite it
+                # with the shell's RNG stream); shell/z inits unaffected.
+                torch.manual_seed(cfg.constructor_seed)
+                self.constructor.apply(self._init_weights)
+                for net in (self.constructor.row_net, self.constructor.col_net):
+                    nn.init.normal_(net[-1].weight, std=0.002)
+                    nn.init.zeros_(net[-1].bias)
             if cfg.freeze_constructor:
                 for p_ in self.constructor.parameters():
                     p_.requires_grad_(False)

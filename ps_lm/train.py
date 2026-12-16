@@ -50,6 +50,7 @@ class TrainConfig:
     rank: int | None = None
     latent_dim: int | None = None
     freeze_constructor: bool = False
+    constructor_seed: int | None = None
     d_model: int | None = None
     d_ff: int | None = None
     n_heads: int | None = None
@@ -85,6 +86,8 @@ class TrainConfig:
             cfg.latent_dim = self.latent_dim
         if self.freeze_constructor:
             cfg.freeze_constructor = True
+        if self.constructor_seed is not None:
+            cfg.constructor_seed = self.constructor_seed
         if self.constructor_fourier_bands is not None:
             cfg.constructor_fourier_bands = self.constructor_fourier_bands
         if self.d_model:
