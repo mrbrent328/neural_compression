@@ -190,6 +190,10 @@ Never upgrade a claim's status based only on code being written.
 - **Status:** COMPLETED — latent r64 fixed-init @10M s1337 final **7.0329** vs dead-branch 5.8110 (+1.22), lowrank 5.8564, dense-eq 5.684. Diagnostics: z drift 0.014 (unlearned), ctor drift small vs init norms, generated W RMS grew 0.019->0.105 during training; train 7.156/val 7.033 (underfit, not overfit). Properly-scaled generated matrices hurt optimization at this budget/LR; dead branch was regularization-by-absence. Next: target-RMS sweep (0.005/0.002) + ctor-LR 0.1 arm (queue10). Prior latent-vs-* comparisons remain invalidated per CRITICAL BUG entry; this does not rehabilitate them.
 - **Artifacts:** runs/pslm_latfix_r64_s1337/
 
+### Queue10 latfix scale sweep (2026-12-16)
+- **Status:** COMPLETED — live branch harmful at all tested scales. RMS0.002: 5.8638 (≈lowrank 5.8564, +0.053 vs dead 5.8110); RMS0.005: 7.0820; RMS0.02+ctorLR0.1: 7.1367 (LR not the issue); RMS0.02 lr1.0: 7.0329. Monotonic in RMS. From-scratch shared-constructor MLPs do not learn at rs scale/10M tok under tested LRs/scales. Pivot candidate: post-hoc distillation (fit ctor+z to trained dense matrices)
+- **Artifacts:** runs/pslm_latfix_{rms005,rms002,lr01}/
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json
