@@ -1,6 +1,13 @@
 # E64 — Needle-position generalization (Q12)
 
-**Status:** implementing; smoke before full runs. Pre-registered in ledger (Q12 entry) before running.
+**Status:** FULL RUNS COMPLETE 2026-12-16 — split verdict vs locked bands.
+Single rand->rand: **98.4% POSITION-INVARIANT** (beginning 100% / middle
+98% / end 97%). Single tail->rand transfer: **97.7% POSITION-INVARIANT**
+(beginning 100% / middle 94.1% / end 100%) — E63's tail-trained pooling
+already generalizes. Chunked rand->rand: 5.5% approx chance all positions
+(ARTIFACT band) — chunking itself breaks extraction under random needle
+position (sum aggregation + per-chunk pooling), not pooling. Controls
+<=8.6% throughout; text_full 97.7-100%. Results: runs/E64/.
 
 E63 attention pooling hit 100% with the needle always in the paragraph
 tail. E64 randomizes needle position (beginning/middle/end, uniform) in

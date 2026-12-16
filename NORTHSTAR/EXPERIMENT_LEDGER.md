@@ -220,6 +220,10 @@ Never upgrade a claim's status based only on code being written.
 - **Verdict (locked, randomized-test arms):** paired ≥90% → position-invariant, E63 robust; 50–90% → partial, report per-position breakdown; <50% or ≈controls → E63 substantially a tail-position artifact, headline shrinks to tail-needle extraction. Per-position (beginning/middle/end) paired accuracy reported either way. Transfer arm is diagnostic (no locked band): report paired + per-position.
 - **Runs:** (pending) E64 chunked rand/rand, E64 single rand/rand, E64 single tail→rand transfer — runs/E64/
 
+### E64 needle-position generalization (2026-12-16)
+- **Status:** COMPLETED — split verdict vs locked Q12 bands. Single rand/rand 98.4% POSITION-INVARIANT (beg 100%/mid 98.0%/end 97.0%); single tail->rand transfer 97.7% POSITION-INVARIANT (100%/94.1%/100%) — E63 pooling already position-invariant zero-shot. Chunked rand/rand 5.5% ARTIFACT band (6.8%/2.0%/9.1%): chunking+sum breaks extraction at random positions despite E63 chunked-tail 100%. Production design = single attention-pooled packet (20B), not chunked
+- **Artifacts:** runs/E64/e64_full_*.json
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json

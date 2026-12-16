@@ -259,6 +259,14 @@ extraction where mean pooling (E60) and packet aggregation (E61) failed;
 lifts single-packet 45.3%→100%. Caveat: needle always in tail sentence.
 Artifacts: `runs/E63/`.
 
+## 19. E64 needle-position — ✅ RAN 2026-12-16: single POSITION-INVARIANT, chunked ARTIFACT
+
+Single rand/rand 98.4% and tail→rand transfer 97.7% (per-position ≥94%);
+chunked rand/rand 5.5% ≈ chance at all positions. Sender attention
+pooling is genuinely content-based; chunking (per-chunk pooling + sum)
+is the failure mode. Production design: single pooled packet.
+Artifacts: `runs/E64/`.
+
 ## 11. E58 document packet QA — ✅ RAN 2026-12-11: FAIL (task flaw, not packet evidence)
 
 Paired 65.6% ≈ shuffled 64.1% ≈ text_full 64.1% ≈ no_context 58.6%
