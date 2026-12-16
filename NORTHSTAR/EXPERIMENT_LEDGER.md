@@ -204,6 +204,13 @@ Never upgrade a claim's status based only on code being written.
 - **Status:** COMPLETED — FAIL per locked bands. Fit relMSE 1.61->0.997 (zero level, never learned); downstream latent 9.079 vs teacher 5.226 vs SVD64 7.982 (identical sliding eval). Single-matrix diagnostic: relFrob 0.99 vs SVD 0.80 after 3000 steps @lr3e-3+1e-2 — coordinate constructor cannot represent arbitrary trained matrices (smoothness-in-index prior vs permutation symmetry). Post-hoc pivot closed; from-scratch latent also failed (latfix/queue10)
 - **Artifacts:** runs/E62/e62_full_r64.json
 
+### Q11/E63 sender attention pooling — PRE-REGISTERED 2026-12-16 (before runs)
+- **Question:** does learned attention pooling INSIDE the sender (per-chunk token selection) recover needle extraction on chunked documents, where mean pooling (E60, 7.0%) and packet-level attention/concat (E61, ~chance) failed? References: E59 single tail-pooled packet 45.3%, E60 sum 7.0%, E61 attention 6.2% / concat 5.5%, text_full 100%.
+- **Design:** same docs/codes/templates/budget as E60/E61. ONE change: sender pooling = single learned query (shared across chunks/docs, needle-agnostic saliency by token content; no position embedding) over token hiddens, replacing per-chunk mean pooling. Chunked arm aggregation = sum (E60's, to isolate pooling). Single-packet arm: same attention pooling over the whole paragraph vs E59 tail-16 mean reference. Packet w16 (chunked total 80B, single 20B).
+- **Verdict (locked, chunked arm):** paired ≥25% absolute AND ≥2x best control → chunking works with attention pooling (sender extraction was bottleneck, fixable); paired ≈ controls (within noise of shuffled) → chunk packets cap at single-paragraph scale regardless of pooling, next lever is sender capacity/budget; in between (>controls+0.10 but <25%) → partial recovery.
+- **Single-packet arm (secondary):** ≥50% = pooling lifts E59's 45.3%; 40–50% = no change; <40% = worse. Same controls.
+- **Runs:** (pending) E63 chunked-attnpool w16, E63 single-attnpool w16 — runs/E63/
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json
