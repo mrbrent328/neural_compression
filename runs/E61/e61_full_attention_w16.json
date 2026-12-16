@@ -1,0 +1,41 @@
+{
+  "experiment": "E61 chunk aggregation follow-up (Q9-A)",
+  "smoke": false,
+  "config": {
+    "seed": 5901,
+    "train_docs": 384,
+    "test_docs": 128,
+    "nchunks": 4,
+    "aggregation": "attention",
+    "packet_width": 16,
+    "wire_bytes_total": 80,
+    "epochs": 20,
+    "chance": 0.0625,
+    "sender_model": "/tmp/opencode/hf/smollm2-135m",
+    "receiver_model": "/tmp/opencode/hf/qwen2.5-0.5b"
+  },
+  "arms_accuracy": {
+    "paired": 0.0625,
+    "shuffled": 0.09375,
+    "random": 0.0078125,
+    "zero": 0.0625,
+    "text_full": 1.0,
+    "text_trunc30": 0.0546875,
+    "no_context": 0.0625
+  },
+  "interpretation": {
+    "paired": 0.0625,
+    "controls": {
+      "shuffled": 0.09375,
+      "random": 0.0078125,
+      "zero": 0.0625,
+      "no_context": 0.0625
+    },
+    "max_control": 0.09375,
+    "text_full": 1.0,
+    "text_trunc30": 0.0546875,
+    "verdict": "FAIL (paired approx controls; aggregation was not the bottleneck, packet approach caps at single-paragraph scale at this budget)"
+  },
+  "wall_seconds": 865.2471375890309,
+  "status": "chunked-packet document communication test"
+}
