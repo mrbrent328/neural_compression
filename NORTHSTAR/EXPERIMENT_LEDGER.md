@@ -194,6 +194,12 @@ Never upgrade a claim's status based only on code being written.
 - **Status:** COMPLETED — live branch harmful at all tested scales. RMS0.002: 5.8638 (≈lowrank 5.8564, +0.053 vs dead 5.8110); RMS0.005: 7.0820; RMS0.02+ctorLR0.1: 7.1367 (LR not the issue); RMS0.02 lr1.0: 7.0329. Monotonic in RMS. From-scratch shared-constructor MLPs do not learn at rs scale/10M tok under tested LRs/scales. Pivot candidate: post-hoc distillation (fit ctor+z to trained dense matrices)
 - **Artifacts:** runs/pslm_latfix_{rms005,rms002,lr01}/
 
+### E62 post-hoc latent distillation — PRE-REGISTERED 2026-12-16 (before runs)
+- **Question:** can constructor+z FIT (supervised regression) reconstruct a trained dense model's MLP matrices well enough to preserve downstream val loss? (Distinct from from-scratch joint training, which failed in latfix/queue10.)
+- **Protocol:** teacher = dense-eq d384/ff800 30M checkpoint (val 5.019 trainer-eval). Student latent (same shell/geometry, rank64, z16) initialized from teacher shell; only z+constructor train on sum of per-matrix relative MSE vs teacher MLP matrices (24 matrices, 7.37M values -> ~236k persistent). Baselines on identical eval (sliding-window val subset): teacher itself, SVD-rank64 reconstruction of same matrices.
+- **Verdict (locked):** SUPPORTED if student downstream val within 0.05 nats of teacher AND better than SVD-64; PARTIAL if within 0.15 of teacher XOR better than SVD; FAIL if worse than SVD-64 or >0.15 from teacher while ≤SVD. Report per-matrix relative Frobenius errors either way.
+- **Runs:** (pending) runs/E62/
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json
