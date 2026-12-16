@@ -162,6 +162,7 @@ Never upgrade a claim's status based only on code being written.
 - **Protocol:** same data/order (pilot seed mechanism), 10M tokens, seed 1337; lr 3e-4 cosine default = latent run's LR (neither arm LR-tuned — stated for writeup fairness). Then seed 31415 @10M, then 30M @seed1337, in that order. Bootstrap CI (latent vs dense, full val) after first run.
 - **Verdict (locked before seeing numbers), diff = dense_final − 5.8110 (latent r64 @10M s1337):** diff < −0.01 → dense wins at equal storage, claim vs dense FAILS at this scale; |diff| ≤ 0.01 → tie at equal storage; diff > +0.01 → latent dominates equal-storage dense. No threshold shopping.
 - **Runs:** (pending) runs/pslm_dense_eq_s1337, runs/pslm_dense_eq_s31415, runs/pslm_dense_eq_long30_s1337; bootstrap runs/bootstrap_ci_denseeq_s1337.json
+- **RESULT (2026-12-15): VERDICT = dense wins (claim vs dense FAILS).** dense-eq finals: 5.684 @10M s1337 (diff −0.127), 5.8043 @10M s31415 (latent 5.9368, diff −0.133), 5.019 @30M s1337 (latent 5.1369, diff −0.118). Bootstrap (latent−dense, full val): +0.1357 CI [0.1336, 0.1378]. All three diffs < −0.01 pre-registered threshold. Claim narrows to beating low-rank factorization; mechanism result (frozen≈learned) becomes headline. Artifacts: runs/pslm_dense_eq_*/, runs/bootstrap_ci_denseeq_s1337.json
 
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.

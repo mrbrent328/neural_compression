@@ -243,6 +243,14 @@ does r32 extend the frontier? does the latent−lowrank gap hold/widen at
 - **Third seed (31415, 10M):** latent 5.9368 vs lowrank 5.9559 (diff −0.019).
   All 5 latent−lowrank cells now negative (mean −0.025).
 
+## 17. Q8 equal-persistent dense control — ✅ RAN 2026-12-15: DENSE WINS (claim vs dense fails)
+
+Pre-registered (ledger, before runs): d384/ff800 = 23,992,704 (+0.102%).
+Dense-eq beats latent r64 at equal storage on both seeds and both budgets
+(10M: −0.127/−0.133; 30M: −0.118; bootstrap CI [+0.134,+0.138] for
+latent−dense). Storage-efficiency claim survives only vs low-rank.
+Artifacts: `runs/pslm_dense_eq_*/`, `runs/bootstrap_ci_denseeq_s1337.json`.
+
 ## 11. E58 document packet QA — ✅ RAN 2026-12-11: FAIL (task flaw, not packet evidence)
 
 Paired 65.6% ≈ shuffled 64.1% ≈ text_full 64.1% ≈ no_context 58.6%
