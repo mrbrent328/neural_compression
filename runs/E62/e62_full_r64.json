@@ -1,0 +1,103 @@
+{
+  "experiment": "E62 post-hoc latent distillation (fit ctor+z to dense-eq 30M matrices)",
+  "smoke": false,
+  "config": {
+    "teacher": "runs/pslm_dense_eq_long30_s1337/dense_research_small_seed1337/best.pt",
+    "rank": 64,
+    "steps": 3000,
+    "lr": 0.003,
+    "seed": 6201,
+    "eval_windows": 200
+  },
+  "teacher_mlp_values": 7372800,
+  "student_persistent_params": 16855544,
+  "teacher_persistent_params": 23992704,
+  "mlp_compression_ratio": 31.28840604311662,
+  "fit_rel_mse_first_last": [
+    1.6147128343582153,
+    0.9965352416038513
+  ],
+  "mean_rel_frobenius_latent": 0.9982660636305809,
+  "mean_rel_frobenius_svd": 0.7867095321416855,
+  "per_matrix_rel_err_latent": {
+    "L0_gate": 0.998298704624176,
+    "L0_up": 0.9983108639717102,
+    "L0_down": 0.9983423948287964,
+    "L1_gate": 0.9981672167778015,
+    "L1_up": 0.9985219836235046,
+    "L1_down": 0.9982472658157349,
+    "L2_gate": 0.9975866675376892,
+    "L2_up": 0.9977426528930664,
+    "L2_down": 0.998745322227478,
+    "L3_gate": 0.9978750348091125,
+    "L3_up": 0.9988645315170288,
+    "L3_down": 0.9984110593795776,
+    "L4_gate": 0.9976439476013184,
+    "L4_up": 0.9981753826141357,
+    "L4_down": 0.9982006549835205,
+    "L5_gate": 0.9980981349945068,
+    "L5_up": 0.9984200596809387,
+    "L5_down": 0.9981094002723694,
+    "L6_gate": 0.9984281659126282,
+    "L6_up": 0.9987682700157166,
+    "L6_down": 0.998888373374939,
+    "L7_gate": 0.9977284669876099,
+    "L7_up": 0.9983488917350769,
+    "L7_down": 0.9984620809555054
+  },
+  "per_matrix_rel_err_svd": {
+    "L0_gate": 0.7957155704498291,
+    "L0_up": 0.795285701751709,
+    "L0_down": 0.7974165081977844,
+    "L1_gate": 0.7946357131004333,
+    "L1_up": 0.7934905886650085,
+    "L1_down": 0.7923414707183838,
+    "L2_gate": 0.7908679842948914,
+    "L2_up": 0.7905944585800171,
+    "L2_down": 0.7928333282470703,
+    "L3_gate": 0.790673553943634,
+    "L3_up": 0.7894194722175598,
+    "L3_down": 0.7916027903556824,
+    "L4_gate": 0.78727787733078,
+    "L4_up": 0.7895020246505737,
+    "L4_down": 0.7897550463676453,
+    "L5_gate": 0.7874584197998047,
+    "L5_up": 0.787968635559082,
+    "L5_down": 0.7876893877983093,
+    "L6_gate": 0.7786614894866943,
+    "L6_up": 0.7795246839523315,
+    "L6_down": 0.7756083607673645,
+    "L7_gate": 0.7677581310272217,
+    "L7_up": 0.771537184715271,
+    "L7_down": 0.7634103894233704
+  },
+  "downstream_val": {
+    "teacher": {
+      "loss": 5.225650100708008,
+      "perplexity": 185.98203828835625,
+      "scored_tokens": 51200,
+      "windows": 200
+    },
+    "latent_distilled": {
+      "loss": 9.079266138076783,
+      "perplexity": 8771.526575119971,
+      "scored_tokens": 51200,
+      "windows": 200
+    },
+    "svd_rank": {
+      "loss": 7.982025566101075,
+      "perplexity": 2927.8556268656616,
+      "scored_tokens": 51200,
+      "windows": 200
+    }
+  },
+  "gaps_vs_teacher": {
+    "latent": 3.8536160373687744,
+    "svd": 2.7563754653930665
+  },
+  "interpretation": {
+    "verdict": "FAIL (worse than SVD or >0.15 from teacher)"
+  },
+  "wall_seconds": 545.4552539919969,
+  "status": "post-hoc distillation test (pre-registered bands in ledger)"
+}
