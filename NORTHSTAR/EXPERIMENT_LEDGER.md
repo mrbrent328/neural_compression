@@ -200,6 +200,10 @@ Never upgrade a claim's status based only on code being written.
 - **Verdict (locked):** SUPPORTED if student downstream val within 0.05 nats of teacher AND better than SVD-64; PARTIAL if within 0.15 of teacher XOR better than SVD; FAIL if worse than SVD-64 or >0.15 from teacher while ≤SVD. Report per-matrix relative Frobenius errors either way.
 - **Runs:** (pending) runs/E62/
 
+### E62 post-hoc distillation — RESULT 2026-12-16: FAIL
+- **Status:** COMPLETED — FAIL per locked bands. Fit relMSE 1.61->0.997 (zero level, never learned); downstream latent 9.079 vs teacher 5.226 vs SVD64 7.982 (identical sliding eval). Single-matrix diagnostic: relFrob 0.99 vs SVD 0.80 after 3000 steps @lr3e-3+1e-2 — coordinate constructor cannot represent arbitrary trained matrices (smoothness-in-index prior vs permutation symmetry). Post-hoc pivot closed; from-scratch latent also failed (latfix/queue10)
+- **Artifacts:** runs/E62/e62_full_r64.json
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json

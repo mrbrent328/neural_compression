@@ -1,6 +1,12 @@
 # E62 — Post-hoc latent distillation (pivot after latfix failure)
 
-**Status:** implementing; smoke-tested. Pre-registered in ledger (E62 entry) before full run.
+**Status:** FULL RUN COMPLETE 2026-12-16 — verdict FAIL (pre-registered bands).
+Fit never learned: mean relMSE stuck at 0.997 (zero-matrix level);
+downstream latent 9.08 vs teacher 5.23 vs SVD-64 7.98 (identical eval).
+Single-matrix diagnostic also fails (relFrob 0.99 vs SVD 0.80 after
+3000 steps, two LRs): coordinate-MLP generation assumes entries vary
+smoothly with row/col index — trained weights do not (permutation
+symmetry). Results: runs/E62/e62_full_r64.json.
 
 From-scratch joint training of the latent branch fails (latfix/queue10:
 live branch harmful at every init scale). This inverts the problem:
