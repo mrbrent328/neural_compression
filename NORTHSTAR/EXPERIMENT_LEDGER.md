@@ -215,6 +215,11 @@ Never upgrade a claim's status based only on code being written.
 - **Status:** COMPLETED — chunked SUPPORTED + single LIFT per locked Q9-A bands. Chunked paired 100% (shuffled 7.8%/random 8.6%/zero 6.3%/no_ctx 6.3%/trunc30 5.5%, text_full 100%); single paired 100% vs E59 reference 45.3%. Learned-query attention pooling inside sender (content selection, no position embedding) solves needle extraction that mean pooling (E60 7.0%) and packet-level aggregation (E61) could not. Caveat: needle fact sentence always at paragraph tail; selection is content-based but position-generalization (needle anywhere) untested
 - **Artifacts:** runs/E63/e63_full_{chunked,single}_w16.json
 
+### Q12/E64 needle-position generalization — PRE-REGISTERED 2026-12-16 (before runs)
+- **Question:** E63 attention pooling hit 100% with needle always in tail sentence. Is selection position-invariant or a tail artifact? Same docs/codes/templates/budget/sender/receiver as E63; needle sentence inserted at randomized positions (beginning/middle/end, uniform) in train+test (primary arms), plus transfer diagnostic (train tail-only, test randomized, single mode).
+- **Verdict (locked, randomized-test arms):** paired ≥90% → position-invariant, E63 robust; 50–90% → partial, report per-position breakdown; <50% or ≈controls → E63 substantially a tail-position artifact, headline shrinks to tail-needle extraction. Per-position (beginning/middle/end) paired accuracy reported either way. Transfer arm is diagnostic (no locked band): report paired + per-position.
+- **Runs:** (pending) E64 chunked rand/rand, E64 single rand/rand, E64 single tail→rand transfer — runs/E64/
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json
