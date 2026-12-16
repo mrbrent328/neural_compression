@@ -197,7 +197,12 @@ def main() -> None:
                     pk = torch.randn_like(pk)
                 elif mode == "zero":
                     pk = torch.zeros_like(pk)
-                inj = receiver_adapter(pk).sum(1)
+                if a.agg == "attention":
+                    inj = receiver_adapter(packet_attention(pk))
+                elif a.agg == "concat":
+                    inj = receiver_adapter(pk.reshape(pk.shape[0], -1))
+                else:
+                    inj = receiver_adapter(pk).sum(1)
                 logits = run_logits([d["question"] for d in batch], injection=inj)
             good += int((logits.argmax(-1) == labels).sum())
         return good / max(1, len(test_docs))
