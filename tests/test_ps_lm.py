@@ -78,7 +78,8 @@ class ModelTests(unittest.TestCase):
             x = torch.randint(0, cfg.vocab_size, (2, 12))
             with torch.no_grad():
                 a = m(x).logits; b = materialize_dense(m)(x).logits
-            self.assertLess(float((a - b).abs().max()), 1e-5, mode)
+            # 1e-4: fp32 matmul-ordering diffs at calibrated factor scale (was ~0 with dead-init factors)
+            self.assertLess(float((a - b).abs().max()), 1e-4, mode)
 
     def test_kv_cache_matches_full_forward(self):
         cfg = get_preset("tiny", "latent"); m = PSLM(cfg).eval()

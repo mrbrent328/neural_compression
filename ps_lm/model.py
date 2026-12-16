@@ -270,12 +270,48 @@ class PSLM(nn.Module):
                 for net in (self.constructor.row_net, self.constructor.col_net):
                     nn.init.normal_(net[-1].weight, std=0.002)
                     nn.init.zeros_(net[-1].bias)
+            self._calibrate_constructor()
             if cfg.freeze_constructor:
                 for p_ in self.constructor.parameters():
                     p_.requires_grad_(False)
         if cfg.mixer == "hybrid":
             warnings.warn("hybrid mixer uses the O(T) reference GatedDeltaNet; "
                           "use a fused chunkwise kernel for real training.", stacklevel=2)
+
+    def _calibrate_constructor(self, target_rms: float = 0.02) -> None:
+        """Proper fan-in init for constructor + output calibration.
+
+        The blanket _init_weights std=0.02 on every Linear plus a 0.002
+        final layer made generated factors ~1e-5 RMS and z.grad ~1e-18:
+        the latent MLP branch was dead in all pre-fix runs. Here hidden
+        layers get kaiming init, embeddings get 0.5 scale, and the final
+        layers are rescaled so RMS(L@R) ~= target_rms (dense init scale)
+        for probe latents z~N(0,1). Deterministic given construction RNG.
+        """
+        ctor = self.constructor
+        assert ctor is not None
+        with torch.no_grad():
+            nn.init.normal_(ctor.type_embed.weight, std=0.5)
+            if ctor.layer_embed is not None:
+                nn.init.normal_(ctor.layer_embed.weight, std=0.5)
+            for net in (ctor.row_net, ctor.col_net):
+                for lyr in net:
+                    if isinstance(lyr, nn.Linear) and lyr is not net[-1]:
+                        nn.init.kaiming_normal_(lyr.weight, nonlinearity="linear")
+                        nn.init.zeros_(lyr.bias)
+            # calibrate final-layer scale so RMS(L@R) ~= target_rms
+            probes = []
+            gen = torch.Generator().manual_seed(20261216)
+            for layer_idx in (0, min(1, self.cfg.n_layers - 1)):
+                for kind in range(3):
+                    z = torch.randn(self.cfg.latent_dim, generator=gen)
+                    L, R = ctor.factors(z, kind, layer_idx, self.cfg.d_model, self.cfg.d_ff)
+                    probes.append(float((L @ R).pow(2).mean().sqrt()))
+            rms = sum(probes) / len(probes)
+            if rms > 0:
+                scale = (target_rms / rms) ** 0.5  # applied to BOTH final layers (rule for gate/up/down all use row+col)
+                ctor.row_net[-1].weight.mul_(scale)
+                ctor.col_net[-1].weight.mul_(scale)
 
     @staticmethod
     def _init_weights(m: nn.Module) -> None:

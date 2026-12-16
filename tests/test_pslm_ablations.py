@@ -40,6 +40,28 @@ class AblationTests(unittest.TestCase):
         out = m(x)
         self.assertEqual(tuple(out.logits.shape), (2, 8, big.vocab_size))
 
+    def test_constructor_init_calibrated_and_z_trains(self):
+        # Regression: pre-fix constructor final std=0.002 + z init 0.02 gave
+        # W RMS ~0 and z.grad ~1e-18 (dead MLP branch in all latent runs).
+        cfg = get_preset("tiny", "latent")
+        cfg.rank = 64
+        torch.manual_seed(1337)
+        m = PSLM(cfg)
+        z = m.blocks[0].mlp.gate.z.detach()
+        L, R = m.constructor.factors(z, 0, 0, cfg.d_model, cfg.d_ff)
+        wrms = float((L @ R).pow(2).mean().sqrt())
+        self.assertTrue(0.008 < wrms < 0.06, wrms)
+        z0 = z.clone()
+        x = torch.randint(0, cfg.vocab_size, (2, 16))
+        y = torch.randint(0, cfg.vocab_size, (2, 16))
+        opt = torch.optim.AdamW(m.parameters(), lr=3e-4)
+        for _ in range(3):
+            opt.zero_grad(set_to_none=True)
+            m(x, y).loss.backward()
+            opt.step()
+        drift = float((m.blocks[0].mlp.gate.z.detach() - z0).norm())
+        self.assertGreater(drift, 1e-4, f"z drift {drift} — dead-branch regression?")
+
     def test_block_bootstrap_logic(self):
         rng = np.random.default_rng(0)
         diff = rng.normal(-0.03, 0.5, size=8192 * 20)  # true mean -0.03

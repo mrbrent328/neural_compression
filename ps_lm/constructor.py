@@ -120,7 +120,7 @@ class LatentLinear(nn.Module):
         self.out_features = out_features
         self.type_id = int(type_id)
         self.layer_idx = int(layer_idx)
-        self.z = nn.Parameter(torch.randn(latent_dim) * 0.02)
+        self.z = nn.Parameter(torch.randn(latent_dim) * 1.0)  # ~N(0,1): comparable to coord features (was 0.02 -> z.grad ~1e-18, dead branch)
         self.log_gain = nn.Parameter(torch.zeros(()))
 
     def forward(self, x: Tensor, constructor: SharedCoordinateConstructor,

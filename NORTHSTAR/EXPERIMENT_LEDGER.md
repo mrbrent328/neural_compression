@@ -176,6 +176,12 @@ Never upgrade a claim's status based only on code being written.
 - **Verdict (locked), diff = frozen2_final − 5.8110:** ≤+0.015 → mechanism hardens (not a lucky draw); +0.015..+0.04 → weakens to "constructor learning contributes little, draw-dependent"; >+0.04 → draw1 was lucky, mechanism headline needs rethinking.
 - **Runs:** (pending) runs/pslm_abl_frozen2_r64
 
+### CRITICAL BUG: dead latent MLP branch in all pre-fix latent runs (found 2026-12-16)
+- **Finding:** z AND constructor received ~1e-18 gradients in every latent run (PS-LM rs pilots/sweep/stage2, hence comparably v0/E49-era latent code with same std=0.002 final init): z bit-identical to init in learned/frozen1/frozen2 checkpoints; generated-factor RMS ~0 (dense init 0.02). Cause: constructor final-layer std=0.002 x blanket 0.02 hidden init x z init 0.02 vs O(1) coords -> dx/dz ~1e-18, Adam eps-dominated. Latent models trained attention+embeddings with ~zero MLP branch.
+- **Impact:** all latent-vs-lowrank/dense comparisons measured a dead-MLP model. "latent<lowrank" results and frozen≈learned mechanism table are INVALID as architecture evidence (both arms dead-branch). Unaffected: dense/lowrank arms (normal inits), comms line E51-E59 (standard adapter init), E52/E37, bootstrap protocol itself.
+- **Fix (2026-12-16):** constructor recalibration (kaiming hidden init, embeddings 0.5, final layers scaled to RMS(L@R)=0.02 at init; z init N(0,1)). Verified: W RMS 0.019, z.grad 4e-3 (was 1e-18), z drift >0 in 5 steps. Regression tests added. Rerun of latent headline arms required before any latent claim is re-asserted.
+- **Artifacts:** ps_lm/model.py::_calibrate_constructor, tests/test_pslm_ablations.py::test_constructor_init_calibrated_and_z_trains
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json
