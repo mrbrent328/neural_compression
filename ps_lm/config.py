@@ -39,6 +39,7 @@ class PSLMConfig:
     constructor_fourier_bands: int = 8
     freeze_constructor: bool = False  # ablation: random-init constructor, never trained
     constructor_seed: int | None = None  # if set, constructor init draw is isolated to this seed (shell/z inits unchanged)
+    constructor_target_rms: float = 0.02  # init RMS(L@R) calibration target (dead branch was ~0; 0.02 = dense init)
     mixer: str = "full"             # full | hybrid (3 GatedDeltaNet : 1 gated attention)
     gdn_heads: int = 8
     gdn_head_dim: int = 64

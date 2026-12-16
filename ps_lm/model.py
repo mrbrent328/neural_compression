@@ -270,7 +270,7 @@ class PSLM(nn.Module):
                 for net in (self.constructor.row_net, self.constructor.col_net):
                     nn.init.normal_(net[-1].weight, std=0.002)
                     nn.init.zeros_(net[-1].bias)
-            self._calibrate_constructor()
+            self._calibrate_constructor(target_rms=cfg.constructor_target_rms)
             if cfg.freeze_constructor:
                 for p_ in self.constructor.parameters():
                     p_.requires_grad_(False)

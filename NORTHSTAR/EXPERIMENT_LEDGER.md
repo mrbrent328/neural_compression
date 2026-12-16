@@ -186,6 +186,10 @@ Never upgrade a claim's status based only on code being written.
 - **Status:** COMPLETED — FAIL both arms (pre-registered bands). Attention paired 6.2%, concat 5.5% (chance 6.25%; text_full 100%). Train losses to 0.02-0.2 (memorization) with chance test accuracy: per-chunk sender extraction doesn't generalize. E59 tail-pooled single packet (45.3%) stands
 - **Artifacts:** runs/E61/e61_full_{attention,concat}_w16.json
 
+### Latfix rerun (fixed init) — RESULT 2026-12-16: FAIL (live branch much worse)
+- **Status:** COMPLETED — latent r64 fixed-init @10M s1337 final **7.0329** vs dead-branch 5.8110 (+1.22), lowrank 5.8564, dense-eq 5.684. Diagnostics: z drift 0.014 (unlearned), ctor drift small vs init norms, generated W RMS grew 0.019->0.105 during training; train 7.156/val 7.033 (underfit, not overfit). Properly-scaled generated matrices hurt optimization at this budget/LR; dead branch was regularization-by-absence. Next: target-RMS sweep (0.005/0.002) + ctor-LR 0.1 arm (queue10). Prior latent-vs-* comparisons remain invalidated per CRITICAL BUG entry; this does not rehabilitate them.
+- **Artifacts:** runs/pslm_latfix_r64_s1337/
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json

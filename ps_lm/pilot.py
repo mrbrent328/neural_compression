@@ -56,6 +56,7 @@ class PilotConfig:
     latent_dim: int | None = None
     freeze_constructor: bool = False
     constructor_seed: int | None = None
+    target_rms: float | None = None
     d_model: int | None = None
     d_ff: int | None = None
     n_heads: int | None = None
@@ -154,7 +155,7 @@ def run_pilot(pc: PilotConfig) -> dict:
                 text_file=pc.text_file, tokenizer=pc.tokenizer,
                 output_dir=pc.output_dir, steps=steps,
                 batch_size=tier["batch_size"], grad_accum=tier["grad_accum"],
-                context=tier["context"], vocab_size=tier.get("vocab_size"), rank=pc.rank, latent_dim=pc.latent_dim, freeze_constructor=pc.freeze_constructor, constructor_seed=pc.constructor_seed, constructor_fourier_bands=pc.fourier_bands, d_model=pc.d_model, d_ff=pc.d_ff, n_heads=pc.n_heads, seed=seed,
+                context=tier["context"], vocab_size=tier.get("vocab_size"), rank=pc.rank, latent_dim=pc.latent_dim, freeze_constructor=pc.freeze_constructor, constructor_seed=pc.constructor_seed, constructor_target_rms=pc.target_rms, constructor_fourier_bands=pc.fourier_bands, d_model=pc.d_model, d_ff=pc.d_ff, n_heads=pc.n_heads, seed=seed,
                 eval_every=max(1, steps // 20), log_every=max(1, steps // 20),
                 eval_batches=8, device=pc.device, bf16=pc.bf16,
                 constructor_lr_mult=pc.constructor_lr_mult, smoke=pc.smoke,
@@ -207,6 +208,8 @@ def build_argparser() -> argparse.ArgumentParser:
     p.add_argument("--constructor-lr-mult", type=float, default=1.0)
     p.add_argument("--rank", type=int, default=None)
     p.add_argument("--latent-dim", type=int, default=None)
+    p.add_argument("--target-rms", type=float, default=None,
+                   help="constructor init RMS(L@R) calibration target (default 0.02)")
     p.add_argument("--constructor-seed", type=int, default=None,
                    help="isolated RNG seed for constructor init only (shell/z draws unchanged)")
     p.add_argument("--freeze-constructor", action="store_true",
@@ -226,7 +229,7 @@ def main(argv=None) -> None:
                      tokens=a.tokens, data_dir=a.data_dir, text_file=a.text_file,
                      tokenizer=a.tokenizer, output_dir=a.output_dir, device=a.device,
                      bf16=a.bf16, constructor_lr_mult=a.constructor_lr_mult,
-                     rank=a.rank, latent_dim=a.latent_dim, freeze_constructor=a.freeze_constructor, constructor_seed=a.constructor_seed, fourier_bands=a.fourier_bands, d_model=a.d_model, d_ff=a.d_ff, n_heads=a.n_heads, smoke=a.smoke)
+                     rank=a.rank, latent_dim=a.latent_dim, freeze_constructor=a.freeze_constructor, constructor_seed=a.constructor_seed, target_rms=a.target_rms, fourier_bands=a.fourier_bands, d_model=a.d_model, d_ff=a.d_ff, n_heads=a.n_heads, smoke=a.smoke)
     run_pilot(pc)
 
 
