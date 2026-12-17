@@ -231,6 +231,17 @@ Never upgrade a claim's status based only on code being written.
 - **Interpretation:** one attention-pooled 20B packet carries ONE fact; multi-fact docs need multiple packets or different query mechanism. Design story narrows accordingly.
 - **Artifacts:** runs/E65/e65_full_k{2,3,4,6}_w16.json, e65_full_k6_w32.json
 
+### Q14/E66 multi-packet composition (two 20B packets, two facts) — PRE-REGISTERED 2026-12-16 (before runs)
+- **Question:** can TWO 20B attention-pooled packets carry TWO facts in one document if each packet comes from its own pooling pass and the receiver gets distinct slot embeddings? Docs carry exactly 2 slot-labeled needles (alpha, beta) at randomized positions, same generation/templates/codes as E65 k=2 arm.
+- **Sender variants (run both):** A = two independent learned attention-pooling queries (separate query+key per slot), trained jointly through a shared sender adapter (w16, 20B/packet, 40B total); B = one shared pooling query/key run twice with a learned per-pass slot embedding added to the query. Receiver gets both packets with learned additive packet-space slot embeddings s0/s1 before the receiver adapter, summed into the same mid-layer injection site as E63/E64; queried per needle with the E65 slot-labeled question. Budget same as E65 k=2: SmolLM2-135M sender, Qwen2.5-0.5B receiver, 384 train docs, 128 test docs, 12 epochs, batch 32, lr 2e-3 AdamW, seed 6501, w16.
+- **Controls:** shuffled doc-level packet pairs (both packets from another doc), random, zero, no_context, text_full; text_trunc30 secondary; swapped-slot control (exchange slot embeddings between the two packets at eval) tests whether slot identity carries routing.
+- **Verdict bands (locked, applied per variant and reported for both):**
+  - SUPPORTED iff per-needle >=80% AND all-2-correct >=60% AND controls near chance (max of shuffled/random/zero/no_context <=15%).
+  - FAIL iff per-needle <50% OR paired approx controls (paired <= max_control + 10%) OR all-2-correct approx 0 (<=2%).
+  - PARTIAL otherwise (covers per-needle 50-80% or all-2-correct 20-60%: composition works with interference; measure, don't claim).
+  - Report per-needle accuracy, all-2-correct, per-position (beginning/middle/end) breakdown, per-slot breakdown, and all controls.
+- **Runs:** (pending) E66 variant A w16, E66 variant B w16 — runs/E66/
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json
