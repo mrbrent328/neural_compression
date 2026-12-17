@@ -275,6 +275,18 @@ All-k-correct = 0.0 everywhere; k=2's 40.2% is single-slot extraction only.
 Locked Q13 collapse-at-k=2 band → one attention-pooled packet = one fact;
 multi-fact needs multiple packets or another query mechanism. Artifacts: `runs/E65/`.
 
+## 22. E67 query-conditioned pooling (ask first, then write the packet) — ✅ RAN 2026-12-17: FAIL both k
+
+k=2 matched 7.03% per-needle, mismatched 5.08%, all-k 0.78%; k=4 matched
+5.86%, mismatched 6.45%, all-k 0.0%. Best controls 7.42% (k=2) / 7.62%
+(k=4); text_full 92.97% / 67.97%. Hook strongly query-conditioned (packet
+gap 0.928/0.502; matched-vs-mismatched logits 2.245/0.703), so not a dead
+path. Caveat: q_proj grew 0.43→8.85/5.84 and k=2 train loss 1.589 but
+held-out 7.03% (overfit); k=4 stayed at chance loss. Locked Q15 FAIL →
+ask-first single packets do not break the single-slot wall at this budget;
+next diagnostic: slot-name vs answer-code token attention. Artifacts:
+`runs/E67/`.
+
 ## 21. E66 multi-packet composition (2x20B, 2 facts) — ✅ RAN 2026-12-16: FAIL both variants
 
 Variant A (two independent pooling queries) per-needle 6.25%, all-2 0.0%;

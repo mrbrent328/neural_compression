@@ -1,0 +1,87 @@
+{
+  "experiment": "E67 query-conditioned pooling (Q15)",
+  "smoke": false,
+  "config": {
+    "k": 2,
+    "packet_width": 16,
+    "wire_bytes": 20,
+    "seed": 6501,
+    "train_docs": 384,
+    "test_docs": 128,
+    "epochs": 12,
+    "batch": 32,
+    "chance": 0.0625,
+    "sender_model": "/tmp/opencode/hf/smollm2-135m",
+    "receiver_model": "/tmp/opencode/hf/qwen2.5-0.5b",
+    "k4_train_sampling": null,
+    "pooling": "question-conditioned query = base_query(0.5) + Linear(LayerNorm(frozen slot-word input embedding)); per-doc standardized attention logits * fixed temp 2.0; per-token LayerNorm docs"
+  },
+  "arms_accuracy": {
+    "matched": 0.0703125,
+    "mismatched": 0.05078125,
+    "shuffled": 0.07421875,
+    "random": 0.0546875,
+    "zero": 0.05859375,
+    "text_full": 0.9296875,
+    "text_trunc30": 0.1796875,
+    "no_context": 0.05078125
+  },
+  "per_needle_accuracy": 0.0703125,
+  "mismatched_accuracy": 0.05078125,
+  "matched_minus_mismatched": 0.01953125,
+  "all_k_correct_rate": 0.0078125,
+  "per_slot_matched": {
+    "alpha": {
+      "n": 128,
+      "acc": 0.0625
+    },
+    "beta": {
+      "n": 128,
+      "acc": 0.078125
+    }
+  },
+  "per_position_matched": {
+    "beginning": {
+      "n": 78,
+      "acc": 0.05128205128205128
+    },
+    "middle": {
+      "n": 74,
+      "acc": 0.04054054054054054
+    },
+    "end": {
+      "n": 104,
+      "acc": 0.10576923076923077
+    }
+  },
+  "hook_check": {
+    "pooled_abs": 0.3445986211299896,
+    "packet_abs": 0.8049867153167725,
+    "packet_gap_min_pair": 0.41407284140586853,
+    "packet_gap_fraction_of_abs": 1.1526538647104765,
+    "matched_vs_mismatched_packet_gap": 0.92787104845047,
+    "matched_vs_mismatched_query_gap": 10.359177589416504,
+    "injection_moves_logits_mean_abs": 2.3244452476501465,
+    "matched_vs_mismatched_logits_mean_abs": 2.24552059173584,
+    "packet_gap_pre_train": 0.016193009912967682,
+    "query_gap_pre_train": 0.3262155055999756,
+    "q_proj_out_abs": 8.852157592773438,
+    "base_query_abs": 0.38129740953445435,
+    "attention_temperature": 2.0
+  },
+  "interpretation": {
+    "controls": {
+      "shuffled": 0.07421875,
+      "random": 0.0546875,
+      "zero": 0.05859375,
+      "no_context": 0.05078125
+    },
+    "max_control": 0.07421875,
+    "text_full": 0.9296875,
+    "text_trunc30": 0.1796875,
+    "mismatched": 0.05078125,
+    "bands": "see ledger Q15: FAIL if k2<50%/controls/mismatch~matched; SUPPORTED k2>=80 & k4>=60 & mismatch<=2x ctrl; else PARTIAL"
+  },
+  "wall_seconds": 1256.6744763050228,
+  "status": "query-conditioned pooling test (pre-registered bands in ledger)"
+}

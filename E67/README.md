@@ -1,7 +1,32 @@
 # E67 — Query-conditioned pooling: ask first, then write the packet (Q15)
 
-**Status:** implementing, smoke passes; pre-registered in ledger (Q15 entry,
-commit `759863c`) before any run. Full runs pending.
+**Status:** FULL RUNS COMPLETE 2026-12-17 — **FAIL both k=2 and k=4** vs
+locked Q15 bands.
+
+k=2: matched per-needle **7.03%**, mismatched **5.08%**, delta 1.95%,
+all-k-correct 0.78%; best control 7.42% (shuffled; random 5.47%, zero
+5.86%, no_context 5.08%). text_full 92.97%, text_trunc30 17.97%.
+k=4: matched **5.86%**, mismatched **6.45%**, delta −0.59%, all-k-correct
+0.0%; best control 7.62% (zero; shuffled 5.86%, random 6.45%, no_context
+7.23%). text_full 67.97%, text_trunc30 18.75%.
+
+Per-slot k=2: alpha 6.2% / beta 7.8%. k=4: alpha 2.3% / beta 8.6% /
+gamma 6.2% / delta 6.2%. Per-position ~chance both (k=2 beginning 5.1% /
+middle 4.1% / end 10.6%; k=4 3.9% / 5.6% / 8.2%).
+
+Mechanism was live and strongly query-conditioned: k=2 matched-vs-mismatched
+packet gap 0.928 (115% of packet abs 0.805), min pair 0.414, query gap 10.36,
+injection moves logits 2.32, matched-vs-mismatched logits 2.245; k=4 packet
+gap 0.502 (70% of abs 0.719), min pair 0.129, query gap 6.18, injection
+moves logits 2.90, matched-vs-mismatched logits 0.703. So the near-chance
+accuracy is not a dead hook or identical packets. Caveat: q_proj grew to
+8.85 (k=2) / 5.84 (k=4) abs from 0.43, and k=2 train loss fell to 1.589
+from 2.85 while held-out accuracy stayed 7.03% (k=4 train loss 2.66 ≈
+chance); conditioning is selecting something, but not the answer fact, and
+k=2 overfits. Locked Q15 FAIL -> query-conditioned single packets do not
+break the single-slot wall at this budget; next diagnostic must check
+whether pooling attends to the slot-name token instead of the answer code
+token.
 
 Documents carry k slot-labeled needle facts (k=2 and k=4 arms), randomized
 positions, generated exactly as E65. For each (document, queried slot) the
