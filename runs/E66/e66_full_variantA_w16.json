@@ -1,0 +1,83 @@
+{
+  "experiment": "E66 multi-packet composition (Q14)",
+  "variant": "A",
+  "smoke": false,
+  "config": {
+    "k": 2,
+    "variant": "A",
+    "packet_width": 16,
+    "wire_bytes_per_packet": 20,
+    "wire_bytes_total": 40,
+    "seed": 6501,
+    "train_docs": 384,
+    "test_docs": 128,
+    "epochs": 12,
+    "batch": 32,
+    "chance": 0.0625,
+    "sender_model": "/tmp/opencode/hf/smollm2-135m",
+    "receiver_model": "/tmp/opencode/hf/qwen2.5-0.5b",
+    "sender_pooling": "A: two independent attention queries (separate query+key)"
+  },
+  "arms_accuracy": {
+    "paired": 0.0625,
+    "swapped_slot": 0.0703125,
+    "shuffled": 0.046875,
+    "random": 0.0546875,
+    "zero": 0.07421875,
+    "text_full": 0.9296875,
+    "text_trunc30": 0.1796875,
+    "no_context": 0.05078125
+  },
+  "per_needle_accuracy": 0.0625,
+  "all_2_correct_rate": 0.0,
+  "per_slot_paired": {
+    "alpha": {
+      "n": 128,
+      "acc": 0.0859375
+    },
+    "beta": {
+      "n": 128,
+      "acc": 0.0390625
+    }
+  },
+  "per_position_paired": {
+    "beginning": {
+      "n": 78,
+      "acc": 0.10256410256410256
+    },
+    "middle": {
+      "n": 74,
+      "acc": 0.02702702702702703
+    },
+    "end": {
+      "n": 104,
+      "acc": 0.057692307692307696
+    }
+  },
+  "hook_check": {
+    "injection_moves_logits_mean_abs": 2.3120851516723633,
+    "swapped_slot_moves_logits_mean_abs": 0.6529775857925415,
+    "mean_packet_slot_gap": 0.7855077385902405,
+    "slot_emb_gap": 0.6527857780456543,
+    "sender_slot_gap": null,
+    "logits_inj_mean_abs": 4.844447135925293,
+    "inj_mean_abs": 0.49359726905822754,
+    "pk_mean_abs": 0.5442571640014648
+  },
+  "interpretation": {
+    "verdict": "FAIL (per-needle <50% or approx controls or all-2-correct approx 0)",
+    "controls": {
+      "shuffled": 0.046875,
+      "random": 0.0546875,
+      "zero": 0.07421875,
+      "no_context": 0.05078125
+    },
+    "max_control": 0.07421875,
+    "swapped_slot": 0.0703125,
+    "text_full": 0.9296875,
+    "text_trunc30": 0.1796875,
+    "bands": "SUPPORTED >=80% per-needle AND >=60% all-2 AND maxctrl<=15%; FAIL <50% or <=maxctrl+10% or all2<=2%; else PARTIAL"
+  },
+  "wall_seconds": 1266.58681905095,
+  "status": "multi-packet composition test (pre-registered bands in ledger)"
+}

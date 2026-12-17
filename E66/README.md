@@ -1,8 +1,21 @@
 # E66 — Multi-packet composition (two 20B packets, two facts) — Q14
 
-**Status:** implementing; pre-registered in ledger (Q14 entry, commit `e3b5628`)
-before any run. Smoke passes with the scaling/stabilization notes below;
-full runs pending.
+**Status:** FULL RUNS COMPLETE 2026-12-16 — **FAIL both variants** vs locked Q14 bands.
+
+Per-needle paired: variant A **6.25%** (alpha 8.6% / beta 3.9%),
+variant B **5.08%** (alpha 3.9% / beta 6.2%); all-2-correct **0.0%** both.
+Controls 4.7–7.8% (shuffled/random/zero/no_context); text_full 93.0%;
+text_trunc30 18.0%; swapped-slot 7.0% (A) / 3.9% (B), ~chance.
+Per-position flat at chance (A 10.3/2.7/5.8%; B 2.6/8.1/4.8%).
+Hook/path check confirmed live: injection moves logits mean-abs 2.31 vs
+no-injection, swapped-slot moves logits 0.65 (A) / 0.86 (B), mean packet
+slot gap 0.79 (A) / 0.87 (B), so the near-chance numbers are not a dead
+hook or identical packets. Training loss reached 1.82 (A) / 1.92 (B)
+from 2.77 but held-out per-needle accuracy stayed at chance.
+Locked Q14 verdict: FAIL (per-needle <50%, all-2-correct approx 0) ->
+receiver/sender cannot keep two packets separate at this budget; next
+probe is query-conditioned pooling (receiver query fed to sender).
+Artifacts: `runs/E66/e66_full_variant{A,B}_w16.json`.
 
 Documents carry exactly 2 slot-labeled needle facts (alpha, beta) at
 randomized positions, generated exactly as E65's k=2 arm. Sender produces

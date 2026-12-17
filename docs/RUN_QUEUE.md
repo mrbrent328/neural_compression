@@ -275,6 +275,15 @@ All-k-correct = 0.0 everywhere; k=2's 40.2% is single-slot extraction only.
 Locked Q13 collapse-at-k=2 band → one attention-pooled packet = one fact;
 multi-fact needs multiple packets or another query mechanism. Artifacts: `runs/E65/`.
 
+## 21. E66 multi-packet composition (2x20B, 2 facts) — ✅ RAN 2026-12-16: FAIL both variants
+
+Variant A (two independent pooling queries) per-needle 6.25%, all-2 0.0%;
+variant B (shared query + slot embedding per pass) per-needle 5.08%, all-2 0.0%.
+Controls 4.7–7.8%; text_full 93.0%; swapped-slot ~chance (7.0%/3.9%). Hook/path
+verified live (injection moves logits 2.31; swapped-slot 0.65/0.86; packet
+gap 0.79/0.87). Locked Q14 FAIL → two-packet composition does not hold at
+this budget; next probe query-conditioned pooling. Artifacts: `runs/E66/`.
+
 ## 11. E58 document packet QA — ✅ RAN 2026-12-11: FAIL (task flaw, not packet evidence)
 
 Paired 65.6% ≈ shuffled 64.1% ≈ text_full 64.1% ≈ no_context 58.6%
