@@ -258,6 +258,19 @@ Never upgrade a claim's status based only on code being written.
 - **Artifacts:** runs/E67/e67_full_k{2,4}_w16.json
 - **Runs:** E67 k=2 w16, E67 k=4 w16 — runs/E67/
 
+### Q16/E68 diagnostic: where does query-conditioned pooling look? — PRE-REGISTERED 2026-12-17 (before runs)
+- **Question:** E67 query conditioning strongly steered packets (k=2 matched/mismatched gap 0.928) but matched accuracy was 7.03% (chance). Hypothesis: pooling attention lands on the slot-NAME token (label) instead of the answer-CODE token, so the packet carries the question, not the answer.
+- **Design (diagnostic only, no new architecture):** retrain E67 k=2 with the exact committed E67 budget/seed (384 train / 128 test docs, 12 epochs, batch 32, lr 2e-3 AdamW, seed 6501, w16, same per-token LayerNorm / slot-word embedding / standardized temp-2 pooling) because E67 checkpoints were not saved; save the checkpoint. On held-out test docs, for each doc and queried slot, record the sender pooling attention weights over document tokens. Map character spans to SmolLM2 token indices for (a) the queried slot-name occurrence in its fact sentence, (b) the queried answer-code occurrence, (c) all other slot-name occurrences, (d) all other answer-code occurrences, (e) remainder. Report mean, std, min, max for each category; entropy and max weight for matched and mismatched (cyclic next-slot) queries. Verify weights sum to 1 and spans map to the expected token text; print 3 example docs with top-attended tokens.
+- **Reference:** retrain E64 single-needle random-position model at its committed budget/seed (5901, 384 train / 128 test, 20 epochs, batch 16, w16) because no checkpoint was saved; report its held-out attention mass on the answer-code token(s) vs all other tokens, plus entropy/max weight. Slot-name mass is N/A for E64 (no slot labels).
+- **Oracle arms (same trained E67 sender/receiver adapters, only pooling replaced):** (i) oracle_answer = uniform attention over the true queried answer-code token span; (ii) oracle_slot = uniform attention over the queried slot-name token span (negative reference). Evaluate receiver per-needle accuracy on the same 128 test docs x 2 slots; report matched E67 accuracy alongside.
+- **Locked interpretation bands (operationalized before runs):**
+  - `slot_dominant` iff matched mean queried slot-name mass >= 2 x matched mean queried answer-code mass AND the difference >= 0.10; `answer_dominant` iff matched mean queried answer-code mass >= 2 x matched mean queried slot-name mass AND the difference >= 0.10; otherwise `mass_split`.
+  - **LABEL CAPTURE** iff `slot_dominant` AND oracle_answer accuracy >= 50%.
+  - **RECEIVER WALL** iff `answer_dominant` AND oracle_answer accuracy < 20%.
+  - **MIXED** otherwise (including oracle_answer 20-50%, mass_split, or a dominance/oracle combination not covered above).
+- **Secondary (cheap only):** q_proj weight norm / output scale over training epochs. A separate q_proj-frozen-at-init retrain is omitted unless the base diagnostic finishes with budget to spare; if omitted, state it.
+- **Runs:** (pending) E68 E67-k2 attention diagnostic + oracle arms; E68 E64 single reference. k=4 only if cheap after these (E67 k4 checkpoint was not saved; retrain is ~28 min). — runs/E68/
+
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.
 - **Artifacts:** runs/ps_lm_pilot_tiny/pilot_summary.json
