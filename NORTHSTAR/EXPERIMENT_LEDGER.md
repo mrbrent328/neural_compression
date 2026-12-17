@@ -240,6 +240,7 @@ Never upgrade a claim's status based only on code being written.
   - FAIL iff per-needle <50% OR paired approx controls (paired <= max_control + 10%) OR all-2-correct approx 0 (<=2%).
   - PARTIAL otherwise (covers per-needle 50-80% or all-2-correct 20-60%: composition works with interference; measure, don't claim).
   - Report per-needle accuracy, all-2-correct, per-position (beginning/middle/end) breakdown, per-slot breakdown, and all controls.
+- **Implementation note (pre-run smoke; scale log):** SmolLM2 mid-layer token-0 hidden outlier max abs 19,226.98 vs next 140.6/128.8. Initial sender/receiver slot init std 0.02 collapsed variant B packets (post-train packet gap 0.0; pool abs 1.64→30.98, packet abs 1.03→175) and made swapped-slot negligible in A (logit delta 2.9e-5). Before full runs: sender slot init 0.02→0.5; receiver slot init 0.02→0.5 relative to per-packet RMS; per-token LayerNorm before pooling (token-0 max 19,227→unit RMS; pooled abs ~1.64→0.18) and pooling query init 0.02→0.5 after LayerNorm (A pooled gap 0.0005→0.0129; smoke B pre train packet gap 0.0028→post 0.0110, no collapse; swapped-slot nonzero A 0.00956/B 0.00145). Grad clip 1.0 tested and removed (no effect). Bands/docs/budget unchanged.
 - **Runs:** (pending) E66 variant A w16, E66 variant B w16 — runs/E66/
 
 ### PS-LM tiny matched pilot (2026-12-11)
