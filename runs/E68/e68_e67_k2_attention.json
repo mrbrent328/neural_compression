@@ -1,0 +1,443 @@
+{
+  "experiment": "E68 attention diagnostic (Q16)",
+  "smoke": false,
+  "config": {
+    "k": 2,
+    "packet_width": 16,
+    "seed": 6501,
+    "train_docs": 384,
+    "test_docs": 128,
+    "epochs": 12,
+    "batch": 32,
+    "chance": 0.0625,
+    "sender_model": "/tmp/opencode/hf/smollm2-135m",
+    "receiver_model": "/tmp/opencode/hf/qwen2.5-0.5b",
+    "pooling": "E67 query-conditioned, slot-word embedding, standardized logits temp 2"
+  },
+  "loss_history": [
+    2.852426528930664,
+    2.7689015865325928,
+    2.7219834327697754,
+    2.7333481311798096,
+    2.7947936058044434,
+    2.488682746887207,
+    2.393120288848877,
+    2.1435678005218506,
+    2.2365026473999023,
+    2.040179967880249,
+    2.014939546585083,
+    1.588883399963379
+  ],
+  "q_proj_history": [
+    {
+      "epoch": 0,
+      "q_proj_weight_norm": 13.85097599029541,
+      "q_proj_weight_absmean": 0.02082640863955021,
+      "q_proj_out_abs": 0.43302661180496216,
+      "query_norm": 11.301536560058594
+    },
+    {
+      "epoch": 1,
+      "q_proj_weight_norm": 15.240448951721191,
+      "q_proj_weight_absmean": 0.022272154688835144,
+      "q_proj_out_abs": 3.879422903060913,
+      "query_norm": 11.328157424926758
+    },
+    {
+      "epoch": 2,
+      "q_proj_weight_norm": 15.569555282592773,
+      "q_proj_weight_absmean": 0.0226332675665617,
+      "q_proj_out_abs": 4.300614833831787,
+      "query_norm": 11.333314895629883
+    },
+    {
+      "epoch": 3,
+      "q_proj_weight_norm": 15.64781379699707,
+      "q_proj_weight_absmean": 0.022721610963344574,
+      "q_proj_out_abs": 4.254997730255127,
+      "query_norm": 11.336302757263184
+    },
+    {
+      "epoch": 4,
+      "q_proj_weight_norm": 16.26022720336914,
+      "q_proj_weight_absmean": 0.023429905995726585,
+      "q_proj_out_abs": 4.642857074737549,
+      "query_norm": 11.355958938598633
+    },
+    {
+      "epoch": 5,
+      "q_proj_weight_norm": 17.48693084716797,
+      "q_proj_weight_absmean": 0.024861453101038933,
+      "q_proj_out_abs": 4.596909523010254,
+      "query_norm": 11.331716537475586
+    },
+    {
+      "epoch": 6,
+      "q_proj_weight_norm": 18.977066040039062,
+      "q_proj_weight_absmean": 0.026688460260629654,
+      "q_proj_out_abs": 5.916813850402832,
+      "query_norm": 11.388445854187012
+    },
+    {
+      "epoch": 7,
+      "q_proj_weight_norm": 20.458412170410156,
+      "q_proj_weight_absmean": 0.02843352034687996,
+      "q_proj_out_abs": 5.933775901794434,
+      "query_norm": 11.35970687866211
+    },
+    {
+      "epoch": 8,
+      "q_proj_weight_norm": 22.568618774414062,
+      "q_proj_weight_absmean": 0.03110845945775509,
+      "q_proj_out_abs": 7.292398929595947,
+      "query_norm": 11.364218711853027
+    },
+    {
+      "epoch": 9,
+      "q_proj_weight_norm": 24.288463592529297,
+      "q_proj_weight_absmean": 0.033080387860536575,
+      "q_proj_out_abs": 7.729177474975586,
+      "query_norm": 11.39047622680664
+    },
+    {
+      "epoch": 10,
+      "q_proj_weight_norm": 25.65220069885254,
+      "q_proj_weight_absmean": 0.03489169478416443,
+      "q_proj_out_abs": 8.791903495788574,
+      "query_norm": 11.380746841430664
+    },
+    {
+      "epoch": 11,
+      "q_proj_weight_norm": 27.16970443725586,
+      "q_proj_weight_absmean": 0.036350805312395096,
+      "q_proj_out_abs": 8.249849319458008,
+      "query_norm": 11.366363525390625
+    },
+    {
+      "epoch": 12,
+      "q_proj_weight_norm": 28.518421173095703,
+      "q_proj_weight_absmean": 0.0380452536046505,
+      "q_proj_out_abs": 8.852157592773438,
+      "query_norm": 11.363300323486328
+    }
+  ],
+  "attention_mass_matched": {
+    "queried_slot_name": {
+      "n": 256,
+      "mean": 0.0009366859633352931,
+      "std": 0.0019485304572969433,
+      "min": 6.120019861555193e-06,
+      "max": 0.018508199602365494
+    },
+    "queried_answer_code": {
+      "n": 256,
+      "mean": 0.00033526674454997796,
+      "std": 0.0010023769909414217,
+      "min": 3.783155193559651e-07,
+      "max": 0.010143233463168144
+    },
+    "other_slot_name": {
+      "n": 256,
+      "mean": 0.0006897659556699409,
+      "std": 0.0011040027647014096,
+      "min": 1.1187195923412219e-05,
+      "max": 0.008420005440711975
+    },
+    "other_answer_code": {
+      "n": 256,
+      "mean": 0.00030358312664757747,
+      "std": 0.0008619977650300558,
+      "min": 8.0682445968705e-07,
+      "max": 0.00918850488960743
+    },
+    "other_tokens": {
+      "n": 256,
+      "mean": 0.9977346982097972,
+      "std": 0.0030989031495017535,
+      "min": 0.9774659506801981,
+      "max": 0.9999510299828671
+    }
+  },
+  "attention_entropy_matched": {
+    "entropy": {
+      "n": 256,
+      "mean": 2.3582238593371585,
+      "std": 0.7771821971932087,
+      "min": 0.20924219489097595,
+      "max": 4.119446754455566
+    },
+    "max_weight": {
+      "n": 256,
+      "mean": 0.3955100769235287,
+      "std": 0.2020205227142022,
+      "min": 0.10023874789476395,
+      "max": 0.9709616899490356
+    }
+  },
+  "attention_mass_mismatched_on_receiver_slot": {
+    "queried_slot_name": {
+      "n": 256,
+      "mean": 0.0006897659556699409,
+      "std": 0.0011040027647014096,
+      "min": 1.1187195923412219e-05,
+      "max": 0.008420005440711975
+    },
+    "queried_answer_code": {
+      "n": 256,
+      "mean": 0.00030358312664757747,
+      "std": 0.0008619977650300558,
+      "min": 8.0682445968705e-07,
+      "max": 0.00918850488960743
+    },
+    "other_slot_name": {
+      "n": 256,
+      "mean": 0.0009366859633352931,
+      "std": 0.0019485304572969433,
+      "min": 6.120019861555193e-06,
+      "max": 0.018508199602365494
+    },
+    "other_answer_code": {
+      "n": 256,
+      "mean": 0.00033526674454997796,
+      "std": 0.0010023769909414217,
+      "min": 3.783155193559651e-07,
+      "max": 0.010143233463168144
+    },
+    "other_tokens": {
+      "n": 256,
+      "mean": 0.9977346982097972,
+      "std": 0.0030989031495017535,
+      "min": 0.9774659506801981,
+      "max": 0.9999510299828671
+    }
+  },
+  "attention_entropy_mismatched": {
+    "entropy": {
+      "n": 256,
+      "mean": 2.3582238593371585,
+      "std": 0.7771821971932087,
+      "min": 0.20924219489097595,
+      "max": 4.119446754455566
+    },
+    "max_weight": {
+      "n": 256,
+      "mean": 0.3955100769235287,
+      "std": 0.2020205227142022,
+      "min": 0.10023874789476395,
+      "max": 0.9709616899490356
+    }
+  },
+  "span_sanity": {
+    "max_attention_sum_error": 2.384185791015625e-07,
+    "slot_span_len_min": 1,
+    "slot_span_len_max": 1,
+    "code_span_len_min": 1,
+    "code_span_len_max": 2
+  },
+  "examples": [
+    {
+      "doc": 0,
+      "query_slot": "alpha",
+      "question": "Tell me: which reference code appears in record note alpha? Answer:",
+      "text_tail": "wart then set up Archival note alpha lists its reference code as harbor. Gano's 39-yard field goal, cutting the Panthers deficit to one score Archival note beta lists its reference code as quartz. at 16\u201310. The next three drives of the game would end in punts.",
+      "top_tokens": [
+        {
+          "idx": 90,
+          "text": "-",
+          "weight": 0.15650635957717896,
+          "category": "other"
+        },
+        {
+          "idx": 76,
+          "text": "-",
+          "weight": 0.11074084788560867,
+          "category": "other"
+        },
+        {
+          "idx": 96,
+          "text": " set",
+          "weight": 0.08808550983667374,
+          "category": "other"
+        },
+        {
+          "idx": 68,
+          "text": "-",
+          "weight": 0.07776804268360138,
+          "category": "other"
+        },
+        {
+          "idx": 115,
+          "text": "-",
+          "weight": 0.06306909024715424,
+          "category": "other"
+        },
+        {
+          "idx": 69,
+          "text": "yard",
+          "weight": 0.04974522814154625,
+          "category": "other"
+        },
+        {
+          "idx": 77,
+          "text": "yard",
+          "weight": 0.03695008531212807,
+          "category": "other"
+        },
+        {
+          "idx": 42,
+          "text": " out",
+          "weight": 0.03643130883574486,
+          "category": "other"
+        }
+      ],
+      "mass": {
+        "queried_slot_name": 0.00040037051076069474,
+        "queried_answer_code": 0.00013753637904301286,
+        "other_slot_name": 0.002631070790812373,
+        "other_answer_code": 6.724834383931011e-05,
+        "other_tokens": 0.9967637739755446
+      }
+    },
+    {
+      "doc": 1,
+      "query_slot": "alpha",
+      "question": "Tell me: which reference code appears in record note alpha? Answer:",
+      "text_tail": "f Apulia tells that, in 1016, Norman pilgrims to the shrine of the Archangel Michael at Monte Gargano were met by Melus of Bari, a Lombard nobleman and rebel, who persuaded them to return with more warriors to help throw off the Byzantine rule, which they did.",
+      "top_tokens": [
+        {
+          "idx": 143,
+          "text": " back",
+          "weight": 0.17932766675949097,
+          "category": "other"
+        },
+        {
+          "idx": 207,
+          "text": " throw",
+          "weight": 0.15619197487831116,
+          "category": "other"
+        },
+        {
+          "idx": 13,
+          "text": " Southern",
+          "weight": 0.13194607198238373,
+          "category": "other"
+        },
+        {
+          "idx": 10,
+          "text": " footh",
+          "weight": 0.09869369119405746,
+          "category": "other"
+        },
+        {
+          "idx": 18,
+          "text": "zz",
+          "weight": 0.0794425681233406,
+          "category": "other"
+        },
+        {
+          "idx": 208,
+          "text": " off",
+          "weight": 0.030458413064479828,
+          "category": "other"
+        },
+        {
+          "idx": 97,
+          "text": " Sar",
+          "weight": 0.027689993381500244,
+          "category": "other"
+        },
+        {
+          "idx": 64,
+          "text": " latest",
+          "weight": 0.025679515674710274,
+          "category": "other"
+        }
+      ],
+      "mass": {
+        "queried_slot_name": 0.00017909138114191592,
+        "queried_answer_code": 0.00010973711323458701,
+        "other_slot_name": 0.0013628776650875807,
+        "other_answer_code": 0.00011122168507426977,
+        "other_tokens": 0.9982370721554616
+      }
+    },
+    {
+      "doc": 2,
+      "query_slot": "alpha",
+      "question": "Tell me: which reference code appears in record note alpha? Answer:",
+      "text_tail": "face of the land! Archival note alpha lists its reference code as island. This land! These words were very meaningful for the Archival note beta lists its reference code as hotel. Polish citizens who understood them as the incentive for the democratic changes.",
+      "top_tokens": [
+        {
+          "idx": 48,
+          "text": " than",
+          "weight": 0.3258834779262543,
+          "category": "other"
+        },
+        {
+          "idx": 49,
+          "text": " a",
+          "weight": 0.1890122890472412,
+          "category": "other"
+        },
+        {
+          "idx": 33,
+          "text": "-",
+          "weight": 0.1870189607143402,
+          "category": "other"
+        },
+        {
+          "idx": 32,
+          "text": " anti",
+          "weight": 0.08079862594604492,
+          "category": "other"
+        },
+        {
+          "idx": 114,
+          "text": " very",
+          "weight": 0.0758638083934784,
+          "category": "other"
+        },
+        {
+          "idx": 50,
+          "text": " year",
+          "weight": 0.038836121559143066,
+          "category": "other"
+        },
+        {
+          "idx": 36,
+          "text": " ferv",
+          "weight": 0.015896428376436234,
+          "category": "other"
+        },
+        {
+          "idx": 38,
+          "text": " there",
+          "weight": 0.015254518948495388,
+          "category": "other"
+        }
+      ],
+      "mass": {
+        "queried_slot_name": 8.295529551105574e-05,
+        "queried_answer_code": 0.0009118571178987622,
+        "other_slot_name": 0.0004528402059804648,
+        "other_answer_code": 3.3423618788219756e-06,
+        "other_tokens": 0.9985490050187309
+      }
+    }
+  ],
+  "matched_accuracy": 0.0703125,
+  "matched_all_k_correct": 0.0078125,
+  "oracle_answer_accuracy": 0.046875,
+  "oracle_answer_all_k_correct": 0.0,
+  "oracle_slot_accuracy": 0.0703125,
+  "oracle_slot_all_k_correct": 0.0078125,
+  "dominance": "mass_split",
+  "verdict": "MIXED (mass split and/or oracle 20-50%; selection and capacity both bind)",
+  "interpretation": {
+    "slot_mean": 0.0009366859633352931,
+    "code_mean": 0.00033526674454997796,
+    "oracle_answer": 0.046875,
+    "bands": "slot_dominant iff slot>=2*code and diff>=0.10; answer_dominant iff code>=2*slot and diff>=0.10; LABEL CAPTURE iff slot_dominant and oracle>=50%; RECEIVER WALL iff answer_dominant and oracle<20%; else MIXED"
+  },
+  "wall_seconds": 883.1008204610553
+}

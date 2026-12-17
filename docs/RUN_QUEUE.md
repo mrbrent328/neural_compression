@@ -275,6 +275,20 @@ All-k-correct = 0.0 everywhere; k=2's 40.2% is single-slot extraction only.
 Locked Q13 collapse-at-k=2 band → one attention-pooled packet = one fact;
 multi-fact needs multiple packets or another query mechanism. Artifacts: `runs/E65/`.
 
+## 23. E68 diagnostic: where does query-conditioned pooling look? — ✅ RAN 2026-12-17: MIXED
+
+E67 k=2 attention mass on 256 held-out episodes: queried slot-name 0.094%,
+queried answer-code 0.034%, other slot-name 0.069%, other answer-code 0.030%,
+all other tokens **99.77%** (entropy 2.358, max weight 0.396). E64 single
+reference: paired 99.22%, answer-code mass **94.68%** (entropy 0.212).
+Oracle arms same E67 adapters: matched 7.03%, oracle answer-code 4.69%,
+oracle slot-name 7.03%; all-2 0.78% / 0.0% / 0.78%. Locked Q16 verdict
+**MIXED** (mass split; oracle answer <20%): attention ignores both fact
+spans and even forced answer pooling fails with E67 adapters; both selection
+and capacity/adapters bind. k=4 and frozen-q_proj retrain omitted (not
+cheap; no checkpoints). E64 retrain init-order fix noted in README/ledger.
+Artifacts: `runs/E68/`.
+
 ## 22. E67 query-conditioned pooling (ask first, then write the packet) — ✅ RAN 2026-12-17: FAIL both k
 
 k=2 matched 7.03% per-needle, mismatched 5.08%, all-k 0.78%; k=4 matched

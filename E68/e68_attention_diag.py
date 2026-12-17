@@ -456,8 +456,11 @@ def run_e64_reference(a) -> dict:
         harness.ctx["enabled"] = False
         return out.logits[:, -1, :][:, cand_ids]
 
+    # Match E64's init order: pool is created before the adapter seed reset,
+    # so the sender/receiver adapters receive the exact same seed-5901 draws.
     torch.manual_seed(a.seed_e64)
     pool = E64.AttentionPool(sender_dim)
+    torch.manual_seed(a.seed_e64)
     sender_adapter = E56.SenderAdapter(sender_dim, a.packet_width, 512)
     receiver_adapter = E56.ReceiverAdapter(a.packet_width, rmodel.config.hidden_size)
     opt = torch.optim.AdamW(
