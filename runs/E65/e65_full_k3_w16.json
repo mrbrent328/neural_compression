@@ -1,0 +1,55 @@
+{
+  "experiment": "E65 multi-needle packet capacity (Q13)",
+  "smoke": false,
+  "config": {
+    "k": 3,
+    "packet_width": 16,
+    "wire_bytes": 20,
+    "seed": 6501,
+    "train_docs": 384,
+    "test_docs": 128,
+    "epochs": 12,
+    "chance": 0.0625,
+    "sender_model": "/tmp/opencode/hf/smollm2-135m",
+    "receiver_model": "/tmp/opencode/hf/qwen2.5-0.5b"
+  },
+  "arms_accuracy": {
+    "paired": 0.2708333333333333,
+    "shuffled": 0.049479166666666664,
+    "random": 0.06770833333333333,
+    "zero": 0.059895833333333336,
+    "text_full": 0.8229166666666666,
+    "text_trunc30": 0.171875,
+    "no_context": 0.08333333333333333
+  },
+  "per_needle_accuracy": 0.2708333333333333,
+  "all_k_correct_rate": 0.0,
+  "per_position_paired": {
+    "beginning": {
+      "n": 136,
+      "acc": 0.2647058823529412
+    },
+    "middle": {
+      "n": 125,
+      "acc": 0.264
+    },
+    "end": {
+      "n": 123,
+      "acc": 0.2845528455284553
+    }
+  },
+  "interpretation": {
+    "verdict_this_k": "collapse at this k (<50%)",
+    "controls": {
+      "shuffled": 0.049479166666666664,
+      "random": 0.06770833333333333,
+      "zero": 0.059895833333333336,
+      "no_context": 0.08333333333333333
+    },
+    "text_full": 0.8229166666666666,
+    "text_trunc30": 0.171875,
+    "bands": ">=90% capacity-not-limiting; graceful degradation = knee; collapse at k=2 = one packet one fact (see ledger Q13)"
+  },
+  "wall_seconds": 1749.9860100249061,
+  "status": "multi-needle capacity test (pre-registered bands in ledger)"
+}

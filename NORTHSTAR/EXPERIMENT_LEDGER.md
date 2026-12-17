@@ -224,10 +224,12 @@ Never upgrade a claim's status based only on code being written.
 - **Status:** COMPLETED — split verdict vs locked Q12 bands. Single rand/rand 98.4% POSITION-INVARIANT (beg 100%/mid 98.0%/end 97.0%); single tail->rand transfer 97.7% POSITION-INVARIANT (100%/94.1%/100%) — E63 pooling already position-invariant zero-shot. Chunked rand/rand 5.5% ARTIFACT band (6.8%/2.0%/9.1%): chunking+sum breaks extraction at random positions despite E63 chunked-tail 100%. Production design = single attention-pooled packet (20B), not chunked
 - **Artifacts:** runs/E64/e64_full_*.json
 
-### Q13/E65 multi-needle packet capacity — PRE-REGISTERED 2026-12-16 (before runs)
+### Q13/E65 multi-needle packet capacity — COMPLETED 2026-12-16 (bands locked pre-run)
 - **Question:** one 20B attention-pooled packet carries k needle facts (k=2,3,4,6; slot-labeled facts at randomized positions, per-fact questions, same packet). Per-needle accuracy vs k + all-k-correct rate. Secondary: w32 (36B) at k=6 to separate packet size from pooling.
 - **Verdict (locked):** per-needle ≥90% at k=4 → packet carries multiple facts, capacity not near-term limit; graceful degradation (≥90% at k=2 falling through k=3-4) → report knee; collapse at k=2 (<50% or ≈controls) → one packet = one fact, design narrows. Controls shuffled/random/zero/no_ctx/text_full per k.
-- **Runs:** (pending) E65 k=2,3,4,6 @w16 + k=6 @w32 — runs/E65/
+- **Result:** COLLAPSE band at every k. Per-needle paired: k=2 40.2% (controls 5.1–7.4%, text_full 93.0%), k=3 27.1% (controls 5.0–8.3%, full 82.3%), k=4 7.2% (controls 6.1–7.8%, full 68.0%), k=6 13.9% (controls 5.3–6.8%, full 60.3%); k=6 @w32 6.8% (controls 5.6–6.8%, full 60.3%). **all-k-correct rate = 0.0 at every arm** — even k=2's above-control 40.2% is single-slot extraction (one fact per packet), not multi-fact. Per-needle position flat (k=2 beg 33.3%/mid 40.5%/end 45.2%). Packet-size sweep at k=6 (20B→36B) shows no rescue.
+- **Interpretation:** one attention-pooled 20B packet carries ONE fact; multi-fact docs need multiple packets or different query mechanism. Design story narrows accordingly.
+- **Artifacts:** runs/E65/e65_full_k{2,3,4,6}_w16.json, e65_full_k6_w32.json
 
 ### PS-LM tiny matched pilot (2026-12-11)
 - **Status:** INCONCLUSIVE — 20M tok × 3 modes × 2 seeds on corpus.txt: latent−lowrank −0.024/+0.077 by seed (mean +0.027). Seed noise + 100-epoch repetition; diverse-data run still required. Checkpoints local-only.

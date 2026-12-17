@@ -267,6 +267,14 @@ pooling is genuinely content-based; chunking (per-chunk pooling + sum)
 is the failure mode. Production design: single pooled packet.
 Artifacts: `runs/E64/`.
 
+## 20. E65 multi-needle packet capacity — ✅ RAN 2026-12-16: COLLAPSE (one packet = one fact)
+
+Per-needle paired vs k (20B, w16): k=2 40.2%, k=3 27.1%, k=4 7.2%, k=6 13.9%;
+k=6 @36B 6.8%. Controls ≤8.3%; text_full 93.0/82.3/68.0/60.3/60.3%.
+All-k-correct = 0.0 everywhere; k=2's 40.2% is single-slot extraction only.
+Locked Q13 collapse-at-k=2 band → one attention-pooled packet = one fact;
+multi-fact needs multiple packets or another query mechanism. Artifacts: `runs/E65/`.
+
 ## 11. E58 document packet QA — ✅ RAN 2026-12-11: FAIL (task flaw, not packet evidence)
 
 Paired 65.6% ≈ shuffled 64.1% ≈ text_full 64.1% ≈ no_context 58.6%
