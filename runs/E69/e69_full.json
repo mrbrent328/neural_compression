@@ -1,0 +1,481 @@
+{
+  "experiment": "E69 packet adapter demo (Q17)",
+  "smoke": false,
+  "config": {
+    "seed": 5901,
+    "train_docs": 384,
+    "test_docs": 128,
+    "train_per_code": 24,
+    "test_per_code": 8,
+    "epochs": 20,
+    "batch": 16,
+    "packet_width": 16,
+    "chance": 0.0625,
+    "sender_model": "/tmp/opencode/hf/smollm2-135m",
+    "receiver_model": "/tmp/opencode/hf/qwen2.5-0.5b",
+    "pooling": "E64 single learned-query attention pooling + E66 per-token LayerNorm fix; query init std 0.5",
+    "protocol": "E64 single-needle randomized position; NCHUNKS=1",
+    "host": "AetalD",
+    "torch_threads": 6,
+    "timing_repeats": 3,
+    "reuse_questions": [
+      "Tell me: which reference code labels this passage? Answer:",
+      "Which reference code is assigned to this passage? Answer:",
+      "Please provide the reference code that tags this passage. Answer:",
+      "Identify the reference code attached to this passage. Answer:",
+      "State the reference code associated with this passage. Answer:"
+    ],
+    "token_cut_definition": "mean unpadded receiver prompt tokens text_full / packet (standard Q_TEST)",
+    "reuse_accuracy_definition": "mean accuracy over 5 held-out question phrasings with same disk-loaded packets"
+  },
+  "loss_history": [
+    2.852537155151367,
+    2.9514245986938477,
+    0.9695867896080017,
+    0.0051784212701022625,
+    0.0006287919823080301,
+    0.005451818462461233,
+    0.00055120256729424,
+    0.00018297771748621017,
+    0.00010432932322146371,
+    9.21701721381396e-05,
+    8.20612403913401e-05,
+    8.338941552210599e-05,
+    0.00011089479085057974,
+    6.604578084079549e-05,
+    6.013067104504444e-05,
+    5.1973034715047106e-05,
+    5.5071894166758284e-05,
+    4.3614352762233466e-05,
+    3.7631769373547286e-05,
+    4.504411481320858e-05
+  ],
+  "arms_accuracy": {
+    "text_full": 0.9765625,
+    "packet": 0.9921875,
+    "packet_reuse": 0.9921875,
+    "shuffled": 0.046875,
+    "zero": 0.0625,
+    "no_context": 0.0625
+  },
+  "reuse_accuracy_per_phrasing": {
+    "Tell me: which reference code labels this passage? Answer:": 0.9921875,
+    "Which reference code is assigned to this passage? Answer:": 0.9921875,
+    "Please provide the reference code that tags this passage. Answer:": 0.9921875,
+    "Identify the reference code attached to this passage. Answer:": 0.9921875,
+    "State the reference code associated with this passage. Answer:": 0.9921875
+  },
+  "controls": {
+    "shuffled": 0.046875,
+    "zero": 0.0625
+  },
+  "control_max": 0.0625,
+  "control_above_chance_threshold": 0.15,
+  "token_cut": 16.171223958333332,
+  "receiver_input_tokens": {
+    "text_full": {
+      "n": 128,
+      "total_unpadded": 24839,
+      "mean_unpadded": 194.0546875,
+      "min_unpadded": 92,
+      "max_unpadded": 455,
+      "padded_total": 44432
+    },
+    "packet": {
+      "n": 128,
+      "total_unpadded": 1536,
+      "mean_unpadded": 12.0,
+      "min_unpadded": 12,
+      "max_unpadded": 12,
+      "padded_total": 1536
+    },
+    "packet_reuse_total": {
+      "n_prompts": 640,
+      "total_unpadded": 7424,
+      "mean_unpadded": 11.6,
+      "padded_total": 7424
+    },
+    "packet_reuse_per_question": {
+      "Tell me: which reference code labels this passage? Answer:": {
+        "n": 128,
+        "total_unpadded": 1536,
+        "mean_unpadded": 12.0,
+        "min_unpadded": 12,
+        "max_unpadded": 12,
+        "padded_total": 1536
+      },
+      "Which reference code is assigned to this passage? Answer:": {
+        "n": 128,
+        "total_unpadded": 1408,
+        "mean_unpadded": 11.0,
+        "min_unpadded": 11,
+        "max_unpadded": 11,
+        "padded_total": 1408
+      },
+      "Please provide the reference code that tags this passage. Answer:": {
+        "n": 128,
+        "total_unpadded": 1536,
+        "mean_unpadded": 12.0,
+        "min_unpadded": 12,
+        "max_unpadded": 12,
+        "padded_total": 1536
+      },
+      "Identify the reference code attached to this passage. Answer:": {
+        "n": 128,
+        "total_unpadded": 1536,
+        "mean_unpadded": 12.0,
+        "min_unpadded": 12,
+        "max_unpadded": 12,
+        "padded_total": 1536
+      },
+      "State the reference code associated with this passage. Answer:": {
+        "n": 128,
+        "total_unpadded": 1408,
+        "mean_unpadded": 11.0,
+        "min_unpadded": 11,
+        "max_unpadded": 11,
+        "padded_total": 1408
+      }
+    }
+  },
+  "prefill_time": {
+    "text_full": {
+      "samples_s": [
+        132.0465611339314,
+        131.58478209597524,
+        131.79231246106792
+      ],
+      "median_s": 131.79231246106792,
+      "per_doc_ms": 1029.6274411020931
+    },
+    "packet": {
+      "samples_s": [
+        5.7575304239289835,
+        5.771166919032112,
+        5.774808574933559
+      ],
+      "median_s": 5.771166919032112,
+      "per_doc_ms": 45.08724155493837
+    },
+    "packet_reuse": {
+      "per_question": {
+        "Tell me: which reference code labels this passage? Answer:": {
+          "samples_s": [
+            5.500427947030403,
+            5.383374545024708,
+            5.377671775990166
+          ],
+          "median_s": 5.383374545024708,
+          "per_doc_ms": 42.05761363300553
+        },
+        "Which reference code is assigned to this passage? Answer:": {
+          "samples_s": [
+            5.081570878974162,
+            5.094755682977848,
+            5.095937099074945
+          ],
+          "median_s": 5.094755682977848,
+          "per_doc_ms": 39.802778773264436
+        },
+        "Please provide the reference code that tags this passage. Answer:": {
+          "samples_s": [
+            5.397633197018877,
+            5.399036344024353,
+            5.39845872099977
+          ],
+          "median_s": 5.39845872099977,
+          "per_doc_ms": 42.1754587578107
+        },
+        "Identify the reference code attached to this passage. Answer:": {
+          "samples_s": [
+            5.402218783972785,
+            5.400432790047489,
+            5.392606067005545
+          ],
+          "median_s": 5.400432790047489,
+          "per_doc_ms": 42.19088117224601
+        },
+        "State the reference code associated with this passage. Answer:": {
+          "samples_s": [
+            5.086470871930942,
+            5.115358976996504,
+            5.112823080969974
+          ],
+          "median_s": 5.112823080969974,
+          "per_doc_ms": 39.943930320077925
+        }
+      },
+      "total_five_phrasing_median_s": 26.38984482001979,
+      "per_doc_5phrasing_ms": 206.1706626564046
+    },
+    "host": "AetalD",
+    "device": "cpu",
+    "boundary": "receiver prompt tokenization + frozen receiver forward + injection hook to candidate logits; batch 16; 1 warmup + repeats; injection vectors precomputed"
+  },
+  "packet_construction_sender": {
+    "samples_s": [
+      0.07940867496654391,
+      0.07836915296502411,
+      0.07610303605906665
+    ],
+    "median_s": 0.07836915296502411,
+    "per_doc_ms": 0.6122590075392509,
+    "boundary": "pool + sender_adapter + quantize on captured sender hiddens; excludes frozen SmolLM2 forward and disk write"
+  },
+  "packet_reuse_sender_calls": 0,
+  "packet_reuse_sender_seconds": 0.0,
+  "packet_disk": {
+    "packet_width": 16,
+    "bytes_per_packet_payload": 20,
+    "payload_format": "int8 payload (packet_width) + little-endian fp32 scale (4)",
+    "n_packets": 128,
+    "combined_file": "runs/E69/packets_test.bin",
+    "combined_disk": {
+      "logical_bytes": 2560,
+      "fs_block_bytes": 4096
+    },
+    "example_file": "runs/E69/packet_000.bin",
+    "example_disk": {
+      "logical_bytes": 20,
+      "fs_block_bytes": 4096
+    },
+    "roundtrip_max_abs_error": 0.0
+  },
+  "attention_check": {
+    "answer_code_mass": {
+      "n": 128,
+      "mean": 0.9843856209004116,
+      "std": 0.09324280122970635,
+      "min": 0.0008347159600816667,
+      "max": 1.0
+    },
+    "entropy": {
+      "n": 128,
+      "mean": 0.035952144216496604,
+      "std": 0.10631967735394166,
+      "min": 3.9453545985779215e-10,
+      "max": 0.6934742331504822
+    },
+    "max_weight": {
+      "n": 128,
+      "mean": 0.9891544384881854,
+      "std": 0.04692180904244282,
+      "min": 0.6112433671951294,
+      "max": 1.0
+    },
+    "max_sum_error": 2.384185791015625e-07,
+    "code_span_len_min": 1,
+    "code_span_len_max": 2,
+    "pooled_abs_mean": {
+      "n": 128,
+      "mean": 0.46767888590693474,
+      "std": 0.018896854261652652,
+      "min": 0.39774957299232483,
+      "max": 0.5192895531654358
+    }
+  },
+  "examples": [
+    {
+      "doc": 0,
+      "query_slot": null,
+      "fact": "Archival tag for this passage: beacon.",
+      "code": "beacon",
+      "pos_frac": 0.5,
+      "text_tail": "d War II changed the demographics of the city, and to this day there is much less ethnic diversity than in the previous 300 years of Warsaw's history. Most of the modern day population growth is based on internal migration and urbanisation.",
+      "top_tokens": [
+        {
+          "idx": 110,
+          "text": " beacon",
+          "weight": 0.999950647354126,
+          "category": "answer_code"
+        },
+        {
+          "idx": 39,
+          "text": " Russian",
+          "weight": 1.8473161617293954e-05,
+          "category": "other"
+        },
+        {
+          "idx": 151,
+          "text": " mother",
+          "weight": 1.1849055226775818e-05,
+          "category": "other"
+        },
+        {
+          "idx": 172,
+          "text": " ethnic",
+          "weight": 5.348264949134318e-06,
+          "category": "other"
+        },
+        {
+          "idx": 16,
+          "text": " foreign",
+          "weight": 3.7004469959356356e-06,
+          "category": "other"
+        },
+        {
+          "idx": 152,
+          "text": " tongue",
+          "weight": 2.6077045731653925e-06,
+          "category": "other"
+        },
+        {
+          "idx": 103,
+          "text": " Arch",
+          "weight": 1.4004117474542e-06,
+          "category": "other"
+        },
+        {
+          "idx": 88,
+          "text": " more",
+          "weight": 8.040461807468091e-07,
+          "category": "other"
+        }
+      ],
+      "answer_code_mass": 0.999950647354126
+    },
+    {
+      "doc": 1,
+      "query_slot": null,
+      "fact": "Archival tag for this passage: delta.",
+      "code": "delta",
+      "pos_frac": 1.0,
+      "text_tail": "total tackles, a sack, and a forced fumble. Linebacker Luke Kuechly had 11 total tackles, while Thomas Davis had seven, despite playing just two weeks after breaking his right arm in the NFC title game. Archival tag for this passage: delta.",
+      "top_tokens": [
+        {
+          "idx": 311,
+          "text": " delta",
+          "weight": 1.0,
+          "category": "answer_code"
+        },
+        {
+          "idx": 310,
+          "text": ":",
+          "weight": 6.085189241389344e-09,
+          "category": "other"
+        },
+        {
+          "idx": 80,
+          "text": " solo",
+          "weight": 5.724263729689483e-09,
+          "category": "other"
+        },
+        {
+          "idx": 304,
+          "text": " Arch",
+          "weight": 4.131652797667584e-09,
+          "category": "other"
+        },
+        {
+          "idx": 309,
+          "text": " passage",
+          "weight": 1.3320962111151857e-09,
+          "category": "other"
+        },
+        {
+          "idx": 84,
+          "text": "\u00bd",
+          "weight": 8.962054431904676e-10,
+          "category": "other"
+        },
+        {
+          "idx": 295,
+          "text": " right",
+          "weight": 7.295193338308081e-10,
+          "category": "other"
+        },
+        {
+          "idx": 11,
+          "text": "3",
+          "weight": 3.1367977659790824e-10,
+          "category": "other"
+        }
+      ],
+      "answer_code_mass": 1.0
+    },
+    {
+      "doc": 2,
+      "query_slot": null,
+      "fact": "Archival tag for this passage: timber.",
+      "code": "timber",
+      "pos_frac": 0.5,
+      "text_tail": "arolina on the 50-yard line. A 16-yard reception by Devin Funchess and a 12-yard run by Stewart then set up Gano's 39-yard field goal, cutting the Panthers deficit to one score at 16\u201310. The next three drives of the game would end in punts.",
+      "top_tokens": [
+        {
+          "idx": 67,
+          "text": " timber",
+          "weight": 0.9931100606918335,
+          "category": "answer_code"
+        },
+        {
+          "idx": 69,
+          "text": " it",
+          "weight": 0.005629128310829401,
+          "category": "other"
+        },
+        {
+          "idx": 144,
+          "text": " p",
+          "weight": 0.0007225996814668179,
+          "category": "other"
+        },
+        {
+          "idx": 70,
+          "text": " for",
+          "weight": 0.00016376550775021315,
+          "category": "other"
+        },
+        {
+          "idx": 59,
+          "text": " recovered",
+          "weight": 9.435776155442e-05,
+          "category": "other"
+        },
+        {
+          "idx": 60,
+          "text": " Arch",
+          "weight": 8.05473027867265e-05,
+          "category": "other"
+        },
+        {
+          "idx": 145,
+          "text": "unt",
+          "weight": 3.542326157912612e-05,
+          "category": "other"
+        },
+        {
+          "idx": 65,
+          "text": " passage",
+          "weight": 2.9608054319396615e-05,
+          "category": "other"
+        }
+      ],
+      "answer_code_mass": 0.9931100606918335
+    }
+  ],
+  "hook_check": {
+    "packet_abs": 2.1796069145202637,
+    "packet_gap_neighbor_mean": 2.8391215801239014,
+    "packet_gap_neighbor_min": 0.09919343143701553,
+    "packet_gap_fraction_of_abs": 1.302584223425809,
+    "sender_adapter_raw_output_abs": 2.202430486679077,
+    "receiver_adapter_injection_abs": 1.5191153287887573,
+    "injection_moves_logits_packet_mean_abs": 4.512477397918701,
+    "injection_moves_logits_shuffled_mean_abs": 4.476340293884277,
+    "injection_moves_logits_zero_mean_abs": 2.646073341369629
+  },
+  "scale_log": {
+    "hidden_token0_max_abs_raw": 19971.37890625,
+    "hidden_other_max_abs_raw": 143.11082458496094,
+    "hidden_ln_max_abs": 23.852571487426758
+  },
+  "interpretation": {
+    "packet_vs_text_full_ratio": 1.016,
+    "reuse_minus_packet": 0.0,
+    "locked_bands": "SUPPORTED iff packet>=0.90*text_full AND token_cut>=10x AND reuse>=packet-0.05 AND controls<0.15 AND hooks live; FAIL iff packet<0.50 OR controls>=0.15; else PARTIAL",
+    "verdict": "SUPPORTED (packet >=90% text_full, receiver tokens cut >=10x, reuse within 5pts)"
+  },
+  "verdict": "SUPPORTED (packet >=90% text_full, receiver tokens cut >=10x, reuse within 5pts)",
+  "wall_seconds": 1608.479750550934,
+  "status": "packet adapter demo (pre-registered Q17 bands)"
+}

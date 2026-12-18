@@ -275,6 +275,28 @@ All-k-correct = 0.0 everywhere; k=2's 40.2% is single-slot extraction only.
 Locked Q13 collapse-at-k=2 band → one attention-pooled packet = one fact;
 multi-fact needs multiple packets or another query mechanism. Artifacts: `runs/E65/`.
 
+## 24. E69 packet adapter demo (single needle, reuse + prefill/token claims) — ✅ RAN 2026-12-17: SUPPORTED
+
+Locked Q17 verdict **SUPPORTED** (1 seed, 128 held-out docs, chance 6.25%):
+text_full **97.66%** (125/128), packet **99.22%** (127/128; 101.6% of
+text_full), packet_reuse **99.22%** on all 5 held-out question phrasings
+(zero sender re-runs), shuffled 4.69%, zero 6.25%, no_context 6.25%.
+Receiver input tokens cut **16.17x** (text_full mean 194.05 vs packet 12.00
+tokens/doc; reuse 11.6/prompt, 58 tokens/doc for 5 questions). Receiver
+prefill on AetalD CPU-only (batch16, 1 warmup + 3 repeats median):
+text_full **131.79 s** (1029.6 ms/doc) vs packet **5.77 s** (45.09 ms/doc,
+**22.84x** faster) vs reuse 5 phrasings **26.39 s** total; sender packet
+construction 0.0784 s (0.612 ms/doc from captured hiddens; excludes sender
+forward). Packet on disk **20 B/packet** (int8 16B + fp32 scale 4B): 128
+packets = **2,560 B** payload; disk round-trip max error 0.0, all evals
+from disk-loaded packets. Attention answer-code mass 98.44% (entropy 0.036,
+max weight 0.989); hook live (packet abs 2.18, neighbor gap 2.84 mean/0.099
+min, injection moves logits 4.51 vs no injection). LayerNorm fix: token-0
+hidden max 19,971 -> LN max 23.85. Caveats: single seed/task; packet
+127/128 slightly > text_full 125/128 at n=128; win is prefill/tokens/memory
+and reuse; decode/generation speed expected unchanged (not benchmarked).
+Artifacts: `runs/E69/` (JSON, packet binaries, adapters checkpoint).
+
 ## 23. E68 diagnostic: where does query-conditioned pooling look? — ✅ RAN 2026-12-17: MIXED
 
 E67 k=2 attention mass on 256 held-out episodes: queried slot-name 0.094%,
