@@ -180,3 +180,35 @@ with fp32 3B receiver; VRAM peak is N/A on this host (report host RSS peak).
 Real SQuAD answers are free-form spans; exact match/token F1 include wording
 mismatches, not just semantic correctness. No threshold shopping: report the
 locked band and unfavorable results honestly.
+
+## Smoke plumbing & scale log (not evidence; 2026-12-17)
+
+Ran `--smoke` (8 train / 4 test docs, 1 epoch = 1 step, timing repeats=1)
+on `AetalD` (CPU-only, no CUDA, torch_threads=6). Model: frozen
+`Qwen/Qwen2.5-3B-Instruct` fp32, 12.34 GB params, peak process RSS
+**18.93 GB**; VRAM peak N/A (no CUDA device). Sender LN fix: raw token-0
+hidden max **19,614.74** vs other 145.36 -> LN max 23.85; pooled abs 0.2165.
+
+- Data smoke: train/test context words mean 134.0/114.2; RAG train chunks 31
+  (mean 34.6 words), test top-chunk mean 40.0 words, answer-containment 1.00.
+  Receiver prompt tokens: text_full mean **192.00**, packet mean **37.50**
+  -> smoke token cut **5.12x**, rag mean 96.75.
+- Training: 1 step, loss 4.3446 (expected noise at 1 step; not evidence).
+- Attention check: answer-span mass mean **2.98%** (spans 2-10 tokens,
+  entropy 4.902, max weight 0.025, weight-sum error 0.0) — at 1 step
+  untrained pooling attends broadly; full run reports trained held-out mass.
+- Packet disk: 4 packets = **80 B** (`packets_test.bin`, 20 B/packet),
+  standalone `packet_000.bin` 20 B; disk round-trip max abs error **0.0**.
+- Hook live: packet abs 0.331, neighbor gap mean 0.0279 (8.4% of abs, min
+  0.0263), sender adapter raw output abs 0.331, receiver adapter injection
+  abs 0.0371; injection moves last-token logits mean-abs **2.684** packet /
+  **2.683** shuffled / **2.501** zero vs no injection (not allclose).
+- Smoke arms (1 step, not evidence): text_full 4/4 EM, rag_chunk 4/4 EM,
+  packet 0/4, shuffled/zero/no_context 0/4 (chance floor on 4 docs sample).
+- Smoke prefill median (4 docs, one batch): text_full 13.67 s, packet 3.49 s,
+  rag_chunk 7.22 s, no_context 3.61 s; total wall 181 s.
+- Timing implementation note: prefill computes frozen base-model forward
+  with injection hook + `lm_head` only on the last token (identical last-token
+  logits; avoids wasted full-vocab lm_head over every prompt position).
+- Full run: locked protocol above (256 train/64 test, 6 epochs, batch 8,
+  seed 7001, timing repeats=3); smoke is plumbing only.
