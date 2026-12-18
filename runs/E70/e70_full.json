@@ -1,0 +1,5438 @@
+{
+  "experiment": "E70 packet adapter on real SQuAD + frozen Qwen2.5-3B-Instruct receiver (Q18)",
+  "smoke": false,
+  "config": {
+    "seed": 7001,
+    "train_docs": 256,
+    "test_docs": 64,
+    "epochs": 6,
+    "batch": 8,
+    "lr": 0.002,
+    "steps": 192,
+    "packet_width": 16,
+    "sender_model": "/tmp/opencode/hf/smollm2-135m",
+    "receiver_model": "/tmp/opencode/hf/qwen2.5-3b-instruct",
+    "receiver_dtype": "float32",
+    "host": "AetalD",
+    "cpu_only": true,
+    "torch_threads": 6,
+    "pooling": "E69 LayerNormAttentionPool (single learned query; E66 per-token LayerNorm fix; query init std 0.5)",
+    "prompt_system": "Answer with only the answer span.",
+    "generation": "greedy, max_new_tokens=12, stop EOS, truncate first newline, strip",
+    "timing_repeats": 3,
+    "packet_reuse": "SKIPPED: SQuAD v1.1 provides no paraphrase questions for the same answer span",
+    "data_selection": "rajpurkar/squad train/validation streaming; first qualifying question per unique context; 80-220 context words; valid <=8-word gold answer at answer_start; test contexts disjoint from train; all gold answers scored; training target first valid answer",
+    "rag_method": "sentence split, greedy pack <=48-word chunks, BM25 k1=1.5 b=0.75 IDF over train chunks, retrieve top 1 chunk from doc's own context (ties earliest)",
+    "token_cut_definition": "mean unpadded receiver prompt tokens text_full / packet (chat template included)",
+    "answer_accuracy_primary": "SQuAD normalized exact match (EM); token F1 secondary"
+  },
+  "dataset": {
+    "train_ids": [
+      "5733be284776f41900661182",
+      "5733bf84d058e614000b61be",
+      "5733bed24776f41900661188",
+      "5733a6424776f41900660f51",
+      "5733a70c4776f41900660f64",
+      "5733a7bd4776f41900660f6b",
+      "5733ac31d058e614000b5ff3",
+      "5733ad384776f41900660fec",
+      "5733ae924776f41900661014",
+      "5733afd3d058e614000b6045",
+      "5733b0fb4776f41900661041",
+      "5733b1da4776f41900661068",
+      "5733b2fe4776f4190066108f",
+      "5733b3d64776f419006610a3",
+      "5733b5344776f419006610dd",
+      "5733b699d058e614000b6118",
+      "5733b7f74776f4190066112d",
+      "57338653d058e614000b5c84",
+      "57338724d058e614000b5c9f",
+      "573387acd058e614000b5cb1",
+      "57338a51d058e614000b5cf0",
+      "5733926d4776f41900660d8e",
+      "573393184776f41900660da6",
+      "573393e1d058e614000b5dc2",
+      "573394c84776f41900660ddd",
+      "5733974d4776f41900660e17",
+      "573398164776f41900660e21",
+      "573398ebd058e614000b5e66",
+      "57339b36d058e614000b5ea3",
+      "57339c184776f41900660ea5",
+      "5733a3cbd058e614000b5f3f",
+      "5733a4c54776f41900660f2d",
+      "5733a55a4776f41900660f3a",
+      "5733adb64776f41900661001",
+      "5733b496d058e614000b60ce",
+      "573382a14776f41900660c2d",
+      "573383494776f41900660c41",
+      "573383e94776f41900660c5a",
+      "5733849bd058e614000b5c56",
+      "573385394776f41900660c7f",
+      "5733c0064776f41900661198",
+      "5733c0e6d058e614000b61d7",
+      "5733c1a94776f419006611a6",
+      "5733c3184776f419006611c2",
+      "5733c4494776f419006611da",
+      "5733ca05d058e614000b6263",
+      "5733cbdad058e614000b628d",
+      "5733ccbe4776f41900661270",
+      "5733cd504776f4190066128e",
+      "56be85543aeaaa14008c9063",
+      "56be86cf3aeaaa14008c9076",
+      "56be88473aeaaa14008c9080",
+      "56be892d3aeaaa14008c908b",
+      "56be8a583aeaaa14008c9094",
+      "56be8d423aeaaa14008c90b2",
+      "56be8e353aeaaa14008c90c6",
+      "56be8fdf3aeaaa14008c90da",
+      "56be90ee3aeaaa14008c90e4",
+      "56be91b23aeaaa14008c90f0",
+      "56be932e3aeaaa14008c90f9",
+      "56be94703aeaaa14008c9102",
+      "56be96653aeaaa14008c9116",
+      "56be973d3aeaaa14008c9120",
+      "56be99b53aeaaa14008c913e",
+      "56be9add3aeaaa14008c9152",
+      "56be9c863aeaaa14008c9166",
+      "56be9d3d3aeaaa14008c9170",
+      "56be9eea3aeaaa14008c9184",
+      "56bea5f23aeaaa14008c91a1",
+      "56bea8463aeaaa14008c91a9",
+      "56bea9043aeaaa14008c91b1",
+      "56beab283aeaaa14008c91cc",
+      "56beabab3aeaaa14008c91db",
+      "56beb50f3aeaaa14008c926f",
+      "56beb67d3aeaaa14008c929a",
+      "56beb9203aeaaa14008c92d1",
+      "56beba293aeaaa14008c92ef",
+      "56bebba63aeaaa14008c930b",
+      "56bec1c53aeaaa14008c936b",
+      "56bec29b3aeaaa14008c937f",
+      "56bec3303aeaaa14008c9391",
+      "56bec3ea3aeaaa14008c939f",
+      "56bec4de3aeaaa14008c93bb",
+      "56bec5d53aeaaa14008c93d9",
+      "56bec6763aeaaa14008c93f4",
+      "56bec7b63aeaaa14008c9422",
+      "56bec8a13aeaaa14008c943f",
+      "56bec94f3aeaaa14008c944f",
+      "56bec9f13aeaaa14008c9467",
+      "56becb8d3aeaaa14008c9495",
+      "56becc903aeaaa14008c949f",
+      "56bed07e3aeaaa14008c94a9",
+      "56bed1243aeaaa14008c94b3",
+      "56bed22d3aeaaa14008c94c1",
+      "56bed2993aeaaa14008c94c9",
+      "56bed32f3aeaaa14008c94cf",
+      "56bed38e3aeaaa14008c94d9",
+      "56bed4c23aeaaa14008c94ed",
+      "5733bd9bd058e614000b6199",
+      "5733d7164776f4190066132e",
+      "5733d7fd4776f41900661342",
+      "5733d858d058e614000b63c7",
+      "5733e9864776f419006614cc",
+      "5733f18ad058e614000b6643",
+      "5733f5d34776f419006615bb",
+      "573408fed058e614000b6835",
+      "573409bed058e614000b6839",
+      "57340a0dd058e614000b6851",
+      "57340bdf4776f419006617a3",
+      "57341184d058e614000b68da",
+      "573414644776f4190066180d",
+      "57341539d058e614000b6906",
+      "573416974776f41900661835",
+      "5734173b4776f4190066184f",
+      "57341835d058e614000b693e",
+      "5734192ad058e614000b6942",
+      "57341b484776f41900661885",
+      "57341c46d058e614000b6954",
+      "57341cf4d058e614000b6964",
+      "57341d964776f419006618b3",
+      "57341fc9d058e614000b6974",
+      "5734205b4776f419006618e7",
+      "573420e34776f419006618ed",
+      "5734215f4776f419006618fb",
+      "573421c4d058e614000b69aa",
+      "573422e44776f41900661927",
+      "573424434776f41900661941",
+      "573424d74776f41900661949",
+      "573425624776f41900661959",
+      "573425f84776f41900661969",
+      "573426864776f4190066197d",
+      "573426e6d058e614000b6a20",
+      "57342785d058e614000b6a2e",
+      "57342802d058e614000b6a40",
+      "5734288c4776f419006619bf",
+      "5734296dd058e614000b6a6e",
+      "5733bdc4d058e614000b61a3",
+      "5733ba844776f41900661146",
+      "57335849d058e614000b5896",
+      "573392e24776f41900660d9c",
+      "5733963c4776f41900660df7",
+      "573344334776f419006607d2",
+      "573350a0d058e614000b5840",
+      "5731eb9bb9d445190005e697",
+      "5733c3c7d058e614000b61ef",
+      "5733c6224776f419006611f4",
+      "5733ce494776f41900661298",
+      "5733cf6a4776f419006612a2",
+      "5733f7b64776f419006615e3",
+      "5733f9c64776f41900661615",
+      "5733fb934776f41900661637",
+      "5733fcd5d058e614000b6717",
+      "57340136d058e614000b6783",
+      "573402a3d058e614000b6797",
+      "573404abd058e614000b67ca",
+      "573406d84776f41900661731",
+      "5734087f4776f4190066174d",
+      "57340aae4776f41900661790",
+      "57340c46d058e614000b6893",
+      "57340e5dd058e614000b68b9",
+      "57340f5bd058e614000b68cd",
+      "573410864776f419006617e5",
+      "5733bc38d058e614000b6187",
+      "5733b31dd058e614000b609f",
+      "5733b4cf4776f419006610ca",
+      "5733b6a2d058e614000b6122",
+      "573016fb947a6a140053d0b4",
+      "57301a6b04bcaa1900d7719f",
+      "57302106a23a5019007fcdf8",
+      "5731c904b9d445190005e551",
+      "5733c4ca4776f419006611e4",
+      "5733c6d84776f41900661208",
+      "5733c81c4776f4190066121c",
+      "5733cb484776f41900661256",
+      "5733cd2bd058e614000b62b3",
+      "5733d178d058e614000b6321",
+      "5733d3334776f419006612e2",
+      "5733d4c24776f41900661304",
+      "5733d5f24776f41900661314",
+      "5733d670d058e614000b6379",
+      "5733d6e64776f41900661328",
+      "5733d88b4776f41900661344",
+      "5733d91e4776f4190066134a",
+      "56cbd2356d243a140015ed66",
+      "56cbd2f96d243a140015ed70",
+      "56cbd4c56d243a140015ed7a",
+      "56cbdbf36d243a140015ed99",
+      "56cbdea66d243a140015edac",
+      "56cbdfbf6d243a140015edb6",
+      "56cbe1996d243a140015edc0",
+      "56cbe2fd6d243a140015edcb",
+      "56cbe5df6d243a140015edd4",
+      "56cbe9436d243a140015eddf",
+      "56cbeb396d243a140015ede8",
+      "56cbedde6d243a140015edf2",
+      "56cbef3a6d243a140015edfc",
+      "56cbf12a6d243a140015ee06",
+      "56cbfcda6d243a140015ee40",
+      "56cbff116d243a140015ee46",
+      "56cc02376d243a140015ee50",
+      "56cc06496d243a140015ee5a",
+      "56cc07886d243a140015ee64",
+      "56cc08eb6d243a140015ee6e",
+      "56cc0d816d243a140015ee78",
+      "56cc12376d243a140015ee92",
+      "56cc13956d243a140015ee9c",
+      "56cc15956d243a140015eea8",
+      "56cf5284aab44d1400b88fca",
+      "56cfe6cf234ae51400d9c03b",
+      "56cfe792234ae51400d9c05b",
+      "56cfe87e234ae51400d9c06d",
+      "56cfe911234ae51400d9c085",
+      "56cfe9df234ae51400d9c0a1",
+      "56cfeaa3234ae51400d9c0b3",
+      "56cfeb52234ae51400d9c0bf",
+      "56cfec4b234ae51400d9c0cd",
+      "56cfed0f234ae51400d9c0db",
+      "56cfed8a234ae51400d9c0e1",
+      "56cfee5d234ae51400d9c0f7",
+      "56cfef3c234ae51400d9c10d",
+      "56cff00f234ae51400d9c113",
+      "56cff256234ae51400d9c145",
+      "56cff2e0234ae51400d9c14b",
+      "56cff49a234ae51400d9c161",
+      "56cff536234ae51400d9c165",
+      "56cff5a8234ae51400d9c173",
+      "56cff6f3234ae51400d9c191",
+      "56cff817234ae51400d9c1a3",
+      "56cff885234ae51400d9c1b3",
+      "56cff905234ae51400d9c1b7",
+      "56cffa2a234ae51400d9c1cf",
+      "56cffb2b234ae51400d9c1e1",
+      "56cffba5234ae51400d9c1f1",
+      "56cffc2b234ae51400d9c1ff",
+      "56cffcf3234ae51400d9c20d",
+      "56cffdaa234ae51400d9c226",
+      "56cc239e6d243a140015eeb7",
+      "56cc27346d243a140015eeba",
+      "56cc306b6d243a140015eec5",
+      "56cc44b76d243a140015eeec",
+      "56cc50756d243a140015eef6",
+      "56cc52186d243a140015ef00",
+      "56cc5e026d243a140015ef3c",
+      "56ccd5bc62d2951400fa64c6",
+      "56ccd9b562d2951400fa64d0",
+      "56ccde7862d2951400fa64d8",
+      "56ccea7f62d2951400fa64e2",
+      "56cceda862d2951400fa64ec",
+      "56ccf96562d2951400fa6506",
+      "56cd480b62d2951400fa650e",
+      "56cd4a5162d2951400fa6516",
+      "56cd58c362d2951400fa6520",
+      "56cd5ccc62d2951400fa6532",
+      "56cd5f5b62d2951400fa654c",
+      "56cd62e262d2951400fa655e",
+      "56cd64e762d2951400fa6569"
+    ],
+    "test_ids": [
+      "56be4db0acb8001400a502ec",
+      "56be4e1facb8001400a502f6",
+      "56be54bdacb8001400a50322",
+      "56be572b3aeaaa14008c9052",
+      "56be59683aeaaa14008c9058",
+      "56beb3a03aeaaa14008c9247",
+      "56beb4343aeaaa14008c925b",
+      "56beb57b3aeaaa14008c9279",
+      "56beb6533aeaaa14008c928d",
+      "56beb90c3aeaaa14008c92c7",
+      "56beba103aeaaa14008c92e5",
+      "56bebad93aeaaa14008c92f9",
+      "56bebbbf3aeaaa14008c9315",
+      "56bebc383aeaaa14008c931f",
+      "56bebcbe3aeaaa14008c9325",
+      "56bebd713aeaaa14008c932f",
+      "56bec0dd3aeaaa14008c9357",
+      "56bec1823aeaaa14008c9361",
+      "56bec3153aeaaa14008c9389",
+      "56bec4343aeaaa14008c93a9",
+      "56bec5233aeaaa14008c93cf",
+      "56bec6573aeaaa14008c93e9",
+      "56bec7353aeaaa14008c940d",
+      "56bec7a63aeaaa14008c9417",
+      "56bec8243aeaaa14008c942b",
+      "56bec8a13aeaaa14008c9435",
+      "56bec9133aeaaa14008c9445",
+      "56bec98e3aeaaa14008c9455",
+      "56bec9e83aeaaa14008c945f",
+      "56beca913aeaaa14008c946d",
+      "56becaf93aeaaa14008c9481",
+      "5733a5f54776f41900660f45",
+      "57337ddc4776f41900660bbb",
+      "57337ea24776f41900660bd0",
+      "57339555d058e614000b5df4",
+      "57339902d058e614000b5e70",
+      "573399b54776f41900660e64",
+      "57339a554776f41900660e74",
+      "57339ad74776f41900660e86",
+      "57339c16d058e614000b5ec5",
+      "57339dd94776f41900660ecc",
+      "57339eb9d058e614000b5ef6",
+      "5733a1854776f41900660f0a",
+      "5733a2a9d058e614000b5f28",
+      "5733a32bd058e614000b5f32",
+      "5733a45d4776f41900660f23",
+      "5733a560d058e614000b5f77",
+      "5733a6ac4776f41900660f58",
+      "573312fcd058e614000b56e6",
+      "573314e3d058e614000b56f0",
+      "57332442d058e614000b5720",
+      "57332562d058e614000b5730",
+      "5733266d4776f41900660712",
+      "57332a734776f41900660726",
+      "57332b66d058e614000b5758",
+      "57332c1e4776f4190066073a",
+      "57332e48d058e614000b5762",
+      "57332f81d058e614000b5776",
+      "573330444776f41900660758",
+      "5733314e4776f4190066076a",
+      "57335c20d058e614000b58f9",
+      "57335ddbd058e614000b592f",
+      "57335fcad058e614000b5970",
+      "573361404776f4190066093c"
+    ],
+    "train_ctx_words_mean": 130.78125,
+    "test_ctx_words_mean": 121.703125,
+    "test_examples": [
+      {
+        "id": "56be4db0acb8001400a502ec",
+        "title": "Super_Bowl_50",
+        "question": "Which NFL team represented the AFC at Super Bowl 50?",
+        "answers": [
+          "Denver Broncos"
+        ],
+        "answer": "Denver Broncos",
+        "context_words": 124,
+        "answer_start": 177
+      },
+      {
+        "id": "56be4e1facb8001400a502f6",
+        "title": "Super_Bowl_50",
+        "question": "Which Carolina Panthers player was named Most Valuable Player?",
+        "answers": [
+          "Cam Newton"
+        ],
+        "answer": "Cam Newton",
+        "context_words": 106,
+        "answer_start": 77
+      },
+      {
+        "id": "56be54bdacb8001400a50322",
+        "title": "Super_Bowl_50",
+        "question": "When were the two finalists for hosting Super Bowl 50 announced?",
+        "answers": [
+          "October 16, 2012",
+          "October 16, 2012,"
+        ],
+        "answer": "October 16, 2012",
+        "context_words": 107,
+        "answer_start": 24
+      },
+      {
+        "id": "56be572b3aeaaa14008c9052",
+        "title": "Super_Bowl_50",
+        "question": "Who coached each Super Bowl 50 participant in their most recent Super Bowl appearance prior to Super Bowl 50?",
+        "answers": [
+          "John Fox",
+          "Fox"
+        ],
+        "answer": "John Fox",
+        "context_words": 120,
+        "answer_start": 636
+      },
+      {
+        "id": "56be59683aeaaa14008c9058",
+        "title": "Super_Bowl_50",
+        "question": "Whic Carolina Panthers running back was waived?",
+        "answers": [
+          "DeAngelo Williams",
+          "Williams"
+        ],
+        "answer": "DeAngelo Williams",
+        "context_words": 149,
+        "answer_start": 38
+      }
+    ]
+  },
+  "loss_history": [
+    2.206404000520706,
+    1.7753983736038208,
+    1.6243191957473755,
+    1.4973474889993668,
+    1.4265814702957869,
+    1.3810642436146736
+  ],
+  "arms": {
+    "text_full": {
+      "n": 64,
+      "em": 0.78125,
+      "f1": 0.8325047348484849,
+      "n_em_correct": 50
+    },
+    "packet": {
+      "n": 64,
+      "em": 0.09375,
+      "f1": 0.16555059523809523,
+      "n_em_correct": 6
+    },
+    "rag_chunk": {
+      "n": 64,
+      "em": 0.71875,
+      "f1": 0.7925662878787879,
+      "n_em_correct": 46
+    },
+    "shuffled": {
+      "n": 64,
+      "em": 0.09375,
+      "f1": 0.173339420995671,
+      "n_em_correct": 6
+    },
+    "zero": {
+      "n": 64,
+      "em": 0.15625,
+      "f1": 0.22349568833943834,
+      "n_em_correct": 10
+    },
+    "no_context": {
+      "n": 64,
+      "em": 0.0,
+      "f1": 0.03433892496392496,
+      "n_em_correct": 0
+    }
+  },
+  "arms_accuracy": {
+    "text_full": 0.78125,
+    "packet": 0.09375,
+    "rag_chunk": 0.71875,
+    "shuffled": 0.09375,
+    "zero": 0.15625,
+    "no_context": 0.0
+  },
+  "arms_f1": {
+    "text_full": 0.8325047348484849,
+    "packet": 0.16555059523809523,
+    "rag_chunk": 0.7925662878787879,
+    "shuffled": 0.173339420995671,
+    "zero": 0.22349568833943834,
+    "no_context": 0.03433892496392496
+  },
+  "predictions": {
+    "text_full": [
+      {
+        "id": "56be4db0acb8001400a502ec",
+        "question": "Which NFL team represented the AFC at Super Bowl 50?",
+        "gold": [
+          "Denver Broncos"
+        ],
+        "pred": "Denver Broncos",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56be4e1facb8001400a502f6",
+        "question": "Which Carolina Panthers player was named Most Valuable Player?",
+        "gold": [
+          "Cam Newton"
+        ],
+        "pred": "Cam Newton",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56be54bdacb8001400a50322",
+        "question": "When were the two finalists for hosting Super Bowl 50 announced?",
+        "gold": [
+          "October 16, 2012",
+          "October 16, 2012,"
+        ],
+        "pred": "October 16, 2012",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56be572b3aeaaa14008c9052",
+        "question": "Who coached each Super Bowl 50 participant in their most recent Super Bowl appearance prior to Super Bowl 50?",
+        "gold": [
+          "John Fox",
+          "Fox"
+        ],
+        "pred": "John Fox",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56be59683aeaaa14008c9058",
+        "question": "Whic Carolina Panthers running back was waived?",
+        "gold": [
+          "DeAngelo Williams",
+          "Williams"
+        ],
+        "pred": "DeAngelo Williams",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56beb3a03aeaaa14008c9247",
+        "question": "How many Pro Bowlers were on the Panthers offense?",
+        "gold": [
+          "six"
+        ],
+        "pred": "6",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb4343aeaaa14008c925b",
+        "question": "How many points did the Panthers defense surrender?",
+        "gold": [
+          "308"
+        ],
+        "pred": "308",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56beb57b3aeaaa14008c9279",
+        "question": "What was Peyton Manning's passer rating for the season?",
+        "gold": [
+          "67.9"
+        ],
+        "pred": "67.9",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56beb6533aeaaa14008c928d",
+        "question": "How many yards did the Broncos' defense give up?",
+        "gold": [
+          "4,530"
+        ],
+        "pred": "4,530",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56beb90c3aeaaa14008c92c7",
+        "question": "When was Manning picked #1 in the NFL Draft?",
+        "gold": [
+          "1998"
+        ],
+        "pred": "1998",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56beba103aeaaa14008c92e5",
+        "question": "Who slipped on the Levi's Stadium turf in week 6 of the 2015 NFL season?",
+        "gold": [
+          "Justin Tucker",
+          "Tucker"
+        ],
+        "pred": "Justin Tucker",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bebad93aeaaa14008c92f9",
+        "question": "Who was designated as the home team in the Super Bowl?",
+        "gold": [
+          "Broncos",
+          "the Broncos"
+        ],
+        "pred": "Broncos",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bebbbf3aeaaa14008c9315",
+        "question": "When did the NFL announce the suspension of using Roman numerals to brand the Super Bowl?",
+        "gold": [
+          "June 4, 2014",
+          "On June 4, 2014",
+          "2014"
+        ],
+        "pred": "On June 4, 2014",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bebc383aeaaa14008c931f",
+        "question": "What color was featured in promotions related to Super Bowl 50?",
+        "gold": [
+          "gold"
+        ],
+        "pred": "gold",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bebcbe3aeaaa14008c9325",
+        "question": "In what venue did the NFL Experience take place?",
+        "gold": [
+          "Moscone Center",
+          "the Moscone Center"
+        ],
+        "pred": "Moscone Center",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bebd713aeaaa14008c932f",
+        "question": "At what university is Bellomy Field located?",
+        "gold": [
+          "Santa Clara University"
+        ],
+        "pred": "Santa Clara University",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec0dd3aeaaa14008c9357",
+        "question": "On what television station could an American viewer watch the game?",
+        "gold": [
+          "CBS"
+        ],
+        "pred": "CBS",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec1823aeaaa14008c9361",
+        "question": "Which network broadcast the game in Spanish?",
+        "gold": [
+          "ESPN Deportes"
+        ],
+        "pred": "ESPN Deportes",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec3153aeaaa14008c9389",
+        "question": "What was the base rate for a 30-second ad during Super Bowl 50?",
+        "gold": [
+          "$5,000,000",
+          "$5,000,000,"
+        ],
+        "pred": "$5,000,000",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec4343aeaaa14008c93a9",
+        "question": "What Universal trailer debuted during the Super Bowl?",
+        "gold": [
+          "Jason Bourne"
+        ],
+        "pred": "The Secret Life of Pets",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec5233aeaaa14008c93cf",
+        "question": "What radio station is located at 103.5FM on the dial in Denver?",
+        "gold": [
+          "KRFX"
+        ],
+        "pred": "KRFX",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec6573aeaaa14008c93e9",
+        "question": "Who was the Most Valuable Player of Super Bowl II?",
+        "gold": [
+          "Bart Starr",
+          "Starr"
+        ],
+        "pred": "Bart Starr",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec7353aeaaa14008c940d",
+        "question": "On what date did the NFL announce that Coldplay would headline the halftime show?",
+        "gold": [
+          "December 3"
+        ],
+        "pred": "January 7, 2016",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec7a63aeaaa14008c9417",
+        "question": "What team received the opening kickoff?",
+        "gold": [
+          "Denver"
+        ],
+        "pred": "Denver",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec8243aeaaa14008c942b",
+        "question": "Which former referee served as an analyst for CBS?",
+        "gold": [
+          "Mike Carey",
+          "Carey"
+        ],
+        "pred": "Mike Carey",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec8a13aeaaa14008c9435",
+        "question": "Who ran for a Carolina touchdown to make the score 10\u20137?",
+        "gold": [
+          "Jonathan Stewart",
+          "Stewart"
+        ],
+        "pred": "Jonathan Stewart",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec9133aeaaa14008c9445",
+        "question": "Who tackled Mike Tolbert and caused a fumble?",
+        "gold": [
+          "Darian Stewart",
+          "Stewart"
+        ],
+        "pred": "Darian Stewart",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec98e3aeaaa14008c9455",
+        "question": "Who was on the receiving end of a 45-yard pass from Cam Newton?",
+        "gold": [
+          "Ted Ginn Jr.",
+          "Ted Ginn Jr"
+        ],
+        "pred": "Ted Ginn Jr.",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec9e83aeaaa14008c945f",
+        "question": "Who recovered a Manning fumble?",
+        "gold": [
+          "Ealy"
+        ],
+        "pred": "Ealy",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56beca913aeaaa14008c946d",
+        "question": "On what yard line did Carolina begin with 4:51 left in the game?",
+        "gold": [
+          "24",
+          "their own 24"
+        ],
+        "pred": "24-yard line",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56becaf93aeaaa14008c9481",
+        "question": "How many solo sacks did Von Miller have in the game?",
+        "gold": [
+          "five",
+          "2\u00bd",
+          "2"
+        ],
+        "pred": "2",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5733a5f54776f41900660f45",
+        "question": "What was Maria Curie the first female recipient of?",
+        "gold": [
+          "Nobel Prize"
+        ],
+        "pred": "Nobel Prize",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57337ddc4776f41900660bbb",
+        "question": "How far from Warsaw does the Vistula river's environment change noticeably?",
+        "gold": [
+          "15 kilometres",
+          "About 15 kilometres"
+        ],
+        "pred": "About 15 kilometres (9 miles)",
+        "em": 0.0,
+        "f1": 0.7499999999999999
+      },
+      {
+        "id": "57337ea24776f41900660bd0",
+        "question": "What was Warsaw the most diverse of in Poland?",
+        "gold": [
+          "city",
+          "Demographically"
+        ],
+        "pred": "city",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339555d058e614000b5df4",
+        "question": "What is the second academic school of technology in Poland?",
+        "gold": [
+          "Warsaw University of Technology"
+        ],
+        "pred": "Warsaw University of Technology",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339902d058e614000b5e70",
+        "question": "When was the University Library founded?",
+        "gold": [
+          "1816"
+        ],
+        "pred": "1816",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "573399b54776f41900660e64",
+        "question": "What suffered considerably for Warsaw when it had an Eastern Bloc economy?",
+        "gold": [
+          "infrastructure"
+        ],
+        "pred": "infrastructure",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339a554776f41900660e74",
+        "question": "Where are some of the best medical facilities in East-Central Europe located?",
+        "gold": [
+          "Warsaw"
+        ],
+        "pred": "Warsaw",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339ad74776f41900660e86",
+        "question": "What type of venue is the Teatr Wielki?",
+        "gold": [
+          "musical"
+        ],
+        "pred": "musical",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339c16d058e614000b5ec5",
+        "question": "What is the Saxon Garden in Polish?",
+        "gold": [
+          "Ogr\u00f3d Saski"
+        ],
+        "pred": "Ogr\u00f3d Saski",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339dd94776f41900660ecc",
+        "question": "What is the polish word for wreaths?",
+        "gold": [
+          "Wianki"
+        ],
+        "pred": "Wianki",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339eb9d058e614000b5ef6",
+        "question": "What does the world's first Museum of Posters have one of the largest collections of in the world?",
+        "gold": [
+          "art posters"
+        ],
+        "pred": "art posters",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5733a1854776f41900660f0a",
+        "question": "Where can a tribute to the fall of Warsaw be found?",
+        "gold": [
+          "Warsaw Uprising Museum"
+        ],
+        "pred": "Warsaw Uprising Museum",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5733a2a9d058e614000b5f28",
+        "question": "What castle currently houses the Centre for Contemporary Art?",
+        "gold": [
+          "Royal Ujazd\u00f3w Castle",
+          "Royal Ujazd\u00f3w"
+        ],
+        "pred": "Royal Ujazd\u00f3w Castle",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5733a32bd058e614000b5f32",
+        "question": "Who won the Ekstraklasa Championship in 2000?",
+        "gold": [
+          "Polonia Warsaw"
+        ],
+        "pred": "Their local rivals, Polonia Warsaw, have significantly fewer supporters",
+        "em": 0.0,
+        "f1": 0.3636363636363636
+      },
+      {
+        "id": "5733a45d4776f41900660f23",
+        "question": "What is polish for \"mermaid\"?",
+        "gold": [
+          "syrenka"
+        ],
+        "pred": "syrenka",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5733a560d058e614000b5f77",
+        "question": "What did Artur Oppman give to the world?",
+        "gold": [
+          "legend",
+          "The best-known legend"
+        ],
+        "pred": "Artur Oppman gave to the world legends",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a6ac4776f41900660f58",
+        "question": "Where was the famous artist Tamara de Lempicka born?",
+        "gold": [
+          "Warsaw"
+        ],
+        "pred": "Warsaw",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "573312fcd058e614000b56e6",
+        "question": "Who ranked Warsaw as the 32nd most liveable city in the world?",
+        "gold": [
+          "Economist Intelligence Unit"
+        ],
+        "pred": "The Economist Intelligence Unit",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "573314e3d058e614000b56f0",
+        "question": "What archdiocese is Warsaw the seat of?",
+        "gold": [
+          "Roman Catholic"
+        ],
+        "pred": "Polish Academy of Sciences and the University of Warsaw",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332442d058e614000b5720",
+        "question": "What is Warsaw's name in the Polish language?",
+        "gold": [
+          "Warszawa"
+        ],
+        "pred": "Warszawa",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57332562d058e614000b5730",
+        "question": "What city, raided by clans and dukes, preceded the founding of Warszowa?",
+        "gold": [
+          "Jazd\u00f3w"
+        ],
+        "pred": "Jazd\u00f3w",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5733266d4776f41900660712",
+        "question": "Who did Warsaw serve as the seat for in 1529?",
+        "gold": [
+          "General Sejm"
+        ],
+        "pred": "King Sigismund III Vasa",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332a734776f41900660726",
+        "question": "How long was Warsaw the capital of the Polish-Lithuanian Commonwealth?",
+        "gold": [
+          "until 1796"
+        ],
+        "pred": "span(24-30)",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332b66d058e614000b5758",
+        "question": "How long was Warsaw occupied by Germany?",
+        "gold": [
+          "from 4 August 1915 until November 1918",
+          "4 August 1915 until November 1918"
+        ],
+        "pred": "span 4 August 1915 until November",
+        "em": 0.0,
+        "f1": 0.8333333333333334
+      },
+      {
+        "id": "57332c1e4776f4190066073a",
+        "question": "When did Germany invade Poland and in doing so start World War II?",
+        "gold": [
+          "September 1939",
+          "1 September 1939"
+        ],
+        "pred": "1 September 1939",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57332e48d058e614000b5762",
+        "question": "What army was pushing deep into Polish territory to pursue the Germans in 1944?",
+        "gold": [
+          "the Red Army",
+          "Red Army",
+          "e Red Army"
+        ],
+        "pred": "Red Army",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57332f81d058e614000b5776",
+        "question": "What campaign did the Communist regime initiate after WWII?",
+        "gold": [
+          "\"Bricks for Warsaw\"",
+          "Bricks for Warsaw"
+        ],
+        "pred": "\"Bricks for Warsaw\"",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "573330444776f41900660758",
+        "question": "What pope as a native of Poland?",
+        "gold": [
+          "John Paul II"
+        ],
+        "pred": "John Paul II",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5733314e4776f4190066076a",
+        "question": "How many kilometers is Warsaw from the Carpathian Mountains?",
+        "gold": [
+          "about 300",
+          "300"
+        ],
+        "pred": "300 km",
+        "em": 0.0,
+        "f1": 0.6666666666666666
+      },
+      {
+        "id": "57335c20d058e614000b58f9",
+        "question": "How many geomorphologic formations is Warsaw on?",
+        "gold": [
+          "two"
+        ],
+        "pred": "2",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57335ddbd058e614000b592f",
+        "question": "What plateau has groups of clay pits?",
+        "gold": [
+          "moraine"
+        ],
+        "pred": "plain moraine",
+        "em": 0.0,
+        "f1": 0.6666666666666666
+      },
+      {
+        "id": "57335fcad058e614000b5970",
+        "question": "What does Warsaw's mixture of architectural styles reflect?",
+        "gold": [
+          "turbulent history of the city",
+          "turbulent history of the city and country"
+        ],
+        "pred": "turbulent history of the city and country",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "573361404776f4190066093c",
+        "question": "What type of architecture is represented in the majestic churches?",
+        "gold": [
+          "Gothic"
+        ],
+        "pred": "Gothic",
+        "em": 1.0,
+        "f1": 1.0
+      }
+    ],
+    "packet": [
+      {
+        "id": "56be4db0acb8001400a502ec",
+        "question": "Which NFL team represented the AFC at Super Bowl 50?",
+        "gold": [
+          "Denver Broncos"
+        ],
+        "pred": "San Francisco 49ers",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56be4e1facb8001400a502f6",
+        "question": "Which Carolina Panthers player was named Most Valuable Player?",
+        "gold": [
+          "Cam Newton"
+        ],
+        "pred": "Deion Sanders",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56be54bdacb8001400a50322",
+        "question": "When were the two finalists for hosting Super Bowl 50 announced?",
+        "gold": [
+          "October 16, 2012",
+          "October 16, 2012,"
+        ],
+        "pred": "January 28, 2016",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56be572b3aeaaa14008c9052",
+        "question": "Who coached each Super Bowl 50 participant in their most recent Super Bowl appearance prior to Super Bowl 50?",
+        "gold": [
+          "John Fox",
+          "Fox"
+        ],
+        "pred": "Bill Belichick",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56be59683aeaaa14008c9058",
+        "question": "Whic Carolina Panthers running back was waived?",
+        "gold": [
+          "DeAngelo Williams",
+          "Williams"
+        ],
+        "pred": "LeGarrette Blount",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb3a03aeaaa14008c9247",
+        "question": "How many Pro Bowlers were on the Panthers offense?",
+        "gold": [
+          "six"
+        ],
+        "pred": "4",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb4343aeaaa14008c925b",
+        "question": "How many points did the Panthers defense surrender?",
+        "gold": [
+          "308"
+        ],
+        "pred": "10",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb57b3aeaaa14008c9279",
+        "question": "What was Peyton Manning's passer rating for the season?",
+        "gold": [
+          "67.9"
+        ],
+        "pred": "93.4",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb6533aeaaa14008c928d",
+        "question": "How many yards did the Broncos' defense give up?",
+        "gold": [
+          "4,530"
+        ],
+        "pred": "10",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb90c3aeaaa14008c92c7",
+        "question": "When was Manning picked #1 in the NFL Draft?",
+        "gold": [
+          "1998"
+        ],
+        "pred": "2004",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beba103aeaaa14008c92e5",
+        "question": "Who slipped on the Levi's Stadium turf in week 6 of the 2015 NFL season?",
+        "gold": [
+          "Justin Tucker",
+          "Tucker"
+        ],
+        "pred": "Aaron Turner",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebad93aeaaa14008c92f9",
+        "question": "Who was designated as the home team in the Super Bowl?",
+        "gold": [
+          "Broncos",
+          "the Broncos"
+        ],
+        "pred": "The New England Patriots",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebbbf3aeaaa14008c9315",
+        "question": "When did the NFL announce the suspension of using Roman numerals to brand the Super Bowl?",
+        "gold": [
+          "June 4, 2014",
+          "On June 4, 2014",
+          "2014"
+        ],
+        "pred": "2017",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebc383aeaaa14008c931f",
+        "question": "What color was featured in promotions related to Super Bowl 50?",
+        "gold": [
+          "gold"
+        ],
+        "pred": "red",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebcbe3aeaaa14008c9325",
+        "question": "In what venue did the NFL Experience take place?",
+        "gold": [
+          "Moscone Center",
+          "the Moscone Center"
+        ],
+        "pred": "the Mall of America",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebd713aeaaa14008c932f",
+        "question": "At what university is Bellomy Field located?",
+        "gold": [
+          "Santa Clara University"
+        ],
+        "pred": "University of Notre Dame",
+        "em": 0.0,
+        "f1": 0.28571428571428575
+      },
+      {
+        "id": "56bec0dd3aeaaa14008c9357",
+        "question": "On what television station could an American viewer watch the game?",
+        "gold": [
+          "CBS"
+        ],
+        "pred": "ESPN",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec1823aeaaa14008c9361",
+        "question": "Which network broadcast the game in Spanish?",
+        "gold": [
+          "ESPN Deportes"
+        ],
+        "pred": "ESPN Latino",
+        "em": 0.0,
+        "f1": 0.5
+      },
+      {
+        "id": "56bec3153aeaaa14008c9389",
+        "question": "What was the base rate for a 30-second ad during Super Bowl 50?",
+        "gold": [
+          "$5,000,000",
+          "$5,000,000,"
+        ],
+        "pred": "$284,000",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec4343aeaaa14008c93a9",
+        "question": "What Universal trailer debuted during the Super Bowl?",
+        "gold": [
+          "Jason Bourne"
+        ],
+        "pred": "The Power of One",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec5233aeaaa14008c93cf",
+        "question": "What radio station is located at 103.5FM on the dial in Denver?",
+        "gold": [
+          "KRFX"
+        ],
+        "pred": "KHOW",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec6573aeaaa14008c93e9",
+        "question": "Who was the Most Valuable Player of Super Bowl II?",
+        "gold": [
+          "Bart Starr",
+          "Starr"
+        ],
+        "pred": "Jim Brown",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec7353aeaaa14008c940d",
+        "question": "On what date did the NFL announce that Coldplay would headline the halftime show?",
+        "gold": [
+          "December 3"
+        ],
+        "pred": "October 12, 2017",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec7a63aeaaa14008c9417",
+        "question": "What team received the opening kickoff?",
+        "gold": [
+          "Denver"
+        ],
+        "pred": "Minnesota",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec8243aeaaa14008c942b",
+        "question": "Which former referee served as an analyst for CBS?",
+        "gold": [
+          "Mike Carey",
+          "Carey"
+        ],
+        "pred": "Bill Shepherd",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec8a13aeaaa14008c9435",
+        "question": "Who ran for a Carolina touchdown to make the score 10\u20137?",
+        "gold": [
+          "Jonathan Stewart",
+          "Stewart"
+        ],
+        "pred": "Dwayne Bowe",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec9133aeaaa14008c9445",
+        "question": "Who tackled Mike Tolbert and caused a fumble?",
+        "gold": [
+          "Darian Stewart",
+          "Stewart"
+        ],
+        "pred": "Derrick Walker",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec98e3aeaaa14008c9455",
+        "question": "Who was on the receiving end of a 45-yard pass from Cam Newton?",
+        "gold": [
+          "Ted Ginn Jr.",
+          "Ted Ginn Jr"
+        ],
+        "pred": "Deion Branch",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec9e83aeaaa14008c945f",
+        "question": "Who recovered a Manning fumble?",
+        "gold": [
+          "Ealy"
+        ],
+        "pred": "Pittsburgh Steelers",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beca913aeaaa14008c946d",
+        "question": "On what yard line did Carolina begin with 4:51 left in the game?",
+        "gold": [
+          "24",
+          "their own 24"
+        ],
+        "pred": "their own 29",
+        "em": 0.0,
+        "f1": 0.6666666666666666
+      },
+      {
+        "id": "56becaf93aeaaa14008c9481",
+        "question": "How many solo sacks did Von Miller have in the game?",
+        "gold": [
+          "five",
+          "2\u00bd",
+          "2"
+        ],
+        "pred": "10",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a5f54776f41900660f45",
+        "question": "What was Maria Curie the first female recipient of?",
+        "gold": [
+          "Nobel Prize"
+        ],
+        "pred": "Nobel Prize in Physics",
+        "em": 0.0,
+        "f1": 0.6666666666666666
+      },
+      {
+        "id": "57337ddc4776f41900660bbb",
+        "question": "How far from Warsaw does the Vistula river's environment change noticeably?",
+        "gold": [
+          "15 kilometres",
+          "About 15 kilometres"
+        ],
+        "pred": "10 km",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57337ea24776f41900660bd0",
+        "question": "What was Warsaw the most diverse of in Poland?",
+        "gold": [
+          "city",
+          "Demographically"
+        ],
+        "pred": "city",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339555d058e614000b5df4",
+        "question": "What is the second academic school of technology in Poland?",
+        "gold": [
+          "Warsaw University of Technology"
+        ],
+        "pred": "technological",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339902d058e614000b5e70",
+        "question": "When was the University Library founded?",
+        "gold": [
+          "1816"
+        ],
+        "pred": "1850",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "573399b54776f41900660e64",
+        "question": "What suffered considerably for Warsaw when it had an Eastern Bloc economy?",
+        "gold": [
+          "infrastructure"
+        ],
+        "pred": "population",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339a554776f41900660e74",
+        "question": "Where are some of the best medical facilities in East-Central Europe located?",
+        "gold": [
+          "Warsaw"
+        ],
+        "pred": "Belgrade",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339ad74776f41900660e86",
+        "question": "What type of venue is the Teatr Wielki?",
+        "gold": [
+          "musical"
+        ],
+        "pred": "theater",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339c16d058e614000b5ec5",
+        "question": "What is the Saxon Garden in Polish?",
+        "gold": [
+          "Ogr\u00f3d Saski"
+        ],
+        "pred": "Ogr\u00f3d Saski",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339dd94776f41900660ecc",
+        "question": "What is the polish word for wreaths?",
+        "gold": [
+          "Wianki"
+        ],
+        "pred": "krzywe",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339eb9d058e614000b5ef6",
+        "question": "What does the world's first Museum of Posters have one of the largest collections of in the world?",
+        "gold": [
+          "art posters"
+        ],
+        "pred": "Russian city Saint Petersburg",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a1854776f41900660f0a",
+        "question": "Where can a tribute to the fall of Warsaw be found?",
+        "gold": [
+          "Warsaw Uprising Museum"
+        ],
+        "pred": "in the city",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a2a9d058e614000b5f28",
+        "question": "What castle currently houses the Centre for Contemporary Art?",
+        "gold": [
+          "Royal Ujazd\u00f3w Castle",
+          "Royal Ujazd\u00f3w"
+        ],
+        "pred": "Castle of Galway",
+        "em": 0.0,
+        "f1": 0.3333333333333333
+      },
+      {
+        "id": "5733a32bd058e614000b5f32",
+        "question": "Who won the Ekstraklasa Championship in 2000?",
+        "gold": [
+          "Polonia Warsaw"
+        ],
+        "pred": "Legia Warsaw",
+        "em": 0.0,
+        "f1": 0.5
+      },
+      {
+        "id": "5733a45d4776f41900660f23",
+        "question": "What is polish for \"mermaid\"?",
+        "gold": [
+          "syrenka"
+        ],
+        "pred": "morska ogota",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a560d058e614000b5f77",
+        "question": "What did Artur Oppman give to the world?",
+        "gold": [
+          "legend",
+          "The best-known legend"
+        ],
+        "pred": "the periodic table",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a6ac4776f41900660f58",
+        "question": "Where was the famous artist Tamara de Lempicka born?",
+        "gold": [
+          "Warsaw"
+        ],
+        "pred": "Warsaw",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "573312fcd058e614000b56e6",
+        "question": "Who ranked Warsaw as the 32nd most liveable city in the world?",
+        "gold": [
+          "Economist Intelligence Unit"
+        ],
+        "pred": "The Economist",
+        "em": 0.0,
+        "f1": 0.5
+      },
+      {
+        "id": "573314e3d058e614000b56f0",
+        "question": "What archdiocese is Warsaw the seat of?",
+        "gold": [
+          "Roman Catholic"
+        ],
+        "pred": "Warsaw Diocesan Archdiocese",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332442d058e614000b5720",
+        "question": "What is Warsaw's name in the Polish language?",
+        "gold": [
+          "Warszawa"
+        ],
+        "pred": "Warszawa",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57332562d058e614000b5730",
+        "question": "What city, raided by clans and dukes, preceded the founding of Warszowa?",
+        "gold": [
+          "Jazd\u00f3w"
+        ],
+        "pred": "Krak\u00f3w",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733266d4776f41900660712",
+        "question": "Who did Warsaw serve as the seat for in 1529?",
+        "gold": [
+          "General Sejm"
+        ],
+        "pred": "the Kingdom of Poland",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332a734776f41900660726",
+        "question": "How long was Warsaw the capital of the Polish-Lithuanian Commonwealth?",
+        "gold": [
+          "until 1796"
+        ],
+        "pred": "150 years",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332b66d058e614000b5758",
+        "question": "How long was Warsaw occupied by Germany?",
+        "gold": [
+          "from 4 August 1915 until November 1918",
+          "4 August 1915 until November 1918"
+        ],
+        "pred": "three years and four months",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332c1e4776f4190066073a",
+        "question": "When did Germany invade Poland and in doing so start World War II?",
+        "gold": [
+          "September 1939",
+          "1 September 1939"
+        ],
+        "pred": "1 September 1939",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57332e48d058e614000b5762",
+        "question": "What army was pushing deep into Polish territory to pursue the Germans in 1944?",
+        "gold": [
+          "the Red Army",
+          "Red Army",
+          "e Red Army"
+        ],
+        "pred": "the Red Army",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57332f81d058e614000b5776",
+        "question": "What campaign did the Communist regime initiate after WWII?",
+        "gold": [
+          "\"Bricks for Warsaw\"",
+          "Bricks for Warsaw"
+        ],
+        "pred": "National revival",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "573330444776f41900660758",
+        "question": "What pope as a native of Poland?",
+        "gold": [
+          "John Paul II"
+        ],
+        "pred": "Pope John Paul II",
+        "em": 0.0,
+        "f1": 0.8571428571428571
+      },
+      {
+        "id": "5733314e4776f4190066076a",
+        "question": "How many kilometers is Warsaw from the Carpathian Mountains?",
+        "gold": [
+          "about 300",
+          "300"
+        ],
+        "pred": "100",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57335c20d058e614000b58f9",
+        "question": "How many geomorphologic formations is Warsaw on?",
+        "gold": [
+          "two"
+        ],
+        "pred": "three",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57335ddbd058e614000b592f",
+        "question": "What plateau has groups of clay pits?",
+        "gold": [
+          "moraine"
+        ],
+        "pred": "Cumberland\u9ad8\u539f",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57335fcad058e614000b5970",
+        "question": "What does Warsaw's mixture of architectural styles reflect?",
+        "gold": [
+          "turbulent history of the city",
+          "turbulent history of the city and country"
+        ],
+        "pred": "the city's multicultural history",
+        "em": 0.0,
+        "f1": 0.28571428571428575
+      },
+      {
+        "id": "573361404776f4190066093c",
+        "question": "What type of architecture is represented in the majestic churches?",
+        "gold": [
+          "Gothic"
+        ],
+        "pred": "Romanesque",
+        "em": 0.0,
+        "f1": 0.0
+      }
+    ],
+    "rag_chunk": [
+      {
+        "id": "56be4db0acb8001400a502ec",
+        "question": "Which NFL team represented the AFC at Super Bowl 50?",
+        "gold": [
+          "Denver Broncos"
+        ],
+        "pred": "Denver Broncos",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56be4e1facb8001400a502f6",
+        "question": "Which Carolina Panthers player was named Most Valuable Player?",
+        "gold": [
+          "Cam Newton"
+        ],
+        "pred": "Cam Newton",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56be54bdacb8001400a50322",
+        "question": "When were the two finalists for hosting Super Bowl 50 announced?",
+        "gold": [
+          "October 16, 2012",
+          "October 16, 2012,"
+        ],
+        "pred": "October 16, 2012",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56be572b3aeaaa14008c9052",
+        "question": "Who coached each Super Bowl 50 participant in their most recent Super Bowl appearance prior to Super Bowl 50?",
+        "gold": [
+          "John Fox",
+          "Fox"
+        ],
+        "pred": "John Fox",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56be59683aeaaa14008c9058",
+        "question": "Whic Carolina Panthers running back was waived?",
+        "gold": [
+          "DeAngelo Williams",
+          "Williams"
+        ],
+        "pred": "DeAngelo Williams",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56beb3a03aeaaa14008c9247",
+        "question": "How many Pro Bowlers were on the Panthers offense?",
+        "gold": [
+          "six"
+        ],
+        "pred": "6",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb4343aeaaa14008c925b",
+        "question": "How many points did the Panthers defense surrender?",
+        "gold": [
+          "308"
+        ],
+        "pred": "308",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56beb57b3aeaaa14008c9279",
+        "question": "What was Peyton Manning's passer rating for the season?",
+        "gold": [
+          "67.9"
+        ],
+        "pred": "67.9",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56beb6533aeaaa14008c928d",
+        "question": "How many yards did the Broncos' defense give up?",
+        "gold": [
+          "4,530"
+        ],
+        "pred": "4,530",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56beb90c3aeaaa14008c92c7",
+        "question": "When was Manning picked #1 in the NFL Draft?",
+        "gold": [
+          "1998"
+        ],
+        "pred": "1998",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56beba103aeaaa14008c92e5",
+        "question": "Who slipped on the Levi's Stadium turf in week 6 of the 2015 NFL season?",
+        "gold": [
+          "Justin Tucker",
+          "Tucker"
+        ],
+        "pred": "Justin Tucker",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bebad93aeaaa14008c92f9",
+        "question": "Who was designated as the home team in the Super Bowl?",
+        "gold": [
+          "Broncos",
+          "the Broncos"
+        ],
+        "pred": "Pittsburgh Steelers",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebbbf3aeaaa14008c9315",
+        "question": "When did the NFL announce the suspension of using Roman numerals to brand the Super Bowl?",
+        "gold": [
+          "June 4, 2014",
+          "On June 4, 2014",
+          "2014"
+        ],
+        "pred": "On June 4, 2014",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bebc383aeaaa14008c931f",
+        "question": "What color was featured in promotions related to Super Bowl 50?",
+        "gold": [
+          "gold"
+        ],
+        "pred": "gold",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bebcbe3aeaaa14008c9325",
+        "question": "In what venue did the NFL Experience take place?",
+        "gold": [
+          "Moscone Center",
+          "the Moscone Center"
+        ],
+        "pred": "Moscone Center",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bebd713aeaaa14008c932f",
+        "question": "At what university is Bellomy Field located?",
+        "gold": [
+          "Santa Clara University"
+        ],
+        "pred": "Bellomy Field at Santa Clara University",
+        "em": 0.0,
+        "f1": 0.6666666666666666
+      },
+      {
+        "id": "56bec0dd3aeaaa14008c9357",
+        "question": "On what television station could an American viewer watch the game?",
+        "gold": [
+          "CBS"
+        ],
+        "pred": "CBS",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec1823aeaaa14008c9361",
+        "question": "Which network broadcast the game in Spanish?",
+        "gold": [
+          "ESPN Deportes"
+        ],
+        "pred": "ESPN Deportes",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec3153aeaaa14008c9389",
+        "question": "What was the base rate for a 30-second ad during Super Bowl 50?",
+        "gold": [
+          "$5,000,000",
+          "$5,000,000,"
+        ],
+        "pred": "$5,000,000",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec4343aeaaa14008c93a9",
+        "question": "What Universal trailer debuted during the Super Bowl?",
+        "gold": [
+          "Jason Bourne"
+        ],
+        "pred": "span Universal Studios",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec5233aeaaa14008c93cf",
+        "question": "What radio station is located at 103.5FM on the dial in Denver?",
+        "gold": [
+          "KRFX"
+        ],
+        "pred": "KRFX",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec6573aeaaa14008c93e9",
+        "question": "Who was the Most Valuable Player of Super Bowl II?",
+        "gold": [
+          "Bart Starr",
+          "Starr"
+        ],
+        "pred": "span(Super Bowl II)",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec7353aeaaa14008c940d",
+        "question": "On what date did the NFL announce that Coldplay would headline the halftime show?",
+        "gold": [
+          "December 3"
+        ],
+        "pred": "December 3",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec7a63aeaaa14008c9417",
+        "question": "What team received the opening kickoff?",
+        "gold": [
+          "Denver"
+        ],
+        "pred": "Denver",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec8243aeaaa14008c942b",
+        "question": "Which former referee served as an analyst for CBS?",
+        "gold": [
+          "Mike Carey",
+          "Carey"
+        ],
+        "pred": "Mike Carey",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec8a13aeaaa14008c9435",
+        "question": "Who ran for a Carolina touchdown to make the score 10\u20137?",
+        "gold": [
+          "Jonathan Stewart",
+          "Stewart"
+        ],
+        "pred": "Jonathan Stewart",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec9133aeaaa14008c9445",
+        "question": "Who tackled Mike Tolbert and caused a fumble?",
+        "gold": [
+          "Darian Stewart",
+          "Stewart"
+        ],
+        "pred": "Darian Stewart",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec98e3aeaaa14008c9455",
+        "question": "Who was on the receiving end of a 45-yard pass from Cam Newton?",
+        "gold": [
+          "Ted Ginn Jr.",
+          "Ted Ginn Jr"
+        ],
+        "pred": "Ted Ginn Jr.",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec9e83aeaaa14008c945f",
+        "question": "Who recovered a Manning fumble?",
+        "gold": [
+          "Ealy"
+        ],
+        "pred": "Ealy",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56beca913aeaaa14008c946d",
+        "question": "On what yard line did Carolina begin with 4:51 left in the game?",
+        "gold": [
+          "24",
+          "their own 24"
+        ],
+        "pred": "24-yard",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56becaf93aeaaa14008c9481",
+        "question": "How many solo sacks did Von Miller have in the game?",
+        "gold": [
+          "five",
+          "2\u00bd",
+          "2"
+        ],
+        "pred": "5",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a5f54776f41900660f45",
+        "question": "What was Maria Curie the first female recipient of?",
+        "gold": [
+          "Nobel Prize"
+        ],
+        "pred": "Nobel Prize",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57337ddc4776f41900660bbb",
+        "question": "How far from Warsaw does the Vistula river's environment change noticeably?",
+        "gold": [
+          "15 kilometres",
+          "About 15 kilometres"
+        ],
+        "pred": "About 15 kilometres (9 miles)",
+        "em": 0.0,
+        "f1": 0.7499999999999999
+      },
+      {
+        "id": "57337ea24776f41900660bd0",
+        "question": "What was Warsaw the most diverse of in Poland?",
+        "gold": [
+          "city",
+          "Demographically"
+        ],
+        "pred": "city",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339555d058e614000b5df4",
+        "question": "What is the second academic school of technology in Poland?",
+        "gold": [
+          "Warsaw University of Technology"
+        ],
+        "pred": "Warsaw University of Technology",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339902d058e614000b5e70",
+        "question": "When was the University Library founded?",
+        "gold": [
+          "1816"
+        ],
+        "pred": "1816",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "573399b54776f41900660e64",
+        "question": "What suffered considerably for Warsaw when it had an Eastern Bloc economy?",
+        "gold": [
+          "infrastructure"
+        ],
+        "pred": "infrastructure",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339a554776f41900660e74",
+        "question": "Where are some of the best medical facilities in East-Central Europe located?",
+        "gold": [
+          "Warsaw"
+        ],
+        "pred": "Warsaw",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339ad74776f41900660e86",
+        "question": "What type of venue is the Teatr Wielki?",
+        "gold": [
+          "musical"
+        ],
+        "pred": "musical",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339c16d058e614000b5ec5",
+        "question": "What is the Saxon Garden in Polish?",
+        "gold": [
+          "Ogr\u00f3d Saski"
+        ],
+        "pred": "Ogr\u00f3d Saski",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339dd94776f41900660ecc",
+        "question": "What is the polish word for wreaths?",
+        "gold": [
+          "Wianki"
+        ],
+        "pred": "Wianki",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339eb9d058e614000b5ef6",
+        "question": "What does the world's first Museum of Posters have one of the largest collections of in the world?",
+        "gold": [
+          "art posters"
+        ],
+        "pred": "art posters",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5733a1854776f41900660f0a",
+        "question": "Where can a tribute to the fall of Warsaw be found?",
+        "gold": [
+          "Warsaw Uprising Museum"
+        ],
+        "pred": "Warsaw Uprising Museum",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5733a2a9d058e614000b5f28",
+        "question": "What castle currently houses the Centre for Contemporary Art?",
+        "gold": [
+          "Royal Ujazd\u00f3w Castle",
+          "Royal Ujazd\u00f3w"
+        ],
+        "pred": "Centre for Contemporary Art",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a32bd058e614000b5f32",
+        "question": "Who won the Ekstraklasa Championship in 2000?",
+        "gold": [
+          "Polonia Warsaw"
+        ],
+        "pred": "Their local rivals, Polonia Warsaw, have significantly fewer supporters",
+        "em": 0.0,
+        "f1": 0.3636363636363636
+      },
+      {
+        "id": "5733a45d4776f41900660f23",
+        "question": "What is polish for \"mermaid\"?",
+        "gold": [
+          "syrenka"
+        ],
+        "pred": "syrenka",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5733a560d058e614000b5f77",
+        "question": "What did Artur Oppman give to the world?",
+        "gold": [
+          "legend",
+          "The best-known legend"
+        ],
+        "pred": "the best-known legend",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5733a6ac4776f41900660f58",
+        "question": "Where was the famous artist Tamara de Lempicka born?",
+        "gold": [
+          "Warsaw"
+        ],
+        "pred": "Warsaw",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "573312fcd058e614000b56e6",
+        "question": "Who ranked Warsaw as the 32nd most liveable city in the world?",
+        "gold": [
+          "Economist Intelligence Unit"
+        ],
+        "pred": "The Economist Intelligence Unit",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "573314e3d058e614000b56f0",
+        "question": "What archdiocese is Warsaw the seat of?",
+        "gold": [
+          "Roman Catholic"
+        ],
+        "pred": "Polish Academy of Sciences and the University of Warsaw, two",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332442d058e614000b5720",
+        "question": "What is Warsaw's name in the Polish language?",
+        "gold": [
+          "Warszawa"
+        ],
+        "pred": "Warsaw's name in the Polish language is Warszawa",
+        "em": 0.0,
+        "f1": 0.25
+      },
+      {
+        "id": "57332562d058e614000b5730",
+        "question": "What city, raided by clans and dukes, preceded the founding of Warszowa?",
+        "gold": [
+          "Jazd\u00f3w"
+        ],
+        "pred": "Jazd\u00f3w",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5733266d4776f41900660712",
+        "question": "Who did Warsaw serve as the seat for in 1529?",
+        "gold": [
+          "General Sejm"
+        ],
+        "pred": "General Sejm",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57332a734776f41900660726",
+        "question": "How long was Warsaw the capital of the Polish-Lithuanian Commonwealth?",
+        "gold": [
+          "until 1796"
+        ],
+        "pred": "span(5)",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332b66d058e614000b5758",
+        "question": "How long was Warsaw occupied by Germany?",
+        "gold": [
+          "from 4 August 1915 until November 1918",
+          "4 August 1915 until November 1918"
+        ],
+        "pred": "span(4 August 1915 until November",
+        "em": 0.0,
+        "f1": 0.7272727272727272
+      },
+      {
+        "id": "57332c1e4776f4190066073a",
+        "question": "When did Germany invade Poland and in doing so start World War II?",
+        "gold": [
+          "September 1939",
+          "1 September 1939"
+        ],
+        "pred": "1 September 1939",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57332e48d058e614000b5762",
+        "question": "What army was pushing deep into Polish territory to pursue the Germans in 1944?",
+        "gold": [
+          "the Red Army",
+          "Red Army",
+          "e Red Army"
+        ],
+        "pred": "Red Army",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57332f81d058e614000b5776",
+        "question": "What campaign did the Communist regime initiate after WWII?",
+        "gold": [
+          "\"Bricks for Warsaw\"",
+          "Bricks for Warsaw"
+        ],
+        "pred": "\"Bricks for Warsaw\"",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "573330444776f41900660758",
+        "question": "What pope as a native of Poland?",
+        "gold": [
+          "John Paul II"
+        ],
+        "pred": "John Paul",
+        "em": 0.0,
+        "f1": 0.8
+      },
+      {
+        "id": "5733314e4776f4190066076a",
+        "question": "How many kilometers is Warsaw from the Carpathian Mountains?",
+        "gold": [
+          "about 300",
+          "300"
+        ],
+        "pred": "300 km",
+        "em": 0.0,
+        "f1": 0.6666666666666666
+      },
+      {
+        "id": "57335c20d058e614000b58f9",
+        "question": "How many geomorphologic formations is Warsaw on?",
+        "gold": [
+          "two"
+        ],
+        "pred": "2",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57335ddbd058e614000b592f",
+        "question": "What plateau has groups of clay pits?",
+        "gold": [
+          "moraine"
+        ],
+        "pred": "plain moraine plateau",
+        "em": 0.0,
+        "f1": 0.5
+      },
+      {
+        "id": "57335fcad058e614000b5970",
+        "question": "What does Warsaw's mixture of architectural styles reflect?",
+        "gold": [
+          "turbulent history of the city",
+          "turbulent history of the city and country"
+        ],
+        "pred": "turbulent history of the city and country",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "573361404776f4190066093c",
+        "question": "What type of architecture is represented in the majestic churches?",
+        "gold": [
+          "Gothic"
+        ],
+        "pred": "Gothic",
+        "em": 1.0,
+        "f1": 1.0
+      }
+    ],
+    "shuffled": [
+      {
+        "id": "56be4db0acb8001400a502ec",
+        "question": "Which NFL team represented the AFC at Super Bowl 50?",
+        "gold": [
+          "Denver Broncos"
+        ],
+        "pred": "San Francisco 49ers",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56be4e1facb8001400a502f6",
+        "question": "Which Carolina Panthers player was named Most Valuable Player?",
+        "gold": [
+          "Cam Newton"
+        ],
+        "pred": "Deion Sanders",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56be54bdacb8001400a50322",
+        "question": "When were the two finalists for hosting Super Bowl 50 announced?",
+        "gold": [
+          "October 16, 2012",
+          "October 16, 2012,"
+        ],
+        "pred": "January 28, 2016",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56be572b3aeaaa14008c9052",
+        "question": "Who coached each Super Bowl 50 participant in their most recent Super Bowl appearance prior to Super Bowl 50?",
+        "gold": [
+          "John Fox",
+          "Fox"
+        ],
+        "pred": "Bill Belichick",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56be59683aeaaa14008c9058",
+        "question": "Whic Carolina Panthers running back was waived?",
+        "gold": [
+          "DeAngelo Williams",
+          "Williams"
+        ],
+        "pred": "Marcel Reece",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb3a03aeaaa14008c9247",
+        "question": "How many Pro Bowlers were on the Panthers offense?",
+        "gold": [
+          "six"
+        ],
+        "pred": "five",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb4343aeaaa14008c925b",
+        "question": "How many points did the Panthers defense surrender?",
+        "gold": [
+          "308"
+        ],
+        "pred": "10",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb57b3aeaaa14008c9279",
+        "question": "What was Peyton Manning's passer rating for the season?",
+        "gold": [
+          "67.9"
+        ],
+        "pred": "95.4",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb6533aeaaa14008c928d",
+        "question": "How many yards did the Broncos' defense give up?",
+        "gold": [
+          "4,530"
+        ],
+        "pred": "10",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb90c3aeaaa14008c92c7",
+        "question": "When was Manning picked #1 in the NFL Draft?",
+        "gold": [
+          "1998"
+        ],
+        "pred": "2004",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beba103aeaaa14008c92e5",
+        "question": "Who slipped on the Levi's Stadium turf in week 6 of the 2015 NFL season?",
+        "gold": [
+          "Justin Tucker",
+          "Tucker"
+        ],
+        "pred": "Aaron Turner",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebad93aeaaa14008c92f9",
+        "question": "Who was designated as the home team in the Super Bowl?",
+        "gold": [
+          "Broncos",
+          "the Broncos"
+        ],
+        "pred": "New England Patriots",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebbbf3aeaaa14008c9315",
+        "question": "When did the NFL announce the suspension of using Roman numerals to brand the Super Bowl?",
+        "gold": [
+          "June 4, 2014",
+          "On June 4, 2014",
+          "2014"
+        ],
+        "pred": "2017",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebc383aeaaa14008c931f",
+        "question": "What color was featured in promotions related to Super Bowl 50?",
+        "gold": [
+          "gold"
+        ],
+        "pred": "red",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebcbe3aeaaa14008c9325",
+        "question": "In what venue did the NFL Experience take place?",
+        "gold": [
+          "Moscone Center",
+          "the Moscone Center"
+        ],
+        "pred": "the Mall of America",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebd713aeaaa14008c932f",
+        "question": "At what university is Bellomy Field located?",
+        "gold": [
+          "Santa Clara University"
+        ],
+        "pred": "University of Notre Dame",
+        "em": 0.0,
+        "f1": 0.28571428571428575
+      },
+      {
+        "id": "56bec0dd3aeaaa14008c9357",
+        "question": "On what television station could an American viewer watch the game?",
+        "gold": [
+          "CBS"
+        ],
+        "pred": "CBC",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec1823aeaaa14008c9361",
+        "question": "Which network broadcast the game in Spanish?",
+        "gold": [
+          "ESPN Deportes"
+        ],
+        "pred": "ESPN Latino",
+        "em": 0.0,
+        "f1": 0.5
+      },
+      {
+        "id": "56bec3153aeaaa14008c9389",
+        "question": "What was the base rate for a 30-second ad during Super Bowl 50?",
+        "gold": [
+          "$5,000,000",
+          "$5,000,000,"
+        ],
+        "pred": "$244,000",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec4343aeaaa14008c93a9",
+        "question": "What Universal trailer debuted during the Super Bowl?",
+        "gold": [
+          "Jason Bourne"
+        ],
+        "pred": "The Wizard",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec5233aeaaa14008c93cf",
+        "question": "What radio station is located at 103.5FM on the dial in Denver?",
+        "gold": [
+          "KRFX"
+        ],
+        "pred": "KHOW",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec6573aeaaa14008c93e9",
+        "question": "Who was the Most Valuable Player of Super Bowl II?",
+        "gold": [
+          "Bart Starr",
+          "Starr"
+        ],
+        "pred": "Jim Brown",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec7353aeaaa14008c940d",
+        "question": "On what date did the NFL announce that Coldplay would headline the halftime show?",
+        "gold": [
+          "December 3"
+        ],
+        "pred": "January 26, 2017",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec7a63aeaaa14008c9417",
+        "question": "What team received the opening kickoff?",
+        "gold": [
+          "Denver"
+        ],
+        "pred": "Minnesota",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec8243aeaaa14008c942b",
+        "question": "Which former referee served as an analyst for CBS?",
+        "gold": [
+          "Mike Carey",
+          "Carey"
+        ],
+        "pred": "Bill Mullen",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec8a13aeaaa14008c9435",
+        "question": "Who ran for a Carolina touchdown to make the score 10\u20137?",
+        "gold": [
+          "Jonathan Stewart",
+          "Stewart"
+        ],
+        "pred": "Dawkins",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec9133aeaaa14008c9445",
+        "question": "Who tackled Mike Tolbert and caused a fumble?",
+        "gold": [
+          "Darian Stewart",
+          "Stewart"
+        ],
+        "pred": "Derrick Walker",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec98e3aeaaa14008c9455",
+        "question": "Who was on the receiving end of a 45-yard pass from Cam Newton?",
+        "gold": [
+          "Ted Ginn Jr.",
+          "Ted Ginn Jr"
+        ],
+        "pred": "Deion Branch",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec9e83aeaaa14008c945f",
+        "question": "Who recovered a Manning fumble?",
+        "gold": [
+          "Ealy"
+        ],
+        "pred": "Drew Bledsoe",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beca913aeaaa14008c946d",
+        "question": "On what yard line did Carolina begin with 4:51 left in the game?",
+        "gold": [
+          "24",
+          "their own 24"
+        ],
+        "pred": "their own 20",
+        "em": 0.0,
+        "f1": 0.6666666666666666
+      },
+      {
+        "id": "56becaf93aeaaa14008c9481",
+        "question": "How many solo sacks did Von Miller have in the game?",
+        "gold": [
+          "five",
+          "2\u00bd",
+          "2"
+        ],
+        "pred": "10",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a5f54776f41900660f45",
+        "question": "What was Maria Curie the first female recipient of?",
+        "gold": [
+          "Nobel Prize"
+        ],
+        "pred": "Nobel Prize in Physics",
+        "em": 0.0,
+        "f1": 0.6666666666666666
+      },
+      {
+        "id": "57337ddc4776f41900660bbb",
+        "question": "How far from Warsaw does the Vistula river's environment change noticeably?",
+        "gold": [
+          "15 kilometres",
+          "About 15 kilometres"
+        ],
+        "pred": "10 km",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57337ea24776f41900660bd0",
+        "question": "What was Warsaw the most diverse of in Poland?",
+        "gold": [
+          "city",
+          "Demographically"
+        ],
+        "pred": "city",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339555d058e614000b5df4",
+        "question": "What is the second academic school of technology in Poland?",
+        "gold": [
+          "Warsaw University of Technology"
+        ],
+        "pred": "Technological",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339902d058e614000b5e70",
+        "question": "When was the University Library founded?",
+        "gold": [
+          "1816"
+        ],
+        "pred": "1892",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "573399b54776f41900660e64",
+        "question": "What suffered considerably for Warsaw when it had an Eastern Bloc economy?",
+        "gold": [
+          "infrastructure"
+        ],
+        "pred": "Warsaw's population",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339a554776f41900660e74",
+        "question": "Where are some of the best medical facilities in East-Central Europe located?",
+        "gold": [
+          "Warsaw"
+        ],
+        "pred": "in Zagreb",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339ad74776f41900660e86",
+        "question": "What type of venue is the Teatr Wielki?",
+        "gold": [
+          "musical"
+        ],
+        "pred": "Theater",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339c16d058e614000b5ec5",
+        "question": "What is the Saxon Garden in Polish?",
+        "gold": [
+          "Ogr\u00f3d Saski"
+        ],
+        "pred": "Ogr\u00f3d Saski",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339dd94776f41900660ecc",
+        "question": "What is the polish word for wreaths?",
+        "gold": [
+          "Wianki"
+        ],
+        "pred": "krzywe",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339eb9d058e614000b5ef6",
+        "question": "What does the world's first Museum of Posters have one of the largest collections of in the world?",
+        "gold": [
+          "art posters"
+        ],
+        "pred": "Russian art",
+        "em": 0.0,
+        "f1": 0.5
+      },
+      {
+        "id": "5733a1854776f41900660f0a",
+        "question": "Where can a tribute to the fall of Warsaw be found?",
+        "gold": [
+          "Warsaw Uprising Museum"
+        ],
+        "pred": "in the Museum of the Great Fire of Warsaw",
+        "em": 0.0,
+        "f1": 0.4
+      },
+      {
+        "id": "5733a2a9d058e614000b5f28",
+        "question": "What castle currently houses the Centre for Contemporary Art?",
+        "gold": [
+          "Royal Ujazd\u00f3w Castle",
+          "Royal Ujazd\u00f3w"
+        ],
+        "pred": "Castle of the Bishop of Olm\u00fctz",
+        "em": 0.0,
+        "f1": 0.25
+      },
+      {
+        "id": "5733a32bd058e614000b5f32",
+        "question": "Who won the Ekstraklasa Championship in 2000?",
+        "gold": [
+          "Polonia Warsaw"
+        ],
+        "pred": "G\u00f3rnik Zabrze",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a45d4776f41900660f23",
+        "question": "What is polish for \"mermaid\"?",
+        "gold": [
+          "syrenka"
+        ],
+        "pred": "morska ogota",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a560d058e614000b5f77",
+        "question": "What did Artur Oppman give to the world?",
+        "gold": [
+          "legend",
+          "The best-known legend"
+        ],
+        "pred": "the periodic table",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a6ac4776f41900660f58",
+        "question": "Where was the famous artist Tamara de Lempicka born?",
+        "gold": [
+          "Warsaw"
+        ],
+        "pred": "Poland",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "573312fcd058e614000b56e6",
+        "question": "Who ranked Warsaw as the 32nd most liveable city in the world?",
+        "gold": [
+          "Economist Intelligence Unit"
+        ],
+        "pred": "The Economist",
+        "em": 0.0,
+        "f1": 0.5
+      },
+      {
+        "id": "573314e3d058e614000b56f0",
+        "question": "What archdiocese is Warsaw the seat of?",
+        "gold": [
+          "Roman Catholic"
+        ],
+        "pred": "Warsaw Diocesan Archdiocese",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332442d058e614000b5720",
+        "question": "What is Warsaw's name in the Polish language?",
+        "gold": [
+          "Warszawa"
+        ],
+        "pred": "Warszawa",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57332562d058e614000b5730",
+        "question": "What city, raided by clans and dukes, preceded the founding of Warszowa?",
+        "gold": [
+          "Jazd\u00f3w"
+        ],
+        "pred": "Krak\u00f3w",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733266d4776f41900660712",
+        "question": "Who did Warsaw serve as the seat for in 1529?",
+        "gold": [
+          "General Sejm"
+        ],
+        "pred": "the Kingdom of Poland",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332a734776f41900660726",
+        "question": "How long was Warsaw the capital of the Polish-Lithuanian Commonwealth?",
+        "gold": [
+          "until 1796"
+        ],
+        "pred": "150 years",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332b66d058e614000b5758",
+        "question": "How long was Warsaw occupied by Germany?",
+        "gold": [
+          "from 4 August 1915 until November 1918",
+          "4 August 1915 until November 1918"
+        ],
+        "pred": "from 1939 to 1945",
+        "em": 0.0,
+        "f1": 0.18181818181818182
+      },
+      {
+        "id": "57332c1e4776f4190066073a",
+        "question": "When did Germany invade Poland and in doing so start World War II?",
+        "gold": [
+          "September 1939",
+          "1 September 1939"
+        ],
+        "pred": "1 September 1939",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57332e48d058e614000b5762",
+        "question": "What army was pushing deep into Polish territory to pursue the Germans in 1944?",
+        "gold": [
+          "the Red Army",
+          "Red Army",
+          "e Red Army"
+        ],
+        "pred": "The Red Army",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57332f81d058e614000b5776",
+        "question": "What campaign did the Communist regime initiate after WWII?",
+        "gold": [
+          "\"Bricks for Warsaw\"",
+          "Bricks for Warsaw"
+        ],
+        "pred": "The Cultural Revolution",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "573330444776f41900660758",
+        "question": "What pope as a native of Poland?",
+        "gold": [
+          "John Paul II"
+        ],
+        "pred": "St. John Paul II",
+        "em": 0.0,
+        "f1": 0.8571428571428571
+      },
+      {
+        "id": "5733314e4776f4190066076a",
+        "question": "How many kilometers is Warsaw from the Carpathian Mountains?",
+        "gold": [
+          "about 300",
+          "300"
+        ],
+        "pred": "1000",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57335c20d058e614000b58f9",
+        "question": "How many geomorphologic formations is Warsaw on?",
+        "gold": [
+          "two"
+        ],
+        "pred": "three",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57335ddbd058e614000b592f",
+        "question": "What plateau has groups of clay pits?",
+        "gold": [
+          "moraine"
+        ],
+        "pred": "Cape Town",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57335fcad058e614000b5970",
+        "question": "What does Warsaw's mixture of architectural styles reflect?",
+        "gold": [
+          "turbulent history of the city",
+          "turbulent history of the city and country"
+        ],
+        "pred": "the city's multicultural history",
+        "em": 0.0,
+        "f1": 0.28571428571428575
+      },
+      {
+        "id": "573361404776f4190066093c",
+        "question": "What type of architecture is represented in the majestic churches?",
+        "gold": [
+          "Gothic"
+        ],
+        "pred": "Gothic",
+        "em": 1.0,
+        "f1": 1.0
+      }
+    ],
+    "zero": [
+      {
+        "id": "56be4db0acb8001400a502ec",
+        "question": "Which NFL team represented the AFC at Super Bowl 50?",
+        "gold": [
+          "Denver Broncos"
+        ],
+        "pred": "San Francisco 49ers",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56be4e1facb8001400a502f6",
+        "question": "Which Carolina Panthers player was named Most Valuable Player?",
+        "gold": [
+          "Cam Newton"
+        ],
+        "pred": "DeAngelo Williams",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56be54bdacb8001400a50322",
+        "question": "When were the two finalists for hosting Super Bowl 50 announced?",
+        "gold": [
+          "October 16, 2012",
+          "October 16, 2012,"
+        ],
+        "pred": "February 1, 2016",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56be572b3aeaaa14008c9052",
+        "question": "Who coached each Super Bowl 50 participant in their most recent Super Bowl appearance prior to Super Bowl 50?",
+        "gold": [
+          "John Fox",
+          "Fox"
+        ],
+        "pred": "Bill Belichick",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56be59683aeaaa14008c9058",
+        "question": "Whic Carolina Panthers running back was waived?",
+        "gold": [
+          "DeAngelo Williams",
+          "Williams"
+        ],
+        "pred": "Jonathan Stewart",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb3a03aeaaa14008c9247",
+        "question": "How many Pro Bowlers were on the Panthers offense?",
+        "gold": [
+          "six"
+        ],
+        "pred": "3",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb4343aeaaa14008c925b",
+        "question": "How many points did the Panthers defense surrender?",
+        "gold": [
+          "308"
+        ],
+        "pred": "24",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb57b3aeaaa14008c9279",
+        "question": "What was Peyton Manning's passer rating for the season?",
+        "gold": [
+          "67.9"
+        ],
+        "pred": "158.7",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb6533aeaaa14008c928d",
+        "question": "How many yards did the Broncos' defense give up?",
+        "gold": [
+          "4,530"
+        ],
+        "pred": "28",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb90c3aeaaa14008c92c7",
+        "question": "When was Manning picked #1 in the NFL Draft?",
+        "gold": [
+          "1998"
+        ],
+        "pred": "2008",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beba103aeaaa14008c92e5",
+        "question": "Who slipped on the Levi's Stadium turf in week 6 of the 2015 NFL season?",
+        "gold": [
+          "Justin Tucker",
+          "Tucker"
+        ],
+        "pred": "Deion Branch",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebad93aeaaa14008c92f9",
+        "question": "Who was designated as the home team in the Super Bowl?",
+        "gold": [
+          "Broncos",
+          "the Broncos"
+        ],
+        "pred": "The Buffalo Bills",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebbbf3aeaaa14008c9315",
+        "question": "When did the NFL announce the suspension of using Roman numerals to brand the Super Bowl?",
+        "gold": [
+          "June 4, 2014",
+          "On June 4, 2014",
+          "2014"
+        ],
+        "pred": "2017",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebc383aeaaa14008c931f",
+        "question": "What color was featured in promotions related to Super Bowl 50?",
+        "gold": [
+          "gold"
+        ],
+        "pred": "gold",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bebcbe3aeaaa14008c9325",
+        "question": "In what venue did the NFL Experience take place?",
+        "gold": [
+          "Moscone Center",
+          "the Moscone Center"
+        ],
+        "pred": "The Ford Field",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebd713aeaaa14008c932f",
+        "question": "At what university is Bellomy Field located?",
+        "gold": [
+          "Santa Clara University"
+        ],
+        "pred": "University of North Carolina at Charlotte",
+        "em": 0.0,
+        "f1": 0.2222222222222222
+      },
+      {
+        "id": "56bec0dd3aeaaa14008c9357",
+        "question": "On what television station could an American viewer watch the game?",
+        "gold": [
+          "CBS"
+        ],
+        "pred": "ESPN",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec1823aeaaa14008c9361",
+        "question": "Which network broadcast the game in Spanish?",
+        "gold": [
+          "ESPN Deportes"
+        ],
+        "pred": "ESPN Deportes",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "56bec3153aeaaa14008c9389",
+        "question": "What was the base rate for a 30-second ad during Super Bowl 50?",
+        "gold": [
+          "$5,000,000",
+          "$5,000,000,"
+        ],
+        "pred": "$5 million",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec4343aeaaa14008c93a9",
+        "question": "What Universal trailer debuted during the Super Bowl?",
+        "gold": [
+          "Jason Bourne"
+        ],
+        "pred": "The 2016 trailer for Furious 7",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec5233aeaaa14008c93cf",
+        "question": "What radio station is located at 103.5FM on the dial in Denver?",
+        "gold": [
+          "KRFX"
+        ],
+        "pred": "KHOW",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec6573aeaaa14008c93e9",
+        "question": "Who was the Most Valuable Player of Super Bowl II?",
+        "gold": [
+          "Bart Starr",
+          "Starr"
+        ],
+        "pred": "Jim Brown",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec7353aeaaa14008c940d",
+        "question": "On what date did the NFL announce that Coldplay would headline the halftime show?",
+        "gold": [
+          "December 3"
+        ],
+        "pred": "October 12, 2017",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec7a63aeaaa14008c9417",
+        "question": "What team received the opening kickoff?",
+        "gold": [
+          "Denver"
+        ],
+        "pred": "Minnesota",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec8243aeaaa14008c942b",
+        "question": "Which former referee served as an analyst for CBS?",
+        "gold": [
+          "Mike Carey",
+          "Carey"
+        ],
+        "pred": "Bill Mazzella",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec8a13aeaaa14008c9435",
+        "question": "Who ran for a Carolina touchdown to make the score 10\u20137?",
+        "gold": [
+          "Jonathan Stewart",
+          "Stewart"
+        ],
+        "pred": "Derek Moye",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec9133aeaaa14008c9445",
+        "question": "Who tackled Mike Tolbert and caused a fumble?",
+        "gold": [
+          "Darian Stewart",
+          "Stewart"
+        ],
+        "pred": "Daryl Washington",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec98e3aeaaa14008c9455",
+        "question": "Who was on the receiving end of a 45-yard pass from Cam Newton?",
+        "gold": [
+          "Ted Ginn Jr.",
+          "Ted Ginn Jr"
+        ],
+        "pred": "DeAngelo Henderson",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec9e83aeaaa14008c945f",
+        "question": "Who recovered a Manning fumble?",
+        "gold": [
+          "Ealy"
+        ],
+        "pred": "Drew Bledsoe",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beca913aeaaa14008c946d",
+        "question": "On what yard line did Carolina begin with 4:51 left in the game?",
+        "gold": [
+          "24",
+          "their own 24"
+        ],
+        "pred": "their own 29",
+        "em": 0.0,
+        "f1": 0.6666666666666666
+      },
+      {
+        "id": "56becaf93aeaaa14008c9481",
+        "question": "How many solo sacks did Von Miller have in the game?",
+        "gold": [
+          "five",
+          "2\u00bd",
+          "2"
+        ],
+        "pred": "1",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a5f54776f41900660f45",
+        "question": "What was Maria Curie the first female recipient of?",
+        "gold": [
+          "Nobel Prize"
+        ],
+        "pred": "Nobel Prize",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57337ddc4776f41900660bbb",
+        "question": "How far from Warsaw does the Vistula river's environment change noticeably?",
+        "gold": [
+          "15 kilometres",
+          "About 15 kilometres"
+        ],
+        "pred": "100 km",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57337ea24776f41900660bd0",
+        "question": "What was Warsaw the most diverse of in Poland?",
+        "gold": [
+          "city",
+          "Demographically"
+        ],
+        "pred": "city",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339555d058e614000b5df4",
+        "question": "What is the second academic school of technology in Poland?",
+        "gold": [
+          "Warsaw University of Technology"
+        ],
+        "pred": "Polish School of Mathematics",
+        "em": 0.0,
+        "f1": 0.25
+      },
+      {
+        "id": "57339902d058e614000b5e70",
+        "question": "When was the University Library founded?",
+        "gold": [
+          "1816"
+        ],
+        "pred": "1850",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "573399b54776f41900660e64",
+        "question": "What suffered considerably for Warsaw when it had an Eastern Bloc economy?",
+        "gold": [
+          "infrastructure"
+        ],
+        "pred": "Warsaw",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339a554776f41900660e74",
+        "question": "Where are some of the best medical facilities in East-Central Europe located?",
+        "gold": [
+          "Warsaw"
+        ],
+        "pred": "Sofia, Bulgaria",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339ad74776f41900660e86",
+        "question": "What type of venue is the Teatr Wielki?",
+        "gold": [
+          "musical"
+        ],
+        "pred": "Theater",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339c16d058e614000b5ec5",
+        "question": "What is the Saxon Garden in Polish?",
+        "gold": [
+          "Ogr\u00f3d Saski"
+        ],
+        "pred": "Ogr\u00f3d Saski",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57339dd94776f41900660ecc",
+        "question": "What is the polish word for wreaths?",
+        "gold": [
+          "Wianki"
+        ],
+        "pred": "krzywe",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339eb9d058e614000b5ef6",
+        "question": "What does the world's first Museum of Posters have one of the largest collections of in the world?",
+        "gold": [
+          "art posters"
+        ],
+        "pred": "Russian art",
+        "em": 0.0,
+        "f1": 0.5
+      },
+      {
+        "id": "5733a1854776f41900660f0a",
+        "question": "Where can a tribute to the fall of Warsaw be found?",
+        "gold": [
+          "Warsaw Uprising Museum"
+        ],
+        "pred": "Warsaw Uprising Museum",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5733a2a9d058e614000b5f28",
+        "question": "What castle currently houses the Centre for Contemporary Art?",
+        "gold": [
+          "Royal Ujazd\u00f3w Castle",
+          "Royal Ujazd\u00f3w"
+        ],
+        "pred": "Castle of Alba",
+        "em": 0.0,
+        "f1": 0.3333333333333333
+      },
+      {
+        "id": "5733a32bd058e614000b5f32",
+        "question": "Who won the Ekstraklasa Championship in 2000?",
+        "gold": [
+          "Polonia Warsaw"
+        ],
+        "pred": "G\u00f3rnik Zabrze",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a45d4776f41900660f23",
+        "question": "What is polish for \"mermaid\"?",
+        "gold": [
+          "syrenka"
+        ],
+        "pred": "morsyczka",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a560d058e614000b5f77",
+        "question": "What did Artur Oppman give to the world?",
+        "gold": [
+          "legend",
+          "The best-known legend"
+        ],
+        "pred": "The first programmable computer",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a6ac4776f41900660f58",
+        "question": "Where was the famous artist Tamara de Lempicka born?",
+        "gold": [
+          "Warsaw"
+        ],
+        "pred": "Warsaw",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "573312fcd058e614000b56e6",
+        "question": "Who ranked Warsaw as the 32nd most liveable city in the world?",
+        "gold": [
+          "Economist Intelligence Unit"
+        ],
+        "pred": "The Economist",
+        "em": 0.0,
+        "f1": 0.5
+      },
+      {
+        "id": "573314e3d058e614000b56f0",
+        "question": "What archdiocese is Warsaw the seat of?",
+        "gold": [
+          "Roman Catholic"
+        ],
+        "pred": "Warsaw Diocese",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332442d058e614000b5720",
+        "question": "What is Warsaw's name in the Polish language?",
+        "gold": [
+          "Warszawa"
+        ],
+        "pred": "Warszawa",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57332562d058e614000b5730",
+        "question": "What city, raided by clans and dukes, preceded the founding of Warszowa?",
+        "gold": [
+          "Jazd\u00f3w"
+        ],
+        "pred": "Krak\u00f3w",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733266d4776f41900660712",
+        "question": "Who did Warsaw serve as the seat for in 1529?",
+        "gold": [
+          "General Sejm"
+        ],
+        "pred": "King Sigismund the Old",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332a734776f41900660726",
+        "question": "How long was Warsaw the capital of the Polish-Lithuanian Commonwealth?",
+        "gold": [
+          "until 1796"
+        ],
+        "pred": "108 years",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332b66d058e614000b5758",
+        "question": "How long was Warsaw occupied by Germany?",
+        "gold": [
+          "from 4 August 1915 until November 1918",
+          "4 August 1915 until November 1918"
+        ],
+        "pred": "2 and a half years",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332c1e4776f4190066073a",
+        "question": "When did Germany invade Poland and in doing so start World War II?",
+        "gold": [
+          "September 1939",
+          "1 September 1939"
+        ],
+        "pred": "1 September 1939",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57332e48d058e614000b5762",
+        "question": "What army was pushing deep into Polish territory to pursue the Germans in 1944?",
+        "gold": [
+          "the Red Army",
+          "Red Army",
+          "e Red Army"
+        ],
+        "pred": "The Red Army",
+        "em": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "57332f81d058e614000b5776",
+        "question": "What campaign did the Communist regime initiate after WWII?",
+        "gold": [
+          "\"Bricks for Warsaw\"",
+          "Bricks for Warsaw"
+        ],
+        "pred": "Operation Grapes of Wrath",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "573330444776f41900660758",
+        "question": "What pope as a native of Poland?",
+        "gold": [
+          "John Paul II"
+        ],
+        "pred": "St. John Paul II",
+        "em": 0.0,
+        "f1": 0.8571428571428571
+      },
+      {
+        "id": "5733314e4776f4190066076a",
+        "question": "How many kilometers is Warsaw from the Carpathian Mountains?",
+        "gold": [
+          "about 300",
+          "300"
+        ],
+        "pred": "150 km",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57335c20d058e614000b58f9",
+        "question": "How many geomorphologic formations is Warsaw on?",
+        "gold": [
+          "two"
+        ],
+        "pred": "2",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57335ddbd058e614000b592f",
+        "question": "What plateau has groups of clay pits?",
+        "gold": [
+          "moraine"
+        ],
+        "pred": "The North York Moors",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57335fcad058e614000b5970",
+        "question": "What does Warsaw's mixture of architectural styles reflect?",
+        "gold": [
+          "turbulent history of the city",
+          "turbulent history of the city and country"
+        ],
+        "pred": "Warsaw's mixture of architectural styles reflects its history as a",
+        "em": 0.0,
+        "f1": 0.30769230769230765
+      },
+      {
+        "id": "573361404776f4190066093c",
+        "question": "What type of architecture is represented in the majestic churches?",
+        "gold": [
+          "Gothic"
+        ],
+        "pred": "Gothic architecture",
+        "em": 0.0,
+        "f1": 0.6666666666666666
+      }
+    ],
+    "no_context": [
+      {
+        "id": "56be4db0acb8001400a502ec",
+        "question": "Which NFL team represented the AFC at Super Bowl 50?",
+        "gold": [
+          "Denver Broncos"
+        ],
+        "pred": "span(AFC)",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56be4e1facb8001400a502f6",
+        "question": "Which Carolina Panthers player was named Most Valuable Player?",
+        "gold": [
+          "Cam Newton"
+        ],
+        "pred": "span Carolina Panthers",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56be54bdacb8001400a50322",
+        "question": "When were the two finalists for hosting Super Bowl 50 announced?",
+        "gold": [
+          "October 16, 2012",
+          "October 16, 2012,"
+        ],
+        "pred": "span 2015",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56be572b3aeaaa14008c9052",
+        "question": "Who coached each Super Bowl 50 participant in their most recent Super Bowl appearance prior to Super Bowl 50?",
+        "gold": [
+          "John Fox",
+          "Fox"
+        ],
+        "pred": "span",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56be59683aeaaa14008c9058",
+        "question": "Whic Carolina Panthers running back was waived?",
+        "gold": [
+          "DeAngelo Williams",
+          "Williams"
+        ],
+        "pred": "span Carolina Panthers running back was Ahmad Bradshaw",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb3a03aeaaa14008c9247",
+        "question": "How many Pro Bowlers were on the Panthers offense?",
+        "gold": [
+          "six"
+        ],
+        "pred": "span 3",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb4343aeaaa14008c925b",
+        "question": "How many points did the Panthers defense surrender?",
+        "gold": [
+          "308"
+        ],
+        "pred": "span 22",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb57b3aeaaa14008c9279",
+        "question": "What was Peyton Manning's passer rating for the season?",
+        "gold": [
+          "67.9"
+        ],
+        "pred": "span Peyton Manning's passer rating for the season was 9",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb6533aeaaa14008c928d",
+        "question": "How many yards did the Broncos' defense give up?",
+        "gold": [
+          "4,530"
+        ],
+        "pred": "span Broncos' defense gave up 389 yards",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beb90c3aeaaa14008c92c7",
+        "question": "When was Manning picked #1 in the NFL Draft?",
+        "gold": [
+          "1998"
+        ],
+        "pred": "span 1987",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beba103aeaaa14008c92e5",
+        "question": "Who slipped on the Levi's Stadium turf in week 6 of the 2015 NFL season?",
+        "gold": [
+          "Justin Tucker",
+          "Tucker"
+        ],
+        "pred": "span 6",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebad93aeaaa14008c92f9",
+        "question": "Who was designated as the home team in the Super Bowl?",
+        "gold": [
+          "Broncos",
+          "the Broncos"
+        ],
+        "pred": "span Super Bowl",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebbbf3aeaaa14008c9315",
+        "question": "When did the NFL announce the suspension of using Roman numerals to brand the Super Bowl?",
+        "gold": [
+          "June 4, 2014",
+          "On June 4, 2014",
+          "2014"
+        ],
+        "pred": "span 2021",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebc383aeaaa14008c931f",
+        "question": "What color was featured in promotions related to Super Bowl 50?",
+        "gold": [
+          "gold"
+        ],
+        "pred": "span Super Bowl 50",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebcbe3aeaaa14008c9325",
+        "question": "In what venue did the NFL Experience take place?",
+        "gold": [
+          "Moscone Center",
+          "the Moscone Center"
+        ],
+        "pred": "span NFL Experience",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bebd713aeaaa14008c932f",
+        "question": "At what university is Bellomy Field located?",
+        "gold": [
+          "Santa Clara University"
+        ],
+        "pred": "span 19 \"Bellamy Football Field\"",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec0dd3aeaaa14008c9357",
+        "question": "On what television station could an American viewer watch the game?",
+        "gold": [
+          "CBS"
+        ],
+        "pred": "span American viewer could watch the game on NBC",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec1823aeaaa14008c9361",
+        "question": "Which network broadcast the game in Spanish?",
+        "gold": [
+          "ESPN Deportes"
+        ],
+        "pred": "span",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec3153aeaaa14008c9389",
+        "question": "What was the base rate for a 30-second ad during Super Bowl 50?",
+        "gold": [
+          "$5,000,000",
+          "$5,000,000,"
+        ],
+        "pred": "span 28.1_millions",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec4343aeaaa14008c93a9",
+        "question": "What Universal trailer debuted during the Super Bowl?",
+        "gold": [
+          "Jason Bourne"
+        ],
+        "pred": "span 1980 Universal Monsters trailer",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec5233aeaaa14008c93cf",
+        "question": "What radio station is located at 103.5FM on the dial in Denver?",
+        "gold": [
+          "KRFX"
+        ],
+        "pred": "span 103.5FM",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec6573aeaaa14008c93e9",
+        "question": "Who was the Most Valuable Player of Super Bowl II?",
+        "gold": [
+          "Bart Starr",
+          "Starr"
+        ],
+        "pred": "span Super Bowl II",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec7353aeaaa14008c940d",
+        "question": "On what date did the NFL announce that Coldplay would headline the halftime show?",
+        "gold": [
+          "December 3"
+        ],
+        "pred": "span",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec7a63aeaaa14008c9417",
+        "question": "What team received the opening kickoff?",
+        "gold": [
+          "Denver"
+        ],
+        "pred": "span 2",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec8243aeaaa14008c942b",
+        "question": "Which former referee served as an analyst for CBS?",
+        "gold": [
+          "Mike Carey",
+          "Carey"
+        ],
+        "pred": "span 2",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec8a13aeaaa14008c9435",
+        "question": "Who ran for a Carolina touchdown to make the score 10\u20137?",
+        "gold": [
+          "Jonathan Stewart",
+          "Stewart"
+        ],
+        "pred": "span 10\u20137",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec9133aeaaa14008c9445",
+        "question": "Who tackled Mike Tolbert and caused a fumble?",
+        "gold": [
+          "Darian Stewart",
+          "Stewart"
+        ],
+        "pred": "span Mike Shanahan",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec98e3aeaaa14008c9455",
+        "question": "Who was on the receiving end of a 45-yard pass from Cam Newton?",
+        "gold": [
+          "Ted Ginn Jr.",
+          "Ted Ginn Jr"
+        ],
+        "pred": "span Cam Newton",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56bec9e83aeaaa14008c945f",
+        "question": "Who recovered a Manning fumble?",
+        "gold": [
+          "Ealy"
+        ],
+        "pred": "span Who",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56beca913aeaaa14008c946d",
+        "question": "On what yard line did Carolina begin with 4:51 left in the game?",
+        "gold": [
+          "24",
+          "their own 24"
+        ],
+        "pred": "span Carolina began with 4:51 left in the",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "56becaf93aeaaa14008c9481",
+        "question": "How many solo sacks did Von Miller have in the game?",
+        "gold": [
+          "five",
+          "2\u00bd",
+          "2"
+        ],
+        "pred": "span 0",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a5f54776f41900660f45",
+        "question": "What was Maria Curie the first female recipient of?",
+        "gold": [
+          "Nobel Prize"
+        ],
+        "pred": "span(Maria Curie, the first female recipient of Nobel",
+        "em": 0.0,
+        "f1": 0.22222222222222224
+      },
+      {
+        "id": "57337ddc4776f41900660bbb",
+        "question": "How far from Warsaw does the Vistula river's environment change noticeably?",
+        "gold": [
+          "15 kilometres",
+          "About 15 kilometres"
+        ],
+        "pred": "span 6",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57337ea24776f41900660bd0",
+        "question": "What was Warsaw the most diverse of in Poland?",
+        "gold": [
+          "city",
+          "Demographically"
+        ],
+        "pred": "span Warsaw was the most diverse city of Poland",
+        "em": 0.0,
+        "f1": 0.2222222222222222
+      },
+      {
+        "id": "57339555d058e614000b5df4",
+        "question": "What is the second academic school of technology in Poland?",
+        "gold": [
+          "Warsaw University of Technology"
+        ],
+        "pred": "span 2",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339902d058e614000b5e70",
+        "question": "When was the University Library founded?",
+        "gold": [
+          "1816"
+        ],
+        "pred": "span 1965",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "573399b54776f41900660e64",
+        "question": "What suffered considerably for Warsaw when it had an Eastern Bloc economy?",
+        "gold": [
+          "infrastructure"
+        ],
+        "pred": "span Warsaw",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339a554776f41900660e74",
+        "question": "Where are some of the best medical facilities in East-Central Europe located?",
+        "gold": [
+          "Warsaw"
+        ],
+        "pred": "span East-Central Europe",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339ad74776f41900660e86",
+        "question": "What type of venue is the Teatr Wielki?",
+        "gold": [
+          "musical"
+        ],
+        "pred": "span Teatr Wielki is a theatre venue",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339c16d058e614000b5ec5",
+        "question": "What is the Saxon Garden in Polish?",
+        "gold": [
+          "Ogr\u00f3d Saski"
+        ],
+        "pred": "answer span:Saxon Garden",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339dd94776f41900660ecc",
+        "question": "What is the polish word for wreaths?",
+        "gold": [
+          "Wianki"
+        ],
+        "pred": "answer span: answer span: obr\u00f3jka",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57339eb9d058e614000b5ef6",
+        "question": "What does the world's first Museum of Posters have one of the largest collections of in the world?",
+        "gold": [
+          "art posters"
+        ],
+        "pred": "span world's first Museum of Posters",
+        "em": 0.0,
+        "f1": 0.25
+      },
+      {
+        "id": "5733a1854776f41900660f0a",
+        "question": "Where can a tribute to the fall of Warsaw be found?",
+        "gold": [
+          "Warsaw Uprising Museum"
+        ],
+        "pred": "span Warsaw Rising Museum",
+        "em": 0.0,
+        "f1": 0.5714285714285715
+      },
+      {
+        "id": "5733a2a9d058e614000b5f28",
+        "question": "What castle currently houses the Centre for Contemporary Art?",
+        "gold": [
+          "Royal Ujazd\u00f3w Castle",
+          "Royal Ujazd\u00f3w"
+        ],
+        "pred": "span 18 \"Centre for Contemporary Art\"",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a32bd058e614000b5f32",
+        "question": "Who won the Ekstraklasa Championship in 2000?",
+        "gold": [
+          "Polonia Warsaw"
+        ],
+        "pred": "span 2000",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a45d4776f41900660f23",
+        "question": "What is polish for \"mermaid\"?",
+        "gold": [
+          "syrenka"
+        ],
+        "pred": "\"npoki\"",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a560d058e614000b5f77",
+        "question": "What did Artur Oppman give to the world?",
+        "gold": [
+          "legend",
+          "The best-known legend"
+        ],
+        "pred": "span Artur Oppman gave crystallography to the",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733a6ac4776f41900660f58",
+        "question": "Where was the famous artist Tamara de Lempicka born?",
+        "gold": [
+          "Warsaw"
+        ],
+        "pred": "span Tamara de Lempicka",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "573312fcd058e614000b56e6",
+        "question": "Who ranked Warsaw as the 32nd most liveable city in the world?",
+        "gold": [
+          "Economist Intelligence Unit"
+        ],
+        "pred": "span(Warsaw)",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "573314e3d058e614000b56f0",
+        "question": "What archdiocese is Warsaw the seat of?",
+        "gold": [
+          "Roman Catholic"
+        ],
+        "pred": "span Warsaw is the seat of Warsaw Archbishopric.",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332442d058e614000b5720",
+        "question": "What is Warsaw's name in the Polish language?",
+        "gold": [
+          "Warszawa"
+        ],
+        "pred": "Warsaw spans Warsaw",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332562d058e614000b5730",
+        "question": "What city, raided by clans and dukes, preceded the founding of Warszowa?",
+        "gold": [
+          "Jazd\u00f3w"
+        ],
+        "pred": "span(Warsaw)",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733266d4776f41900660712",
+        "question": "Who did Warsaw serve as the seat for in 1529?",
+        "gold": [
+          "General Sejm"
+        ],
+        "pred": "span 1529 Warsaw served as the seat for",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332a734776f41900660726",
+        "question": "How long was Warsaw the capital of the Polish-Lithuanian Commonwealth?",
+        "gold": [
+          "until 1796"
+        ],
+        "pred": "span 109",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332b66d058e614000b5758",
+        "question": "How long was Warsaw occupied by Germany?",
+        "gold": [
+          "from 4 August 1915 until November 1918",
+          "4 August 1915 until November 1918"
+        ],
+        "pred": "span 4",
+        "em": 0.0,
+        "f1": 0.25
+      },
+      {
+        "id": "57332c1e4776f4190066073a",
+        "question": "When did Germany invade Poland and in doing so start World War II?",
+        "gold": [
+          "September 1939",
+          "1 September 1939"
+        ],
+        "pred": "span 1939",
+        "em": 0.0,
+        "f1": 0.5
+      },
+      {
+        "id": "57332e48d058e614000b5762",
+        "question": "What army was pushing deep into Polish territory to pursue the Germans in 1944?",
+        "gold": [
+          "the Red Army",
+          "Red Army",
+          "e Red Army"
+        ],
+        "pred": "span 1944",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57332f81d058e614000b5776",
+        "question": "What campaign did the Communist regime initiate after WWII?",
+        "gold": [
+          "\"Bricks for Warsaw\"",
+          "Bricks for Warsaw"
+        ],
+        "pred": "span 1948 Czechoslovak communist parliamentary election",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "573330444776f41900660758",
+        "question": "What pope as a native of Poland?",
+        "gold": [
+          "John Paul II"
+        ],
+        "pred": "span 8",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "5733314e4776f4190066076a",
+        "question": "How many kilometers is Warsaw from the Carpathian Mountains?",
+        "gold": [
+          "about 300",
+          "300"
+        ],
+        "pred": "span Warsaw is approximately 200 kilometers from the Car",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57335c20d058e614000b58f9",
+        "question": "How many geomorphologic formations is Warsaw on?",
+        "gold": [
+          "two"
+        ],
+        "pred": "span 1",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57335ddbd058e614000b592f",
+        "question": "What plateau has groups of clay pits?",
+        "gold": [
+          "moraine"
+        ],
+        "pred": "span plateau",
+        "em": 0.0,
+        "f1": 0.0
+      },
+      {
+        "id": "57335fcad058e614000b5970",
+        "question": "What does Warsaw's mixture of architectural styles reflect?",
+        "gold": [
+          "turbulent history of the city",
+          "turbulent history of the city and country"
+        ],
+        "pred": "span Warsaw's mixture of architectural styles reflects",
+        "em": 0.0,
+        "f1": 0.18181818181818182
+      },
+      {
+        "id": "573361404776f4190066093c",
+        "question": "What type of architecture is represented in the majestic churches?",
+        "gold": [
+          "Gothic"
+        ],
+        "pred": "span What type of architecture is represented in the majestic churches?",
+        "em": 0.0,
+        "f1": 0.0
+      }
+    ]
+  },
+  "controls": {
+    "shuffled": 0.09375,
+    "zero": 0.15625,
+    "no_context": 0.0
+  },
+  "controls_f1": {
+    "shuffled": 0.173339420995671,
+    "zero": 0.22349568833943834,
+    "no_context": 0.03433892496392496
+  },
+  "controls_above_floor": true,
+  "prior_dominated": false,
+  "floor_margin": 0.1,
+  "prior_floor": 0.5,
+  "token_cut": 5.961521050248981,
+  "receiver_input_tokens": {
+    "text_full": {
+      "n": 64,
+      "total_unpadded": 13169,
+      "mean_unpadded": 205.765625,
+      "min_unpadded": 130,
+      "max_unpadded": 359,
+      "padded_total": 17696
+    },
+    "packet": {
+      "n": 64,
+      "total_unpadded": 2209,
+      "mean_unpadded": 34.515625,
+      "min_unpadded": 29,
+      "max_unpadded": 46,
+      "padded_total": 2656
+    },
+    "rag_chunk": {
+      "n": 64,
+      "total_unpadded": 5744,
+      "mean_unpadded": 89.75,
+      "min_unpadded": 58,
+      "max_unpadded": 141,
+      "padded_total": 7120
+    },
+    "no_context": {
+      "n": 64,
+      "total_unpadded": 2209,
+      "mean_unpadded": 34.515625,
+      "min_unpadded": 29,
+      "max_unpadded": 46,
+      "padded_total": 2656
+    },
+    "shuffled": {
+      "n": 64,
+      "total_unpadded": 2209,
+      "mean_unpadded": 34.515625,
+      "min_unpadded": 29,
+      "max_unpadded": 46,
+      "padded_total": 2656
+    },
+    "zero": {
+      "n": 64,
+      "total_unpadded": 2209,
+      "mean_unpadded": 34.515625,
+      "min_unpadded": 29,
+      "max_unpadded": 46,
+      "padded_total": 2656
+    }
+  },
+  "prefill_time": {
+    "arms": {
+      "text_full": {
+        "warmup_s": 272.81947038299404,
+        "samples_s": [
+          272.3807879430242,
+          285.0582747630542,
+          283.54974391602445
+        ],
+        "median_s": 283.54974391602445,
+        "per_doc_ms": 4430.464748687882
+      },
+      "packet": {
+        "warmup_s": 50.38486665603705,
+        "samples_s": [
+          51.161211442085914,
+          50.736907192040235,
+          51.185647202073596
+        ],
+        "median_s": 51.161211442085914,
+        "per_doc_ms": 799.3939287825924
+      },
+      "rag_chunk": {
+        "warmup_s": 122.02141193393618,
+        "samples_s": [
+          120.40555361995939,
+          118.57870155200362,
+          119.02453494700603
+        ],
+        "median_s": 119.02453494700603,
+        "per_doc_ms": 1859.7583585469692
+      },
+      "shuffled": {
+        "warmup_s": 46.74199292703997,
+        "samples_s": [
+          49.43726105999667,
+          51.38094641501084,
+          51.00469529395923
+        ],
+        "median_s": 51.00469529395923,
+        "per_doc_ms": 796.948363968113
+      },
+      "zero": {
+        "warmup_s": 45.85661371599417,
+        "samples_s": [
+          45.14934177300893,
+          49.72613643994555,
+          48.674692568019964
+        ],
+        "median_s": 48.674692568019964,
+        "per_doc_ms": 760.5420713753119
+      },
+      "no_context": {
+        "warmup_s": 49.34142784308642,
+        "samples_s": [
+          49.41693425097037,
+          48.21992294199299,
+          46.98121959599666
+        ],
+        "median_s": 48.21992294199299,
+        "per_doc_ms": 753.4362959686405
+      }
+    },
+    "host": "AetalD",
+    "device": "cpu",
+    "batch": 8,
+    "boundary": "receiver prompt tokenization + frozen receiver forward + injection hook to last-token logits; injection vectors precomputed; 1 warmup + repeats median"
+  },
+  "sender_packet_construction": {
+    "samples_s": [
+      0.04225630406290293,
+      0.037815824965946376,
+      0.03618063102476299
+    ],
+    "median_s": 0.037815824965946376,
+    "per_doc_ms": 0.5908722650929121,
+    "boundary": "pool + sender_adapter + quantize on captured sender hiddens; excludes frozen SmolLM2 forward and disk write"
+  },
+  "packet_reuse": {
+    "skipped": true,
+    "reason": "SQuAD v1.1 provides no paraphrase questions for the same answer span"
+  },
+  "packet_disk": {
+    "packet_width": 16,
+    "bytes_per_packet_payload": 20,
+    "payload_format": "int8 payload (packet_width) + little-endian fp32 scale (4)",
+    "n_packets": 64,
+    "combined_file": "runs/E70/packets_test.bin",
+    "combined_disk": {
+      "logical_bytes": 1280,
+      "fs_block_bytes": 4096
+    },
+    "example_file": "runs/E70/packet_000.bin",
+    "example_disk": {
+      "logical_bytes": 20,
+      "fs_block_bytes": 4096
+    },
+    "roundtrip_max_abs_error": 0.0
+  },
+  "rag": {
+    "train_chunks": 920,
+    "train_chunk_words_mean": 36.391304347826086,
+    "test_diag": [
+      {
+        "id": "56be4db0acb8001400a502ec",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 47,
+        "contains_answer": true,
+        "bm25_score": 31.723549741107618
+      },
+      {
+        "id": "56be4e1facb8001400a502f6",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 48,
+        "contains_answer": true,
+        "bm25_score": 32.498845118635955
+      },
+      {
+        "id": "56be54bdacb8001400a50322",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 46,
+        "contains_answer": true,
+        "bm25_score": 26.755174051524385
+      },
+      {
+        "id": "56be572b3aeaaa14008c9052",
+        "n_chunks": 4,
+        "chunk_idx": 3,
+        "chunk_words": 19,
+        "contains_answer": true,
+        "bm25_score": 93.65797355040787
+      },
+      {
+        "id": "56be59683aeaaa14008c9058",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 54,
+        "contains_answer": true,
+        "bm25_score": 21.593496113989726
+      },
+      {
+        "id": "56beb3a03aeaaa14008c9247",
+        "n_chunks": 6,
+        "chunk_idx": 0,
+        "chunk_words": 20,
+        "contains_answer": true,
+        "bm25_score": 27.342712079359533
+      },
+      {
+        "id": "56beb4343aeaaa14008c925b",
+        "n_chunks": 6,
+        "chunk_idx": 0,
+        "chunk_words": 28,
+        "contains_answer": true,
+        "bm25_score": 22.59414934863615
+      },
+      {
+        "id": "56beb57b3aeaaa14008c9279",
+        "n_chunks": 4,
+        "chunk_idx": 0,
+        "chunk_words": 37,
+        "contains_answer": true,
+        "bm25_score": 26.824654468950705
+      },
+      {
+        "id": "56beb6533aeaaa14008c928d",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 35,
+        "contains_answer": true,
+        "bm25_score": 21.511181280961488
+      },
+      {
+        "id": "56beb90c3aeaaa14008c92c7",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 39,
+        "contains_answer": true,
+        "bm25_score": 38.83384211656545
+      },
+      {
+        "id": "56beba103aeaaa14008c92e5",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 77,
+        "contains_answer": true,
+        "bm25_score": 30.647070136926196
+      },
+      {
+        "id": "56bebad93aeaaa14008c92f9",
+        "n_chunks": 6,
+        "chunk_idx": 4,
+        "chunk_words": 36,
+        "contains_answer": false,
+        "bm25_score": 37.112362272668705
+      },
+      {
+        "id": "56bebbbf3aeaaa14008c9315",
+        "n_chunks": 4,
+        "chunk_idx": 0,
+        "chunk_words": 49,
+        "contains_answer": true,
+        "bm25_score": 47.093342598852246
+      },
+      {
+        "id": "56bebc383aeaaa14008c931f",
+        "n_chunks": 2,
+        "chunk_idx": 0,
+        "chunk_words": 55,
+        "contains_answer": true,
+        "bm25_score": 23.421896013252283
+      },
+      {
+        "id": "56bebcbe3aeaaa14008c9325",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 45,
+        "contains_answer": true,
+        "bm25_score": 11.979489145820068
+      },
+      {
+        "id": "56bebd713aeaaa14008c932f",
+        "n_chunks": 2,
+        "chunk_idx": 0,
+        "chunk_words": 38,
+        "contains_answer": true,
+        "bm25_score": 18.12188988968139
+      },
+      {
+        "id": "56bec0dd3aeaaa14008c9357",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 48,
+        "contains_answer": true,
+        "bm25_score": 10.162213689479941
+      },
+      {
+        "id": "56bec1823aeaaa14008c9361",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 37,
+        "contains_answer": true,
+        "bm25_score": 17.602846495424068
+      },
+      {
+        "id": "56bec3153aeaaa14008c9389",
+        "n_chunks": 5,
+        "chunk_idx": 0,
+        "chunk_words": 31,
+        "contains_answer": true,
+        "bm25_score": 42.71203467522589
+      },
+      {
+        "id": "56bec4343aeaaa14008c93a9",
+        "n_chunks": 2,
+        "chunk_idx": 0,
+        "chunk_words": 23,
+        "contains_answer": false,
+        "bm25_score": 23.360965238449356
+      },
+      {
+        "id": "56bec5233aeaaa14008c93cf",
+        "n_chunks": 4,
+        "chunk_idx": 0,
+        "chunk_words": 42,
+        "contains_answer": true,
+        "bm25_score": 21.258165483724625
+      },
+      {
+        "id": "56bec6573aeaaa14008c93e9",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 25,
+        "contains_answer": false,
+        "bm25_score": 28.30293085936347
+      },
+      {
+        "id": "56bec7353aeaaa14008c940d",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 34,
+        "contains_answer": true,
+        "bm25_score": 28.199592698243375
+      },
+      {
+        "id": "56bec7a63aeaaa14008c9417",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 36,
+        "contains_answer": true,
+        "bm25_score": 13.96147956040668
+      },
+      {
+        "id": "56bec8243aeaaa14008c942b",
+        "n_chunks": 4,
+        "chunk_idx": 1,
+        "chunk_words": 23,
+        "contains_answer": true,
+        "bm25_score": 27.298027167968428
+      },
+      {
+        "id": "56bec8a13aeaaa14008c9435",
+        "n_chunks": 5,
+        "chunk_idx": 1,
+        "chunk_words": 38,
+        "contains_answer": true,
+        "bm25_score": 23.036704239320688
+      },
+      {
+        "id": "56bec9133aeaaa14008c9445",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 27,
+        "contains_answer": true,
+        "bm25_score": 32.13219680000667
+      },
+      {
+        "id": "56bec98e3aeaaa14008c9455",
+        "n_chunks": 5,
+        "chunk_idx": 0,
+        "chunk_words": 34,
+        "contains_answer": true,
+        "bm25_score": 36.535624992348104
+      },
+      {
+        "id": "56bec9e83aeaaa14008c945f",
+        "n_chunks": 3,
+        "chunk_idx": 1,
+        "chunk_words": 30,
+        "contains_answer": true,
+        "bm25_score": 15.706666757001162
+      },
+      {
+        "id": "56beca913aeaaa14008c946d",
+        "n_chunks": 6,
+        "chunk_idx": 0,
+        "chunk_words": 26,
+        "contains_answer": true,
+        "bm25_score": 48.9975881025647
+      },
+      {
+        "id": "56becaf93aeaaa14008c9481",
+        "n_chunks": 5,
+        "chunk_idx": 1,
+        "chunk_words": 32,
+        "contains_answer": true,
+        "bm25_score": 23.44125680244117
+      },
+      {
+        "id": "5733a5f54776f41900660f45",
+        "n_chunks": 2,
+        "chunk_idx": 0,
+        "chunk_words": 39,
+        "contains_answer": true,
+        "bm25_score": 26.91899981402393
+      },
+      {
+        "id": "57337ddc4776f41900660bbb",
+        "n_chunks": 4,
+        "chunk_idx": 1,
+        "chunk_words": 34,
+        "contains_answer": true,
+        "bm25_score": 25.782022639116047
+      },
+      {
+        "id": "57337ea24776f41900660bd0",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 48,
+        "contains_answer": true,
+        "bm25_score": 18.171532860043552
+      },
+      {
+        "id": "57339555d058e614000b5df4",
+        "n_chunks": 3,
+        "chunk_idx": 1,
+        "chunk_words": 25,
+        "contains_answer": true,
+        "bm25_score": 28.385695676844726
+      },
+      {
+        "id": "57339902d058e614000b5e70",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 39,
+        "contains_answer": true,
+        "bm25_score": 14.960828776012512
+      },
+      {
+        "id": "573399b54776f41900660e64",
+        "n_chunks": 2,
+        "chunk_idx": 0,
+        "chunk_words": 49,
+        "contains_answer": true,
+        "bm25_score": 42.27809463810316
+      },
+      {
+        "id": "57339a554776f41900660e74",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 41,
+        "contains_answer": true,
+        "bm25_score": 30.78181767522614
+      },
+      {
+        "id": "57339ad74776f41900660e86",
+        "n_chunks": 2,
+        "chunk_idx": 0,
+        "chunk_words": 50,
+        "contains_answer": true,
+        "bm25_score": 13.584282997414684
+      },
+      {
+        "id": "57339c16d058e614000b5ec5",
+        "n_chunks": 2,
+        "chunk_idx": 0,
+        "chunk_words": 38,
+        "contains_answer": true,
+        "bm25_score": 13.106962472399886
+      },
+      {
+        "id": "57339dd94776f41900660ecc",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 45,
+        "contains_answer": true,
+        "bm25_score": 12.107951898503062
+      },
+      {
+        "id": "57339eb9d058e614000b5ef6",
+        "n_chunks": 2,
+        "chunk_idx": 0,
+        "chunk_words": 36,
+        "contains_answer": true,
+        "bm25_score": 50.214742251892744
+      },
+      {
+        "id": "5733a1854776f41900660f0a",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 32,
+        "contains_answer": true,
+        "bm25_score": 29.44245626254302
+      },
+      {
+        "id": "5733a2a9d058e614000b5f28",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 32,
+        "contains_answer": true,
+        "bm25_score": 42.11877280418733
+      },
+      {
+        "id": "5733a32bd058e614000b5f32",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 33,
+        "contains_answer": true,
+        "bm25_score": 29.146699264823997
+      },
+      {
+        "id": "5733a45d4776f41900660f23",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 34,
+        "contains_answer": true,
+        "bm25_score": 9.30502383153524
+      },
+      {
+        "id": "5733a560d058e614000b5f77",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 37,
+        "contains_answer": true,
+        "bm25_score": 14.980424980603036
+      },
+      {
+        "id": "5733a6ac4776f41900660f58",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 43,
+        "contains_answer": true,
+        "bm25_score": 35.35030083650386
+      },
+      {
+        "id": "573312fcd058e614000b56e6",
+        "n_chunks": 5,
+        "chunk_idx": 0,
+        "chunk_words": 31,
+        "contains_answer": true,
+        "bm25_score": 46.60565593737883
+      },
+      {
+        "id": "573314e3d058e614000b56f0",
+        "n_chunks": 4,
+        "chunk_idx": 0,
+        "chunk_words": 43,
+        "contains_answer": true,
+        "bm25_score": 19.205311422647323
+      },
+      {
+        "id": "57332442d058e614000b5720",
+        "n_chunks": 4,
+        "chunk_idx": 0,
+        "chunk_words": 38,
+        "contains_answer": true,
+        "bm25_score": 21.505219801287378
+      },
+      {
+        "id": "57332562d058e614000b5730",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 45,
+        "contains_answer": true,
+        "bm25_score": 27.199925390266316
+      },
+      {
+        "id": "5733266d4776f41900660712",
+        "n_chunks": 4,
+        "chunk_idx": 0,
+        "chunk_words": 36,
+        "contains_answer": true,
+        "bm25_score": 21.999151064575525
+      },
+      {
+        "id": "57332a734776f41900660726",
+        "n_chunks": 2,
+        "chunk_idx": 0,
+        "chunk_words": 47,
+        "contains_answer": true,
+        "bm25_score": 33.99883669210373
+      },
+      {
+        "id": "57332b66d058e614000b5758",
+        "n_chunks": 4,
+        "chunk_idx": 0,
+        "chunk_words": 33,
+        "contains_answer": true,
+        "bm25_score": 24.968795177060873
+      },
+      {
+        "id": "57332c1e4776f4190066073a",
+        "n_chunks": 4,
+        "chunk_idx": 0,
+        "chunk_words": 38,
+        "contains_answer": true,
+        "bm25_score": 13.187643984922472
+      },
+      {
+        "id": "57332e48d058e614000b5762",
+        "n_chunks": 4,
+        "chunk_idx": 0,
+        "chunk_words": 17,
+        "contains_answer": true,
+        "bm25_score": 52.36199414637888
+      },
+      {
+        "id": "57332f81d058e614000b5776",
+        "n_chunks": 2,
+        "chunk_idx": 0,
+        "chunk_words": 59,
+        "contains_answer": true,
+        "bm25_score": 16.879119820646665
+      },
+      {
+        "id": "573330444776f41900660758",
+        "n_chunks": 3,
+        "chunk_idx": 1,
+        "chunk_words": 48,
+        "contains_answer": false,
+        "bm25_score": 12.04305045776168
+      },
+      {
+        "id": "5733314e4776f4190066076a",
+        "n_chunks": 5,
+        "chunk_idx": 0,
+        "chunk_words": 38,
+        "contains_answer": true,
+        "bm25_score": 18.80164849279207
+      },
+      {
+        "id": "57335c20d058e614000b58f9",
+        "n_chunks": 4,
+        "chunk_idx": 0,
+        "chunk_words": 42,
+        "contains_answer": true,
+        "bm25_score": 23.52661693616937
+      },
+      {
+        "id": "57335ddbd058e614000b592f",
+        "n_chunks": 5,
+        "chunk_idx": 0,
+        "chunk_words": 26,
+        "contains_answer": true,
+        "bm25_score": 32.97998402826103
+      },
+      {
+        "id": "57335fcad058e614000b5970",
+        "n_chunks": 3,
+        "chunk_idx": 0,
+        "chunk_words": 43,
+        "contains_answer": true,
+        "bm25_score": 25.642528783992937
+      },
+      {
+        "id": "573361404776f4190066093c",
+        "n_chunks": 4,
+        "chunk_idx": 0,
+        "chunk_words": 39,
+        "contains_answer": true,
+        "bm25_score": 28.338322089210635
+      }
+    ],
+    "contains_answer_rate": 0.9375,
+    "test_chunk_words_mean": 38.078125
+  },
+  "attention_check": {
+    "answer_span_mass": {
+      "n": 64,
+      "mean": 0.0002912913315139178,
+      "std": 0.0015980551000174233,
+      "min": 2.1284096707319122e-10,
+      "max": 0.012766720727086067
+    },
+    "entropy": {
+      "n": 64,
+      "mean": 0.9345571932244638,
+      "std": 0.8221859035728222,
+      "min": 0.002844087313860655,
+      "max": 2.9060258865356445
+    },
+    "max_weight": {
+      "n": 64,
+      "mean": 0.7100893594324589,
+      "std": 0.2696797678197423,
+      "min": 0.14304131269454956,
+      "max": 0.9997146725654602
+    },
+    "max_sum_error": 3.5762786865234375e-07,
+    "answer_span_len_min": 1,
+    "answer_span_len_max": 16,
+    "pooled_abs_mean": {
+      "n": 64,
+      "mean": 0.4189121355302632,
+      "std": 0.07145168607080525,
+      "min": 0.2732032835483551,
+      "max": 0.537164032459259
+    }
+  },
+  "examples": [
+    {
+      "doc": 0,
+      "id": "56be4db0acb8001400a502ec",
+      "title": "Super_Bowl_50",
+      "question": "Which NFL team represented the AFC at Super Bowl 50?",
+      "answer": "Denver Broncos",
+      "context_words": 124,
+      "answer_span_len": 3,
+      "answer_span_mass": 3.2665872140569263e-07,
+      "top_tokens": [
+        {
+          "idx": 123,
+          "text": " with",
+          "weight": 0.6338041424751282,
+          "category": "other"
+        },
+        {
+          "idx": 144,
+          "text": " with",
+          "weight": 0.3602910041809082,
+          "category": "other"
+        },
+        {
+          "idx": 168,
+          "text": " feature",
+          "weight": 0.0033781742677092552,
+          "category": "other"
+        },
+        {
+          "idx": 64,
+          "text": " earn",
+          "weight": 0.0009921911405399442,
+          "category": "other"
+        },
+        {
+          "idx": 171,
+          "text": " numerals",
+          "weight": 0.0004313790122978389,
+          "category": "other"
+        },
+        {
+          "idx": 167,
+          "text": " prominently",
+          "weight": 0.0002032700285781175,
+          "category": "other"
+        },
+        {
+          "idx": 121,
+          "text": " anniversary",
+          "weight": 0.00015089819498825818,
+          "category": "other"
+        },
+        {
+          "idx": 149,
+          "text": " which",
+          "weight": 0.00014527718303725123,
+          "category": "other"
+        }
+      ]
+    },
+    {
+      "doc": 1,
+      "id": "56be4e1facb8001400a502f6",
+      "title": "Super_Bowl_50",
+      "question": "Which Carolina Panthers player was named Most Valuable Player?",
+      "answer": "Cam Newton",
+      "context_words": 106,
+      "answer_span_len": 2,
+      "answer_span_mass": 1.248886292160023e-05,
+      "top_tokens": [
+        {
+          "idx": 80,
+          "text": " with",
+          "weight": 0.6277443766593933,
+          "category": "other"
+        },
+        {
+          "idx": 7,
+          "text": " with",
+          "weight": 0.21181777119636536,
+          "category": "other"
+        },
+        {
+          "idx": 107,
+          "text": " by",
+          "weight": 0.06026297062635422,
+          "category": "other"
+        },
+        {
+          "idx": 25,
+          "text": " Most",
+          "weight": 0.0239202119410038,
+          "category": "other"
+        },
+        {
+          "idx": 28,
+          "text": " Player",
+          "weight": 0.018153682351112366,
+          "category": "other"
+        },
+        {
+          "idx": 109,
+          "text": " them",
+          "weight": 0.01473578903824091,
+          "category": "other"
+        },
+        {
+          "idx": 22,
+          "text": " named",
+          "weight": 0.011642291210591793,
+          "category": "other"
+        },
+        {
+          "idx": 60,
+          "text": " appearance",
+          "weight": 0.011180299334228039,
+          "category": "other"
+        }
+      ]
+    },
+    {
+      "doc": 2,
+      "id": "56be54bdacb8001400a50322",
+      "title": "Super_Bowl_50",
+      "question": "When were the two finalists for hosting Super Bowl 50 announced?",
+      "answer": "October 16, 2012",
+      "context_words": 107,
+      "answer_span_len": 10,
+      "answer_span_mass": 0.000534791499376297,
+      "top_tokens": [
+        {
+          "idx": 56,
+          "text": " with",
+          "weight": 0.7688001990318298,
+          "category": "other"
+        },
+        {
+          "idx": 102,
+          "text": " won",
+          "weight": 0.06741492450237274,
+          "category": "other"
+        },
+        {
+          "idx": 101,
+          "text": ",",
+          "weight": 0.04138481989502907,
+          "category": "other"
+        },
+        {
+          "idx": 152,
+          "text": ",",
+          "weight": 0.03836950287222862,
+          "category": "other"
+        },
+        {
+          "idx": 136,
+          "text": ",",
+          "weight": 0.019932040944695473,
+          "category": "other"
+        },
+        {
+          "idx": 140,
+          "text": " refused",
+          "weight": 0.01606438308954239,
+          "category": "other"
+        },
+        {
+          "idx": 14,
+          "text": ",",
+          "weight": 0.00838647410273552,
+          "category": "other"
+        },
+        {
+          "idx": 92,
+          "text": " held",
+          "weight": 0.008216590620577335,
+          "category": "other"
+        }
+      ]
+    }
+  ],
+  "hook_check": {
+    "packet_abs": 0.9302425980567932,
+    "packet_gap_neighbor_mean": 0.5646716356277466,
+    "packet_gap_neighbor_min": 0.08559610694646835,
+    "packet_gap_fraction_of_abs": 0.6070154568359943,
+    "sender_adapter_raw_output_abs": 0.8401323556900024,
+    "receiver_adapter_injection_abs": 0.581882894039154,
+    "injection_moves_logits_packet_mean_abs": 3.9604077339172363,
+    "injection_moves_logits_shuffled_mean_abs": 3.8463523387908936,
+    "injection_moves_logits_zero_mean_abs": 3.9916629791259766
+  },
+  "scale_log": {
+    "hidden_token0_max_abs_raw": 20043.134765625,
+    "hidden_other_max_abs_raw": 145.3605194091797,
+    "hidden_ln_max_abs": 23.852243423461914
+  },
+  "memory": {
+    "cuda_available": false,
+    "vram_peak_bytes": null,
+    "vram_note": "N/A (CPU-only AetalD host, no CUDA device)",
+    "peak_process_rss_bytes": 23013621760,
+    "peak_process_rss_gb": 21.43310546875,
+    "receiver_param_bytes": 12343754752,
+    "receiver_param_gb": 12.343754752
+  },
+  "interpretation": {
+    "ratio_em_packet_over_text_full": 0.12,
+    "ratio_f1_packet_over_text_full": 0.19885844285104912,
+    "packet_minus_rag_em": -0.625,
+    "packet_minus_rag_f1": -0.6270156926406927,
+    "packet_minus_text_full_em": -0.6875,
+    "packet_minus_text_full_f1": -0.6669541396103896,
+    "locked_bands": "SUPPORTED iff packet EM >=80% text_full EM AND receiver token cut >=5x AND controls not above no_context floor AND hooks live; PARTIAL 50-80% or non-FAIL criterion missed; FAIL <50% OR controls above floor OR prior-dominated",
+    "verdict_em": "FAIL (controls above no_context floor; stop/check hook/path)"
+  },
+  "verdict": "FAIL (controls above no_context floor; stop/check hook/path)",
+  "wall_seconds": 5689.966758797993,
+  "status": "packet adapter on real SQuAD + frozen Qwen 3B receiver (pre-registered Q18 bands)"
+}

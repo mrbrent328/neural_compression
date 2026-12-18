@@ -275,6 +275,32 @@ All-k-correct = 0.0 everywhere; k=2's 40.2% is single-slot extraction only.
 Locked Q13 collapse-at-k=2 band → one attention-pooled packet = one fact;
 multi-fact needs multiple packets or another query mechanism. Artifacts: `runs/E65/`.
 
+## 25. E70 packet adapter on real SQuAD + frozen Qwen 3B receiver — ✅ RAN 2026-12-17: FAIL (controls above floor)
+
+Locked Q18 verdict **FAIL** (1 seed, 64 held-out docs, 256 train docs, 6 epochs,
+batch 8, seed 7001, CPU-only AetalD): `controls_above_floor=True` and
+`ratio_EM=0.12` (<0.50). text_full EM **78.13%** (F1 0.8325), packet **9.38%**
+(F1 0.1656; 6/64), **rag_chunk BM25 top-1 71.88% (46/64, F1 0.7926)**,
+shuffled 9.38%, zero 15.63% (F1 0.2235), no_context 0.00% (F1 0.0343).
+Packet trails rag_chunk by −62.5 EM pts / −62.7 F1 pts; rag_chunk reaches
+92.0% of text_full EM with 2.29x fewer tokens and 2.38x faster prefill.
+`packet_reuse` skipped (SQuAD has no paraphrase questions). Token cut
+**5.96x** (text_full 205.77 vs packet 34.52 mean prompt tokens; rag_chunk
+89.75). Receiver Qwen2.5-3B-Instruct fp32 12.34 GB params, peak RSS
+**21.43 GB**, VRAM N/A (no CUDA). Prefill median: text_full 283.55 s,
+packet 51.16 s, rag_chunk 119.02 s; sender construction 0.0378 s
+(0.591 ms/doc, excludes frozen sender forward). Packets 20 B each, 64
+packets = 1,280 B (`runs/E70/packets_test.bin`), round-trip error 0.0;
+hooks live (logits move 3.96 packet / 3.85 shuffled / 3.99 zero vs no
+injection). Diagnosis: packet ≈ shuffled (35/64 identical predictions),
+attention collapsed onto ` with` positions (answer-span mass 0.029%,
+entropy 0.93); zero injection bias flips no_context's `span(...)` meta
+replies (60/64) into bare spans and exposes Qwen public-SQuAD prior
+(zero EM 15.63%; Warsaw 24.2% vs Super Bowl 50 6.5%). Train docs only 7
+articles / test docs only 2 articles (disjoint contexts, narrow slice);
+E58-style control-floor rule correctly stopped/flagged the run. Artifacts:
+`runs/E70/` (JSON, packet binaries, adapters checkpoint).
+
 ## 24. E69 packet adapter demo (single needle, reuse + prefill/token claims) — ✅ RAN 2026-12-17: SUPPORTED
 
 Locked Q17 verdict **SUPPORTED** (1 seed, 128 held-out docs, chance 6.25%):

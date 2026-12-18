@@ -212,3 +212,149 @@ hidden max **19,614.74** vs other 145.36 -> LN max 23.85; pooled abs 0.2165.
   logits; avoids wasted full-vocab lm_head over every prompt position).
 - Full run: locked protocol above (256 train/64 test, 6 epochs, batch 8,
   seed 7001, timing repeats=3); smoke is plumbing only.
+
+## Full results (held-out 64 SQuAD docs; Q18) — FAIL
+
+**Locked Q18 verdict: FAIL (controls above `no_context` floor; stop/check
+hook/path).** Independent of the control trip, packet EM is only **12.0%**
+of `text_full` EM (`ratio_EM = 0.12 < 0.50`), also FAIL. No threshold
+shopping; protocol and run are reported as-is.
+
+**Training:** seed 7001, 256 train / 64 held-out SQuAD docs, 6 epochs,
+batch 8 (192 steps), AdamW lr 2e-3. Train loss per epoch:
+**2.2064 -> 1.7754 -> 1.6243 -> 1.4973 -> 1.4266 -> 1.3811** (32 steps/epoch,
+~5 min/epoch on CPU-only `AetalD`; total wall **5,690 s**).
+
+**Receiver / memory:** frozen `Qwen/Qwen2.5-3B-Instruct` fp32, 36 layers,
+hidden 2048, injection hook at layer 18/36, 12.34 GB parameters; peak
+process RSS **21.43 GB**. CUDA unavailable on `AetalD`; VRAM peak **N/A**
+(CPU-only), reported host RSS as proxy. Sender LN fix scale check: raw
+SmolLM2 token-0 hidden max abs **20,043.13** vs other tokens 145.36 ->
+after per-token LN max abs **23.85**; pooled abs mean 0.4189.
+
+**Data scope actually selected:** train 256 docs span 7 articles
+(`Frédéric_Chopin` 53, `University_of_Notre_Dame` 49, `Beyoncé` 49,
+`Montana` 38, `Genocide` 26, `Antibiotics` 21, `Sino-Tibetan_relations_
+during_the_Ming_dynasty` 20); held-out 64 docs span 2 articles (`Warsaw` 33,
+`Super_Bowl_50` 31); 0 context overlap between splits. Context words mean
+130.8 train / 121.7 test. This is a narrow article slice from taking the
+first qualifying SQuAD docs, not a broad SQuAD benchmark.
+
+**RAG baseline:** 920 train chunks, mean 36.4 words; test top-1 BM25 chunk
+mean 38.1 words; retrieved chunk contains the gold answer string in
+**93.75%** of test docs. Method exactly as pre-registered (sentence chunks
+<=48 words, BM25 k1=1.5 b=0.75, own-context top-1 chunk).
+
+| Arm (64 held-out docs) | EM | Count | Token F1 |
+|---|---:|---:|---:|
+| `text_full` (context + question) | **78.13%** | 50/64 | 0.8325 |
+| `packet` (question + disk 20B packet) | **9.38%** | 6/64 | 0.1656 |
+| `rag_chunk` (BM25 top chunk + question) | **71.88%** | 46/64 | 0.7926 |
+| `shuffled` control (packet rolled by 1 doc) | 9.38% | 6/64 | 0.1733 |
+| `zero` control (zero packet through receiver adapter) | **15.63%** | 10/64 | 0.2235 |
+| `no_context` floor (question only, no injection) | 0.00% | 0/64 | 0.0343 |
+
+`packet_reuse`: **skipped** (SQuAD v1.1 provides no paraphrase questions for
+the same answer span). Head-to-head regardless of verdict: `packet` trails
+`rag_chunk` by **-62.5 EM points** and **-62.7 F1 points**; `rag_chunk` is
+92.0% of `text_full` EM using 89.75 mean prompt tokens vs 205.77 text_full
+(2.29x fewer tokens) and 119.02 s vs 283.55 s prefill (2.38x faster).
+
+**Verdict checks:** `ratio_EM = 0.09375 / 0.78125 = 0.120` (FAIL: <0.50);
+`ratio_F1 = 0.16555 / 0.83250 = 0.199`. Receiver input token cut
+`205.766 / 34.516 = 5.96x` (meets >=5x, but does not rescue FAIL).
+`controls_above_floor = True`: `zero` EM 0.156 > `no_context` EM 0 + 0.10,
+and max(shuffled, zero) F1 0.224 > `no_context` F1 0.034 + 0.10. Note
+`no_context` EM = 0.00 < 0.50 so the literal prior-sanity threshold was not
+tripped, but the control floor rule did trip; diagnosed below. Hook checks
+asserted live.
+
+**Receiver input tokens (unpadded prompt tokens including chat template):**
+- `text_full`: mean **205.77** (min 130, max 359; total 13,169; padded total
+  17,696 at batch 8).
+- `packet`: mean **34.52** (min 29, max 46; total 2,209; padded total 2,656).
+- `rag_chunk`: mean **89.75** (min 58, max 141; total 5,744; padded total
+  7,120).
+- token cut = 205.77 / 34.52 = **5.96x**.
+
+**Receiver prefill wall-clock on `AetalD`** (CPU-only, torch_threads=6,
+batch 8, 64 docs, 1 warmup + 3 timed repeats; tokenization + frozen receiver
+forward + injection hook to last-token logits; injection vectors
+precomputed; median):
+- `text_full`: **283.55 s** total (samples 272.38, 285.06, 283.55; warmup
+  272.82 s), 4,430.5 ms/doc.
+- `packet`: **51.16 s** total (samples 51.16, 50.74, 51.19), 799.4 ms/doc.
+  Prefill only 5.54x faster than text_full here (CPU-bound 3B receiver).
+- `rag_chunk`: **119.02 s** total (samples 120.41, 118.58, 119.02), 1,859.8
+  ms/doc.
+- `shuffled`: 51.00 s; `zero`: 48.67 s; `no_context`: 48.22 s.
+- Sender packet construction (pool + sender_adapter + quantize from captured
+  hiddens; excludes frozen SmolLM2 forward and disk write): median **0.0378 s**
+  for 64 docs = **0.591 ms/doc**.
+- Decode/generation speed was not benchmarked (expected unchanged; not
+  claimed).
+
+**Packet bytes on disk:** 64 packets x (16 B int8 + 4 B little-endian fp32
+scale) = **1,280 B logical** in `runs/E70/packets_test.bin` (4,096 B fs
+block); standalone `runs/E70/packet_000.bin` 20 B logical (4,096 B block).
+Disk round-trip max abs error **0.0**; packet/shuffled/zero evals all used
+disk-loaded packets. Hook/scale checks live and asserted: packet abs 0.9302,
+neighbor packet gap mean 0.5647 / min 0.0856 (60.7% of abs), sender adapter
+raw output abs 0.8401, receiver adapter injection abs 0.5819; injection moves
+last-token logits mean-abs **3.960** (packet), **3.846** (shuffled),
+**3.992** (zero) vs no injection (all not allclose).
+
+**Attention / answer-span check (held-out 64 docs):** answer-span attention
+mass mean **0.0291%** (std 0.16%, min 2.1e-10, max 1.28%), entropy mean
+0.9346, max weight mean 0.7101, attention sums max error 3.58e-7, answer
+spans 1-16 tokens. Pooling collapsed to one/few positions: in the three
+logged examples the top weights concentrate on occurrences of ` with`
+(doc0 63.4% + 36.0%, doc1 62.8% + 21.2%, doc2 76.9%), not answer spans.
+Do not require high answer-span mass; reported honestly as requested.
+
+**Diagnosis of the FAIL / control trip (stop-and-check):**
+1. **Packet carries no usable document information in this setup.** `packet`
+   and `shuffled` have identical EM (9.38%, 6/64 each), identical predictions
+   on 35/64 docs, and packet has only one correct doc not also correct under
+   shuffled. `packet` ≈ `shuffled` shows the receiver is not reading packet
+   content.
+2. **Control trip is an injection-bias / formatting-prior artifact, not
+   packet signal.** `no_context` has 0% EM because 60/64 outputs are literal
+   meta strings (`span(...)`, e.g. `span(AFC)`, `span Carolina Panthers`);
+   its F1 is 0.034. Passing a zero packet through the receiver adapter (which
+   has a learned bias) injects a constant steering vector and flips outputs
+   to bare answer spans, exposing Qwen2.5-3B's pretraining/memorization prior
+   on public SQuAD validation (zero-arm EM 15.63%, F1 0.2235; by article,
+   Warsaw 24.2% EM vs Super Bowl 50 6.5%). Thus the pre-registered
+   controls-above-floor rule correctly flags the task: a frozen public-SQuAD
+   receiver has a nontrivial prior once answer formatting is enabled, even
+   though `no_context` EM was masked by meta-format replies.
+3. **Sender pooling collapsed to a single/common token.** The question-
+   agnostic single learned-query pooling (E69 design) had no explicit
+   answer-code supervision here and collapsed onto frequent function-word
+   positions (` with`); answer-span mass ~0.03%, entropy 0.93. E69's
+   synthetic answer code was a distinct token the pooling could latch onto;
+   real SQuAD answers are not.
+4. **Training loss fell for the control shortcut.** Train CE 2.21 -> 1.38
+   over 192 steps, but held-out packet accuracy stayed near zero-control
+   level: the learned receiver adapter bias + question/domain prior explains
+   the loss drop more than document-specific packet use.
+5. **Narrow article slice and public-data prior.** Train/test spans only 7
+   vs 2 articles (disjoint contexts but topically concentrated); SQuAD
+   validation is public and likely in the receiver's pretraining, which
+   compounds the control-floor issue. This does not change the locked FAIL
+   but bounds any claim.
+
+**Honest scope / next diagnostic:** single seed, single dataset/split,
+one question per doc, one frozen SmolLM2-135M sender / Qwen2.5-3B-Instruct
+receiver pair, CPU-only timing (fp32, VRAM N/A, host RSS 21.43 GB).
+No multi-fact, reuse, cross-dataset, or decode-speed claim. Packet 20B
+interface did **not** survive real SQuAD QA with a 3B receiver at this
+budget; `rag_chunk` retains most text_full accuracy at 2.3x fewer tokens.
+Next experiment should (a) use prior-proof / formatting-matched controls
+(and measure `no_context` in answer-mode prompt), (b) test question-
+conditioned pooling or larger/multi-token states rather than question-
+agnostic single-token pooling, and (c) improve article diversity and/or
+use non-public QA to limit receiver memorization. Artifacts: `runs/E70/`
+(`e70_full.json`, `packets_test.bin`, `packet_000.bin`,
+`e70_full_adapters.pt` saved locally).
